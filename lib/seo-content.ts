@@ -71,7 +71,7 @@ export const services: Service[] = [
       ],
     ],
     related: ["ui-ux-design", "ecommerce-development", "digital-marketing"],
-    projects: ["nsar-workshop", "swiftpdf", "therapist-website"],
+    projects: ["inox", "nsar-workshop", "swiftpdf", "therapist-website"],
     frontendName: "Web development",
     preview: "web",
     frontendDescription:
@@ -125,7 +125,7 @@ export const services: Service[] = [
       "custom-software-development",
       "ai-integration-automation",
     ],
-    projects: [],
+    projects: ["inox"],
     frontendName: "Mobile apps",
     preview: "mob",
     frontendDescription:
@@ -175,7 +175,7 @@ export const services: Service[] = [
       "mobile-app-development",
       "ui-ux-design",
     ],
-    projects: [],
+    projects: ["inox"],
     frontendName: "Software engineering",
     preview: "dash",
     frontendDescription:
@@ -402,6 +402,25 @@ export const services: Service[] = [
 
 export const projects = [
   {
+    slug: "inox",
+    name: "INOX",
+    title: "INOX Website, App & Software Project | TheBenzzCreations",
+    description:
+      "Complete website, app and software development for INOX Decor, a kitchen hardware and interior fittings brand, with additional applications in progress.",
+    external: "https://inoxdecor.com/",
+    image: "inox",
+    width: 1600,
+    height: 900,
+    alt: "INOX project cover highlighting website, app and software development",
+    services: ["website-development", "mobile-app-development", "custom-software-development"],
+    summary:
+      "Our most recent project: complete website, app and software development for INOX Decor. From product discovery to business software, our work brings together modern engineering, DevOps and ongoing application development for the kitchen hardware and interior fittings brand.",
+    challenge:
+      "INOX Decor offers kitchen storage, wardrobe fittings, architectural hardware and interior accessories. The project brings a broad product range into a clear digital experience, helping customers, designers and business partners explore collections, find product information and make enquiries. Beyond the public website, the scope extends to the app and complete business software.",
+    approach:
+      "We handled complete development across the INOX website, app and software. The public website includes product collections, product and SKU search, catalogue downloads and enquiry journeys. Our engineering approach connects interface development with backend services, application delivery and ongoing maintenance, keeping the product's continued development in view from the start.",
+  },
+  {
     slug: "nsar-workshop",
     name: "NSAR Workshop",
     title: "NSAR Workshop Website Case Study | TheBenzzCreations",
@@ -515,9 +534,9 @@ export const corePages = [
   {
     path: "/work",
     key: "work",
-    title: "Website & Interface Project Portfolio | TheBenzzCreations",
+    title: "Website, App & Software Work Portfolio | TheBenzzCreations",
     description:
-      "Explore NSAR Workshop, SwiftPDF and a therapist website: published website and interface projects from TheBenzzCreations, a studio in New Delhi, India.",
+      "Explore INOX website, app and software development, NSAR Workshop, SwiftPDF and a therapist website in the project portfolio from TheBenzzCreations.",
   },
   {
     path: "/privacy",

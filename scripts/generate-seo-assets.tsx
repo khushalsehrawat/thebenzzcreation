@@ -109,7 +109,7 @@ async function main() {
     }
   }
   for (const project of projects) {
-    const source = `public/images/${project.image}-source.png`;
+    const source = `public/images/${project.image}-source.${project.image === "inox" ? "svg" : "png"}`;
     const sourceInfo = await stat(source);
     for (const width of [640, 960, 1440])
       for (const format of ["webp", "avif"] as const) {

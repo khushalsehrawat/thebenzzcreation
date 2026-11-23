@@ -38,6 +38,7 @@ A useful marketing plan connects your offer, content and enquiry journey. We sup
 [Details](https://www.thebenzzcreations.com/services/digital-marketing)
 
 ## Published projects
+- [INOX](https://www.thebenzzcreations.com/work/inox): Website, app and software development for INOX, featured together as one digital project.
 - [NSAR Workshop](https://www.thebenzzcreations.com/work/nsar-workshop): An institutional event website bringing workshop information and application details into one public destination.
 - [SwiftPDF](https://www.thebenzzcreations.com/work/swiftpdf): A PDF utility interface that makes document tools easy to discover and navigate.
 - [Therapist Website](https://www.thebenzzcreations.com/work/therapist-website): A calm service website with a clear introduction and an approachable route to a first enquiry.
@@ -136,7 +137,7 @@ Send the form or message us on WhatsApp. We’ll reply with a short note and a l
 - [Website Information & Terms of Use | TheBenzzCreations](https://www.thebenzzcreations.com/terms): Read TheBenzzCreations website terms: portfolio information, external links, project enquiries and how proposals define deliverables and project scope.
 - [Website & App Development Worldwide | TheBenzzCreations](https://www.thebenzzcreations.com/): Custom websites, mobile apps, software, AI and digital design for businesses worldwide. Working remotely with India, the US, UK, UAE and Canada.
 - [Digital Services for Global Businesses | TheBenzzCreations](https://www.thebenzzcreations.com/services): Explore web and app development, software, AI, e-commerce, UI/UX and digital marketing for businesses in India, the US, UK, UAE, Canada and worldwide.
-- [Website & Interface Project Portfolio | TheBenzzCreations](https://www.thebenzzcreations.com/work): Explore NSAR Workshop, SwiftPDF and a therapist website: published website and interface projects from TheBenzzCreations, a studio in New Delhi, India.
+- [Website, App & Software Work Portfolio | TheBenzzCreations](https://www.thebenzzcreations.com/work): Explore INOX website, app and software development, NSAR Workshop, SwiftPDF and a therapist website in the project portfolio from TheBenzzCreations.
 - [Website Privacy & Analytics Choices | TheBenzzCreations](https://www.thebenzzcreations.com/privacy): How TheBenzzCreations handles project enquiries, optional analytics, consent preferences and information you share with our New Delhi studio.
 - [Website Development for Businesses | TheBenzzCreations](https://www.thebenzzcreations.com/services/website-development): Custom websites for India, the US, UK, UAE and Canada. Plan responsive websites and web apps with accessible design, technical SEO and clear enquiry journeys.
 - [Mobile App Development Worldwide | TheBenzzCreations](https://www.thebenzzcreations.com/services/mobile-app-development): Android, iOS and React Native app development for India, the US, UK, UAE and Canada. Plan mobile experiences, backend integrations and release requirements.
@@ -145,6 +146,7 @@ Send the form or message us on WhatsApp. We’ll reply with a short note and a l
 - [E-Commerce Development Worldwide | TheBenzzCreations](https://www.thebenzzcreations.com/services/ecommerce-development): E-commerce website and app development for India, the US, UK, UAE and Canada. Plan product catalogues, checkout, payment integration and order workflows.
 - [UI/UX Design for Worldwide Teams | TheBenzzCreations](https://www.thebenzzcreations.com/services/ui-ux-design): UI/UX design for teams in India, the US, UK, UAE and Canada. Clear website and app journeys, wireframes, prototypes and interfaces ready for development.
 - [Digital Marketing for Global Businesses | TheBenzzCreations](https://www.thebenzzcreations.com/services/digital-marketing): Digital marketing for India, the US, UK, UAE and Canada: technical SEO, landing pages, campaign creatives and consent-aware measurement around your goals.
+- [INOX Website, App & Software Project | TheBenzzCreations](https://www.thebenzzcreations.com/work/inox): Explore INOX in TheBenzzCreations' portfolio: website, app and software development, bringing three areas of digital product work into one project.
 - [NSAR Workshop Website Case Study | TheBenzzCreations](https://www.thebenzzcreations.com/work/nsar-workshop): Explore the NSAR Workshop website: an institutional event interface organising workshop information, applications and a clear route to essential details.
 - [SwiftPDF Web Interface Project | TheBenzzCreations](https://www.thebenzzcreations.com/work/swiftpdf): Explore SwiftPDF, a PDF utility web interface focused on helping visitors discover editing, conversion and compression tools through clear navigation.
 - [Therapist Service Website Project | TheBenzzCreations](https://www.thebenzzcreations.com/work/therapist-website): Explore a therapist service website interface designed around clear service information, a calm visual hierarchy and an accessible first enquiry journey.
@@ -738,6 +740,28 @@ Quick answer
 
 
  
+   Website / App / Software  INOX 
+
+ 
+
+### INOX
+
+ Website, app and software development, brought together in one digital project.
+
+ Explore INOX 
+
+
+        
+
+  INOX Digital development.
+
+  Website
+
+ App
+
+ Software
+
+ 
    Website / Institutional  Live 
 
  
@@ -816,7 +840,7 @@ Quick answer
 
 ### Apps and dashboards
 
- Mobile apps, catalogue sites and admin dashboards will be listed here once ownership and publication permission are confirmed.
+ Have a website, app or software project in mind? Let us talk through what your business needs next.
 
  Discuss yours  
 
@@ -1127,13 +1151,19 @@ Canonical source: https://www.thebenzzcreations.com/work
 -  Home  
 -  Work    
 
-  Selected work / Real destinations
+  Selected work / Digital projects
 
-# Published projects.  Clear purpose. 
+# Selected projects.  Clear purpose. 
 
- Explore the website and interface projects already linked from the studio's public portfolio. These previews show the actual published interfaces, while the homepage's animated previews remain illustrative.
+ Explore INOX website, app and software development alongside the studio's published website and interface projects. INOX uses a project cover; the other previews show published interfaces.
 
           
+
+###  INOX 
+
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗           
 
 ###  NSAR Workshop 
 
@@ -1157,9 +1187,9 @@ Canonical source: https://www.thebenzzcreations.com/work
 
 ## From a brief to a working interface.
 
- The projects connect website development with user journeys, content hierarchy and responsive interface design. Explore the services behind this kind of work.
+ The projects span websites, mobile apps and custom software, connecting digital experiences with the systems behind them. Explore the services behind this kind of work.
 
- Website development ↗  UI/UX design ↗ 
+ Website development ↗  Mobile app development  Software development  UI/UX design ↗ 
 
   A clear starting point
 
@@ -1320,6 +1350,12 @@ Canonical source: https://www.thebenzzcreations.com/services/website-development
 ## Related published projects.
 
          
+
+###  INOX 
+
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗           
 
 ###  NSAR Workshop 
 
@@ -1515,13 +1551,15 @@ Canonical source: https://www.thebenzzcreations.com/services/mobile-app-developm
 
  
 
-## Explore the studio's work.
+## Related published projects.
 
- Our published portfolio currently contains website and interface projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
+         
 
- Explore the NSAR Workshop website example  This example shows website work, rather than evidence of a delivered mobile or AI product.
+###  INOX 
 
- View the published portfolio ↗ 
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗   
 
  
 
@@ -1693,13 +1731,15 @@ Canonical source: https://www.thebenzzcreations.com/services/custom-software-dev
 
  
 
-## Explore the studio's work.
+## Related published projects.
 
- Our published portfolio currently contains website and interface projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
+         
 
- Explore the NSAR Workshop website example  This example shows website work, rather than evidence of a delivered mobile or AI product.
+###  INOX 
 
- View the published portfolio ↗ 
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗   
 
  
 
@@ -1897,7 +1937,7 @@ Canonical source: https://www.thebenzzcreations.com/services/ai-integration-auto
 
 ## Explore the studio's work.
 
- Our published portfolio currently contains website and interface projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
+ Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
 
  Explore the NSAR Workshop website example  This example shows website work, rather than evidence of a delivered mobile or AI product.
 
@@ -2069,7 +2109,7 @@ Canonical source: https://www.thebenzzcreations.com/services/ecommerce-developme
 
 ## Explore the studio's work.
 
- Our published portfolio currently contains website and interface projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
+ Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
 
  Explore the NSAR Workshop website example  This example shows website work, rather than evidence of a delivered mobile or AI product.
 
@@ -2403,7 +2443,7 @@ Canonical source: https://www.thebenzzcreations.com/services/digital-marketing
 
 ## Explore the studio's work.
 
- Our published portfolio currently contains website and interface projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
+ Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.
 
  Explore the NSAR Workshop website example  This example shows website work, rather than evidence of a delivered mobile or AI product.
 
@@ -2475,6 +2515,85 @@ Canonical source: https://www.thebenzzcreations.com/services/digital-marketing
 
 ---
 
+Canonical source: https://www.thebenzzcreations.com/work/inox
+
+-  Home  
+-  Work  
+-  INOX    
+
+  Website / App / Software development
+
+# INOX A purpose-built digital experience. 
+
+ Website, app and software development for INOX, featured together as one digital project.
+
+ Discuss a similar project 
+
+       INOX project cover: website, app and software development.    
+
+## The challenge.
+
+ The INOX project spans a website, an app and software development. Each area is part of the studio's work for this project.
+
+## The approach.
+
+ The portfolio brings the website, app and software work together, with related services below for teams planning a similar project.
+
+## Project scope
+
+ Website development, app development and custom software development.
+
+## Stack and project timeline
+
+ Implementation stack, commissioning status and delivery dates have not been confirmed for public attribution. Contact the studio to discuss relevant implementation requirements for your own project.
+
+ 
+
+## Related services
+
+ 
+-  Website Development  
+-  Mobile App Development  
+-  Custom Software Development    Explore these services for a new project with a similar website or interface requirement.
+
+ 
+
+ 
+
+## More published work.
+
+         
+
+###  NSAR Workshop 
+
+ An institutional event website bringing workshop information and application details into one public destination.
+
+ View project details  ↗           
+
+###  SwiftPDF 
+
+ A PDF utility interface that makes document tools easy to discover and navigate.
+
+ View project details  ↗           
+
+###  Therapist Website 
+
+ A calm service website with a clear introduction and an approachable route to a first enquiry.
+
+ View project details  ↗   
+
+  A clear starting point
+
+## Tell us what you want to build.
+
+ Share the business need, the people using the product and any important dates. We can discuss scope, dependencies and the next step.
+
+ Discuss your project 
+
+ By  TheBenzzCreations  ? Last updated  2026-11-21
+
+---
+
 Canonical source: https://www.thebenzzcreations.com/work/nsar-workshop
 
 -  Home  
@@ -2487,7 +2606,7 @@ Canonical source: https://www.thebenzzcreations.com/work/nsar-workshop
 
  An institutional event website bringing workshop information and application details into one public destination.
 
- Visit the published website ↗ 
+ Visit the published website 
 
        Preview from the studio's existing published portfolio.    
 
@@ -2522,6 +2641,12 @@ Canonical source: https://www.thebenzzcreations.com/work/nsar-workshop
 ## More published work.
 
          
+
+###  INOX 
+
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗           
 
 ###  SwiftPDF 
 
@@ -2559,7 +2684,7 @@ Canonical source: https://www.thebenzzcreations.com/work/swiftpdf
 
  A PDF utility interface that makes document tools easy to discover and navigate.
 
- Visit the published website ↗ 
+ Visit the published website 
 
        Preview from the studio's existing published portfolio.    
 
@@ -2594,6 +2719,12 @@ Canonical source: https://www.thebenzzcreations.com/work/swiftpdf
 ## More published work.
 
          
+
+###  INOX 
+
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗           
 
 ###  NSAR Workshop 
 
@@ -2631,7 +2762,7 @@ Canonical source: https://www.thebenzzcreations.com/work/therapist-website
 
  A calm service website with a clear introduction and an approachable route to a first enquiry.
 
- Visit the published website ↗ 
+ Visit the published website 
 
        Preview from the studio's existing published portfolio.    
 
@@ -2666,6 +2797,12 @@ Canonical source: https://www.thebenzzcreations.com/work/therapist-website
 ## More published work.
 
          
+
+###  INOX 
+
+ Website, app and software development for INOX, featured together as one digital project.
+
+ View project details  ↗           
 
 ###  NSAR Workshop 
 

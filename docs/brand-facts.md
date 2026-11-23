@@ -10,7 +10,7 @@ Source of truth: `BUSINESS` in lib/seo-content.ts and `BRAND_DESCRIPTION` in lib
 - Existing logo: /brand-mark.png. No street address or legal registration inferred.
 - Seven published service offerings remain the only service landing pages.
 - Existing project evidence: NSAR Workshop, SwiftPDF interface, therapist website interface. NSAR live footer credits the studio. Personal/demo vs commissioned status, exact stack, ownership rights and outcomes require owner confirmation before richer claims.
-- INOX: insufficient repository evidence; omitted.
+- INOX: owner confirmed building the complete website, app and software, with additional applications in development, and identified INOX as the most recent project. Owner requested modern technology and DevOps positioning; copy describes engineering and delivery practices without attributing unconfirmed tools, cloud providers or certifications. Public website: https://inoxdecor.com/ (supplied as www.inoxdecor.com). Reviewed the site's product collections, product/SKU search, catalogues and enquiry journeys; business context covers kitchen hardware, wardrobe fittings and interior solutions. App distribution URL, screenshots, implementation stack and measured outcomes have not been supplied. The portfolio uses a labelled project cover.
 - Pricing, delivery dates, support terms, communication hours and code rights require a proposal. Do not invent guarantees.
 
 Organization uses one stable /#organization identifier, accurate contact/location and worldwide areaServed. Article markup has publisher identity and actual editorial dates, without invented individual authors. No ratings, LocalBusiness offices, certifications or customer counters are added.
