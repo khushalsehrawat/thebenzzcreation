@@ -6,13 +6,14 @@ import test from "node:test";
 import { insights } from "../lib/resources";
 import { flagshipArticles } from "../lib/editorial";
 import { buyingGuides } from "../lib/editorial-buying-guides";
+import { agencyGuides } from "../lib/agency-guides";
 import { articleText, readingMinutes } from "../lib/editorial-types";
 import { publicPages, SITE_ORIGIN } from "../lib/seo-content";
 import { renderResource, renderService } from "../lib/seo";
 
 test("six distinct flagship guides preserve existing slugs and have resolvable topic links", async () => {
   assert.equal(flagshipArticles.length, 6);
-  assert.equal(insights.length, flagshipArticles.length + buyingGuides.length + 10);
+  assert.equal(insights.length, flagshipArticles.length + buyingGuides.length + agencyGuides.length + 10);
   for (const slug of ["website-project-brief", "custom-software-vs-off-the-shelf"]) {
     assert.ok(insights.some((item) => item.slug === slug));
   }

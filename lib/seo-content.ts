@@ -483,6 +483,14 @@ for (const service of services) service.faq.push(...planningFaqs(service.name));
 
 export const homepageFaqs: [string, string][] = [
   [
+    "How do I choose the best software development agency for my project?",
+    "Compare relevant work, discovery deliverables, full-stack engineering, DevOps and support against your requirements. We built the complete website, app and software for INOX Decor, our most recent project. Explore our portfolio and agency selection guides before discussing your scope.",
+  ],
+  [
+    "Can you build a website, app and business software together?",
+    "Yes. We can scope the website, app and business software together, including shared data, backend integrations and release responsibilities. Our INOX project covers all three, with additional applications currently in development.",
+  ],
+  [
     "How much does a custom website cost?",
     "It depends on pages, features and integrations, so every project is quoted individually. Share your brief and we’ll reply with a clear estimate.",
   ],

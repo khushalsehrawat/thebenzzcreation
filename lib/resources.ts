@@ -1,4 +1,5 @@
 import { approvedPricingContent } from "./editorial-pricing";
+import { agencyFaqs, agencyGuides } from "./agency-guides";
 import { archivesFor, archiveMetadata } from "./blog-archives";
 import { loadArticles } from "./content-loader";
 import { flagshipArticles } from "./editorial";
@@ -11,6 +12,7 @@ export const BRAND_DESCRIPTION = "TheBenzzCreations is an independent digital de
 
 export type Faq = { id: string; category: string; question: string; answer: string; path: string; link: string };
 export const faqs: Faq[] = [
+  ...agencyFaqs,
   { id: "website-cost", category: "Project Pricing", question: "How much does a custom business website cost?", answer: "Pricing depends on page count, content, design, integrations and review requirements. Prepare a list of essential functions and ask for an itemised scope that separates development from hosting, subscriptions and ongoing support.", path: "/pricing", link: "What determines a project quote" },
   { id: "website-timeline", category: "Development Timelines", question: "How long does it take to develop a professional website?", answer: "The schedule depends on scope, content readiness, integrations and review cycles. A launch date should follow discovery and account for content approval, testing and external dependencies; a general estimate is not a delivery commitment.", path: "/contact", link: "Discuss your launch requirements" },
   { id: "wordpress-nextjs", category: "Website Development", question: "What is the difference between WordPress and Next.js?", answer: "WordPress provides a content management system and plugin ecosystem. Next.js is a React framework for custom websites and applications; editing workflows usually require a separate CMS. Choose around publishing needs, custom behaviour and the team responsible for maintenance.", path: "/services/website-development", link: "Explore website development" },
@@ -64,6 +66,7 @@ const legacyInsights = [
 ];
 
 const existingInsights: EditorialArticle[] = [
+  ...agencyGuides,
   ...flagshipArticles,
   ...buyingGuides,
   ...legacyInsights.map((article): EditorialArticle => ({
