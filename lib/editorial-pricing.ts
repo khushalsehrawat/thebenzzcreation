@@ -1,13 +1,12 @@
 import type { EditorialArticle } from "./editorial-types";
 
-/** Existing hypothetical rate tables are withheld until the owner approves ranges. */
+/** Preserve authored estimates and release advice; never replace sections by currency matches. */
 export function approvedPricingContent(article: EditorialArticle): EditorialArticle {
   if (!["mobile-app-development-cost-2026", "custom-erp-development-cost", "custom-software-development-cost"].includes(article.slug)) return article;
-  const replacement = `<p>Prepare a work breakdown before requesting a cost estimate. Separate discovery, interface design, engineering, integration, migration, testing and release. Record which deliverables the supplier owns and which inputs the business must provide. Unresolved provider access or business rules should remain explicit investigation items.</p><p>Compare proposals against the same first release. User roles, permission rules, data quality and operational reporting can change the effort even when the visible screen count is similar. Ask the team to explain assumptions and exclusions, then identify the evidence needed to replace each assumption with an agreed requirement.</p><p>Keep ongoing operation separate from initial development. Hosting, provider subscriptions, account fees, monitoring and maintenance may continue after launch. The business should confirm the relevant provider's current eligibility and charges directly. No assumed hourly rate, price range or contingency percentage on this site is an approved studio quote.</p><p>A delivery schedule follows the dependency plan rather than a generic effort table. Content approval, migration reconciliation, external activation and acceptance testing can affect the critical path. Name the person responsible for each dependency before approving the proposal.</p>`;
+  const note = `<p><strong>Planning assumptions, 27 November 2026:</strong> All development amounts below are illustrative USD calculations, not researched market averages, studio rates or offers. Hours and blended rates are hypothetical inputs, not delivery commitments. They exclude taxes, provider subscriptions, hosting and ongoing support unless stated. Replace them with a supplier's work breakdown. For GBP, CAD, AED or INR budgeting, record the conversion source, date, tax and payment fees separately; no exchange rate is assumed here.</p>`;
   return {
-    ...article, updated: "2026-11-21",
-    answer: "Project cost follows the required workflows, user roles, integrations, migration and release responsibilities. Define a focused first release and ask for an itemised proposal with explicit assumptions. Separate development from provider fees and ongoing support. Public numerical ranges are withheld until owner approval; an estimate and delivery schedule require discovery.",
-    sections: article.sections.map(([heading, body]) => [heading.replace(/Illustrative[^:]*scopes|Illustrative team effort and cost calculation/i, "Scope and estimating responsibilities"), /USD\s?\d/.test(body) ? replacement : body]),
-    faqs: article.faqs.map(item => /USD\s?\d/.test(item.answer + item.question) ? { ...item, question: /USD\s?\d/.test(item.question) ? "How is the project budget agreed?" : item.question, answer: "Pricing is confirmed through an individual scope and proposal. Identify the required workflows, integrations and ongoing responsibilities first. Provider charges and account eligibility should be checked directly before budgeting." } : item),
+    ...article, updated: "2026-11-27",
+    sections: article.sections.map(([heading, body]) => [heading,
+      /Illustrative.*(?:scope|effort)/i.test(heading) ? note + body : body]),
   };
 }

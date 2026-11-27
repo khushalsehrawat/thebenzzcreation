@@ -87,7 +87,8 @@ try {
       const buttons = page.locator(".sh2");
       assert.equal(await buttons.count(), 7);
       for (let i = 0; i < 7; i++) {
-        await buttons.nth(i).click();
+        // The initially selected accordion may already be open; clicking it closes it.
+        if (await buttons.nth(i).getAttribute("aria-expanded") !== "true") await buttons.nth(i).click();
         assert.equal(
           await buttons.nth(i).getAttribute("aria-expanded"),
           "true",
@@ -119,7 +120,8 @@ try {
     for (const href of await page
       .locator("#nv a")
       .evaluateAll((links) => links.map((a) => a.getAttribute("href"))))
-      assert.equal(await page.locator(href).count(), 1);
+      if (href.startsWith("#")) assert.equal(await page.locator(href).count(), 1);
+      else assert.equal((await context.request.get(new URL(href, base).href)).status(), 200, href);
     await page.locator('#nv a[href="#plans"]').click();
     await page.waitForFunction(() => Math.abs(document.querySelector('#plans').getBoundingClientRect().top - 70) < 4);
     assert.ok(
@@ -273,7 +275,7 @@ try {
     await home();
     assert.equal(
       await page
-        .locator("h1 b")
+        .locator(".hero-slogan b")
         .first()
         .evaluate((e) => getComputedStyle(e).transform),
       "none",

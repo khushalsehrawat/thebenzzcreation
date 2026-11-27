@@ -29,12 +29,12 @@ test("homepage negotiates Markdown without poisoning the HTML cache", async () =
 test("discovery and schema cover every public page and verified contact details", async () => {
   assert.ok(Array.isArray(robots().rules) && JSON.stringify(robots().rules).includes("OAI-SearchBot"));
   const sitemap = sitemapEntries().map(item => `<loc>${item.url}</loc>`).join("");
-  for (const page of publicPages) assert.ok(sitemap.includes(`<loc>${SITE_ORIGIN}${page.path}</loc>`));
+  for (const page of publicPages.filter(page => page.robots?.index !== false)) assert.ok(sitemap.includes(`<loc>${SITE_ORIGIN}${page.path}</loc>`));
   for (const page of publicPages) assert.ok(llmsText().includes(page.path));
   const organization = schemaFor(publicPages[0], [["Home", "/"]])["@graph"][0];
   assert.ok("telephone" in organization && "address" in organization);
   assert.equal(organization.telephone, BUSINESS.telephone);
-  assert.deepEqual(organization.address, BUSINESS.address);
+  assert.deepEqual(organization.address, Object.fromEntries(Object.entries(BUSINESS.address).filter(([, value]) => value)));
   for (const pathname of ["/about", "/contact", "/terms", "/pricing"]) assert.match(await renderInformation(pathname), /<h1>/);
   const pricing = await renderInformation("/pricing");
   assert.match(pricing, /Prices are available on request/);

@@ -2,6 +2,16 @@
 
 No placeholder below is a public business claim. Repository facts are retained as supplied, not independently verified company-registration data.
 
+## Index policy and trust configuration follow-up (27 November 2026)
+
+- TODO: Supply approved author names, roles, biographies, LinkedIn/sameAs and revision dates in the `authors` array in `src/lib/site.ts`; use author slugs in article frontmatter.
+- TODO: Fill `domainEmail`, `site.address.streetAddress` and `site.address.postalCode` with verified information. Add real profile URLs to `site.socialLinks` and `site.sameAs`.
+- TODO: Populate `caseStudies` in the same config with approved screenshots (including alt text and dimensions), client quotes/attribution, outcomes and sourced metrics. Empty fields remain unpublished.
+- TODO: Move the SwiftPDF and therapist demos from `khushalsehrawat.github.io` to the brand domain or a brand subdomain. Plan permanent redirects with the current host owner; existing demo URLs remain unchanged here.
+- TODO: After an approved deployment, check the new noindex/archive policy in raw HTML and Search Console. The latest policy is documented in `docs/seo-index-policy-2026-11-27.md`; it supersedes the earlier all-archives-indexable policy.
+
+## Existing owner actions
+
 - TODO: Confirm founder's name, role, biography, experience, photo and permission to publish. Populate `src/lib/site.ts`; publish Person authors only after an actual author approves attribution.
 - TODO: Confirm founding date, legal entity, team size, complete address if public, domain email and social profiles. No invented street address or overseas offices.
 - TODO: Approve any indicative INR/USD ranges, delivery ranges, payment methods, GST/VAT wording, support hours and response-time promise before publishing numbers or guarantees.

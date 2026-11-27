@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { CONTENT_UPDATED, publicPages, SITE_ORIGIN } from "@/lib/seo-content";
-import { insights } from "@/lib/resources";
+import { publicPages, SITE_ORIGIN } from "@/lib/seo-content";
+import { lastContentChange } from "@/lib/page-dates";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPages.map(page => ({
+  return publicPages.filter(page => page.robots?.index !== false).map(page => ({
     url: SITE_ORIGIN + page.path,
-    lastModified: insights.find(article => page.path === `/blog/${article.slug}`)?.updated || CONTENT_UPDATED,
+    lastModified: lastContentChange(page.path),
   }));
 }

@@ -1,3 +1,4 @@
+import { authorPages } from "./authors";
 import { planningFaqs } from "./answer-content";
 import { resourcePages } from "./resources";
 import { site } from "../src/lib/site";
@@ -86,7 +87,7 @@ export const services: Service[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
-    title: "Mobile App Development Worldwide | TheBenzzCreations",
+    title: "Android & iOS App Development | TheBenzzCreations",
     description:
       "Android, iOS and React Native app development for India, the US, UK, UAE and Canada. Plan mobile experiences, backend integrations and release requirements.",
     eyebrow: "Android & iOS / Product development",
@@ -136,7 +137,7 @@ export const services: Service[] = [
   {
     slug: "custom-software-development",
     name: "Custom Software Development",
-    title: "Custom Software Development Worldwide | TheBenzzCreations",
+    title: "Custom Software, Dashboards & Portals | TheBenzzCreations",
     description:
       "Custom software for teams in India, the US, UK, UAE and Canada. Plan portals, dashboards and backend systems around your business workflows and integrations.",
     eyebrow: "Business software / Connected operations",
@@ -194,7 +195,7 @@ export const services: Service[] = [
   {
     slug: "ai-integration-automation",
     name: "AI Integration and Automation",
-    title: "AI Integration & Automation Worldwide | TheBenzzCreations",
+    title: "AI Integration & Workflow Automation | TheBenzzCreations",
     description:
       "AI integration and workflow automation for India, the US, UK, UAE and Canada. Connect assistants, document processing and business tools with human review.",
     eyebrow: "Existing models / Practical workflows",
@@ -249,7 +250,7 @@ export const services: Service[] = [
   {
     slug: "ecommerce-development",
     name: "E-Commerce Development",
-    title: "E-Commerce Development Worldwide | TheBenzzCreations",
+    title: "E-commerce Stores & Integrations | TheBenzzCreations",
     description:
       "E-commerce website and app development for India, the US, UK, UAE and Canada. Plan product catalogues, checkout, payment integration and order workflows.",
     eyebrow: "Storefront to fulfilment / Connected commerce",
@@ -298,7 +299,7 @@ export const services: Service[] = [
   {
     slug: "ui-ux-design",
     name: "UI/UX Design",
-    title: "UI/UX Design for Worldwide Teams | TheBenzzCreations",
+    title: "UI/UX Design for Websites & Products | TheBenzzCreations",
     description:
       "UI/UX design for teams in India, the US, UK, UAE and Canada. Clear website and app journeys, wireframes, prototypes and interfaces ready for development.",
     eyebrow: "User journeys / Interface systems",
@@ -355,7 +356,7 @@ export const services: Service[] = [
   {
     slug: "digital-marketing",
     name: "Digital Marketing",
-    title: "Digital Marketing for Global Businesses | TheBenzzCreations",
+    title: "Technical SEO & Digital Marketing | TheBenzzCreations",
     description:
       "Digital marketing for India, the US, UK, UAE and Canada: technical SEO, landing pages, campaign creatives and consent-aware measurement around your goals.",
     eyebrow: "Search, content & measurement / Agreed scope",
@@ -562,7 +563,9 @@ export const informationPages = [
   { path: "/terms", key: "terms", title: "Website Information & Terms of Use | TheBenzzCreations", description: "Read TheBenzzCreations website terms: portfolio information, external links, project enquiries and how proposals define deliverables and project scope." },
 ];
 
-export const publicPages = [
+export type PublicPage = { path: string; key: string; title: string; description: string; robots?: { index: boolean; follow: boolean } };
+export const publicPages: PublicPage[] = [
+  ...authorPages(),
   ...resourcePages,
   ...informationPages,
   ...corePages,

@@ -1,12 +1,12 @@
 ﻿/* Preserve the supplied design; align all hero writing to one left column. */
 .hero .hh,.hero .hb{width:100%;max-width:1320px;margin-inline:auto}
 .hero .hh{align-items:flex-start;justify-content:center;padding-top:1.6rem;padding-bottom:1.8rem}
-.hero h1{max-width:740px;text-align:left}
+.hero .hero-slogan{max-width:740px;text-align:left}
 .hero .hh>p{max-width:560px;text-align:left}
 .hero .hb>div:first-child{max-width:560px}
-.hero h1 span:nth-child(4)>b{animation-delay:.66s}
-@media(min-width:1100px){.hero{padding-top:112px}.hero h1{font-size:clamp(4.2rem,6.7vw,6.2rem)}.hero .hb{padding-bottom:.6rem}}
-@media(max-width:860px){.hero .hh{padding-top:1rem;padding-bottom:2rem}.hero{gap:2rem}.hero .hb{gap:1.5rem}.hero h1{font-size:clamp(2.8rem,11.5vw,5rem);line-height:.94}.hero .hh>p{max-width:32ch}.hero .hb>div:first-child{max-width:44ch}}
+.hero .hero-slogan span:nth-child(4)>b{animation-delay:.66s}
+@media(min-width:1100px){.hero{padding-top:112px}.hero .hero-slogan{font-size:clamp(4.2rem,6.7vw,6.2rem)}.hero .hb{padding-bottom:.6rem}}
+@media(max-width:860px){.hero .hh{padding-top:1rem;padding-bottom:2rem}.hero{gap:2rem}.hero .hb{gap:1.5rem}.hero .hero-slogan{font-size:clamp(2.8rem,11.5vw,5rem);line-height:.94}.hero .hh>p{max-width:32ch}.hero .hb>div:first-child{max-width:44ch}}
 /* Small functional fixes without changing the reference composition. */
 .consent{display:flex;align-items:flex-start;gap:.65rem;text-transform:none;font:400 .85rem/1.7 var(--body);letter-spacing:0}.consent input{width:20px;height:20px;padding:0;flex:none;margin-top:3px;accent-color:var(--red)}
 .btn:disabled{opacity:.6;cursor:wait}.status a{color:inherit}.status[data-state=success]{color:#9de4bc}
@@ -48,3 +48,7 @@
 .work-motion-toggle:hover{border-color:var(--red2)}
 @media(max-width:700px){#work .pj{width:min(82vw,330px);height:443px;padding:18px;grid-template-rows:auto 138px 1fr}#work .pj h3{font-size:26px}#work .pj p{font-size:14px}#work>.wrap:last-child{align-items:flex-start;gap:15px}#work>.wrap:last-child>p{font-size:11px;max-width:28ch}.work-motion-toggle{font-size:10px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.work-motion-toggle{display:none}#work .pj .win{transform:none}}
+
+/* The service heading keeps the former subline typography; the slogan retains its animation. */
+.hero h1.h2s{font-family:var(--body);font-size:1.1rem;font-weight:400;line-height:1.65;letter-spacing:normal;text-transform:none;max-width:740px}
+.hero .hero-slogan{font-family:var(--head);font-weight:700;margin:0}

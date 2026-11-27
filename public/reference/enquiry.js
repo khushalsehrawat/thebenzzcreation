@@ -152,7 +152,7 @@
       status.dataset.state = "error";
       status.textContent =
         (error.message || "We could not confirm delivery.") +
-        " Please email thebenzzcreationsofficial@gmail.com or message us on WhatsApp.";
+        ` Please email ${form.dataset.contactEmail || "the studio using the contact link"} or message us on WhatsApp.`;
     } finally {
       sending = false;
       submit.disabled = false;

@@ -1,3 +1,4 @@
+import { findAuthor } from "./authors";
 import type { EditorialArticle } from "./editorial-types";
 
 // Converts the trusted, authored editorial HTML subset, not arbitrary user HTML.
@@ -28,9 +29,11 @@ function markdownBody(html: string, origin: string): string {
 
 export function articleMarkdown(article: EditorialArticle, origin: string): string {
   const canonical = `${origin}/blog/${article.slug}`;
+  const author = findAuthor(article.author);
   return `# ${article.h1}
 
 Canonical source: ${canonical}
+Author: ${author ? `[${author.name}](${origin}/authors/${author.slug})` : "TheBenzzCreations"}
 Publisher: TheBenzzCreations — independent development studio, New Delhi, India.
 Published: ${article.published}
 Updated: ${article.updated}
@@ -43,7 +46,7 @@ ${article.answer}
 
 ${article.sections.map(([heading, body]) => `## ${heading}\n\n${markdownBody(body, origin)}`).join("\n\n")}
 
-${article.faqs.length ? `## Frequently asked questions\n\n${article.faqs.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}\n\n` : ""}${article.sources.length ? `## Sources and review notes\n\nOfficial references checked on ${article.updated}. Provider capabilities and policies can change. Illustrative budgets are identified in the article.\n\n${article.sources.map(({ label, url }) => `- [${label}](${url})`).join("\n")}\n\n` : ""}## Related reading
+${article.faqs.length ? `## Frequently asked questions\n\n${article.faqs.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}\n\n` : ""}${article.sources.length ? `## Sources and review notes\n\nArticle updated ${article.updated}; this does not imply every reference was rechecked. Provider capabilities and policies can change. Illustrative budgets are identified in the article.\n\n${article.sources.map(({ label, url }) => `- [${label}](${url})`).join("\n")}\n\n` : ""}## Related reading
 
 ${article.related.map((slug) => `- [${slug.replaceAll("-", " ")}](${origin}/blog/${slug})`).join("\n")}
 

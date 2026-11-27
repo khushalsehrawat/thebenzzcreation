@@ -1,3 +1,5 @@
+import { site } from "../src/lib/site";
+
 export const ENQUIRY_SERVICES = [
   { slug: "websites", label: "Custom Website Development" },
   { slug: "mobile-apps", label: "Mobile Application Development" },
@@ -10,7 +12,7 @@ export const ENQUIRY_SERVICES = [
   { slug: "seo-support", label: "SEO, Optimization & Ongoing Support" },
 ] as const;
 
-export const BUSINESS_EMAIL = "thebenzzcreationsofficial@gmail.com";
+export const BUSINESS_EMAIL = site.email;
 // Public access key published on the existing business website; this is not a secret.
 export const WEB3FORMS_PUBLIC_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||

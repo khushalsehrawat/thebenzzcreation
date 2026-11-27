@@ -156,15 +156,15 @@ const guides: Guide[] = [
       { question: "Do I need different pages for SEO, AEO and GEO?", answer: "Usually the same useful page can serve all three aims. Give it a direct answer, supporting details, accurate metadata and internal links. Create a separate page only when it serves a distinct reader need." },
       { question: "How can we tell whether the changes help?", answer: "After publication, review indexing and relevant query impressions and clicks in Search Console. Track useful landing-page journeys and qualified enquiries where measurement is configured. Compare equivalent periods and account for demand changes." },
     ],
-    sources: [google, { label: "Google: helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }, { label: "Google: documentation updates and FAQ rich-result retirement", url: "https://developers.google.com/search/updates#june-2026" }],
+    sources: [google, { label: "Google: helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }, { label: "Google: documentation updates and FAQ rich-result retirement", url: "https://developers.google.com/search/updates#may-2026" }],
     related: ["choose-software-development-agency", "seo-checklist-new-business-website", "website-project-brief"],
     cta: "Make your website answer the questions buyers bring.",
   },
 ];
 
 export const agencyGuides: EditorialArticle[] = guides.map(guide => ({
-  ...guide, key: guide.slug, published: "2026-11-23", updated: "2026-11-23",
-  author: "TheBenzzCreations", category: "Business Software", tags: [guide.service],
+  ...guide, key: guide.slug, published: "2026-11-23", updated: guide.slug === "seo-aeo-geo-business-website" ? "2026-11-27" : "2026-11-23",
+  author: "TheBenzzCreations", category: guide.slug === "seo-aeo-geo-business-website" ? "Development Guides" : "Business Software", tags: [guide.service],
 }));
 
 export const agencyFaqs = [
@@ -195,7 +195,7 @@ const escapeText = (value: string) => value.replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[character]!);
 
-export function agencyGuideSection() {
-  const responses = `<div class="fq agency-prompts">${agencyPromptResponses.map(item => `<details id="prompt-${item.id}" name="agency-prompts" data-agency-prompt><summary><span>${escapeText(item.question)}</span><span class="agency-prompt-action" aria-hidden="true"><span class="agency-prompt-show">View response</span><span class="agency-prompt-hide">Hide response</span></span></summary><p>${escapeText(item.answer)}</p><p><a href="${item.path}">${escapeText(item.link)}</a></p></details>`).join("")}</div>`;
-  return `<section class="wrap seo-content" aria-labelledby="agency-guides-title"><p class="mono">Agency selection / Questions and answers</p><h2 id="agency-guides-title">Clear answers before you build.</h2><p>Explore common questions about software development partners and industry requirements. These answers are published by TheBenzzCreations, with supporting project evidence and detailed planning guides.</p>${responses}<h3 class="agency-guides-heading">Explore the detailed guides</h3><div class="seo-service-grid">${agencyGuides.map(guide => `<article class="seo-card"><h3><a href="/blog/${guide.slug}">${guide.h1}</a></h3><p>${guide.description}</p></article>`).join("")}</div><p>See our most recent <a href="/work/inox">INOX website, app and software project</a>, or explore <a href="/faq">all development FAQs</a>.</p></section>`;
+export function agencyGuideSection(publishedSlugs?: string[]) {
+  const responses = `<div class="fq agency-prompts">${agencyPromptResponses.filter(item => !publishedSlugs || !item.path.startsWith("/blog/") || publishedSlugs.includes(item.path.slice(6))).map(item => `<details id="prompt-${item.id}" name="agency-prompts" data-agency-prompt><summary><span>${escapeText(item.question)}</span><span class="agency-prompt-action" aria-hidden="true"><span class="agency-prompt-show">View response</span><span class="agency-prompt-hide">Hide response</span></span></summary><p>${escapeText(item.answer)}</p><p><a href="${item.path}">${escapeText(item.link)}</a></p></details>`).join("")}</div>`;
+  return `<section class="wrap seo-content" aria-labelledby="agency-guides-title"><p class="mono">Agency selection / Questions and answers</p><h2 id="agency-guides-title">Clear answers before you build.</h2><p>Explore common questions about software development partners and industry requirements. These answers are published by TheBenzzCreations, with supporting project evidence and detailed planning guides.</p>${responses}<h3 class="agency-guides-heading">Explore the detailed guides</h3><div class="seo-service-grid">${agencyGuides.filter(guide => !publishedSlugs || publishedSlugs.includes(guide.slug)).map(guide => `<article class="seo-card"><h3><a href="/blog/${guide.slug}">${guide.h1}</a></h3><p>${guide.description}</p></article>`).join("")}</div><p>See our most recent <a href="/work/inox">INOX website, app and software project</a>, or explore <a href="/faq">all development FAQs</a>.</p></section>`;
 }

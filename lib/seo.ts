@@ -1,3 +1,7 @@
+import { stripScheduledLinks } from "./publication";
+import { site, caseStudies } from "../src/lib/site";
+import { findAuthor, publishedAuthors } from "./authors";
+import { lastContentChange } from "./page-dates";
 import { trustMarkup } from "./trust";
 import { agencyGuideSection } from "./agency-guides";
 import { archivesFor, PAGE_SIZE } from "./blog-archives";
@@ -6,7 +10,7 @@ import { homeAnswer, serviceAnswers } from "./answer-content";
 import { jsonLdMarkup } from "../src/components/JsonLd";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { BRAND_DESCRIPTION, faqs, insights } from "./resources";
+import { BRAND_DESCRIPTION, faqs, insights, scheduledArticleSlugs } from "./resources";
 import { renderEditorialArticle, renderEditorialIndex } from "./editorial-view";
 import {
   BUSINESS,
@@ -66,11 +70,11 @@ export function schemaFor(
     ...(BUSINESS.sameAs.length ? { sameAs: BUSINESS.sameAs } : {}),
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_ORIGIN}/brand-mark.png`,
-      width: 512,
-      height: 512,
+      url: `${SITE_ORIGIN}${BUSINESS.logo.path}`,
+      width: BUSINESS.logo.width,
+      height: BUSINESS.logo.height,
     },
-    address: BUSINESS.address,
+    address: Object.fromEntries(Object.entries(BUSINESS.address).filter(([, value]) => value)),
     image: `${SITE_ORIGIN}/social/home.jpg`,
     knowsAbout: services.map(item => item.name),
     ...(BUSINESS.founder ? { founder: { "@type": "Person", name: BUSINESS.founder.name, jobTitle: BUSINESS.founder.role } } : {}),
@@ -93,7 +97,7 @@ export function schemaFor(
     "@context": "https://schema.org",
     "@graph": [
       organization,
-      { ...organization, "@type": "ProfessionalService", "@id": `${SITE_ORIGIN}/#professional-service`, parentOrganization: { "@id": organizationId } },
+      ...(page.path === "/" ? [{ ...organization, "@type": "ProfessionalService", "@id": `${SITE_ORIGIN}/#professional-service`, parentOrganization: { "@id": organizationId } }] : []),
       {
         "@type": "WebSite",
         "@id": websiteId,
@@ -134,11 +138,18 @@ export function schemaFor(
         : ["/", "/services"].includes(page.path)
           ? services.map(serviceNode)
           : []),
+      ...publishedAuthors().filter(author => page.path === `/authors/${author.slug}` || insights.some(article => page.path === `/blog/${article.slug}` && article.author === author.slug)).map(author => ({
+        "@type": "Person", "@id": `${SITE_ORIGIN}/authors/${author.slug}#person`,
+        name: author.name, jobTitle: author.role, description: author.bio,
+        url: `${SITE_ORIGIN}/authors/${author.slug}`,
+        sameAs: [...new Set([...(author.linkedin ? [author.linkedin] : []), ...author.sameAs])],
+        worksFor: { "@id": organizationId },
+      })),
       ...insights.filter((item) => page.path === `/blog/${item.slug}`).map((item) => ({
         "@type": "Article", "@id": `${url}#article`, headline: item.h1,
         description: item.description, datePublished: item.published, dateModified: item.updated,
         mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": organizationId },
-        author: { "@id": organizationId },
+        author: { "@id": findAuthor(item.author) ? `${SITE_ORIGIN}/authors/${findAuthor(item.author)!.slug}#person` : organizationId },
         ...(item.sources.length ? { citation: item.sources.map(({ label, url: sourceUrl }) => ({ "@type": "CreativeWork", name: label, url: sourceUrl })) } : {}),
         image: `${SITE_ORIGIN}/social/${page.key}.jpg`, inLanguage: "en-IN",
         articleSection: item.category, isPartOf: { "@id": `${SITE_ORIGIN}/blog#blog` },
@@ -209,7 +220,7 @@ export function renderHead(
     "8MsySZqeSGdkv-ve9SoSqPVqLD5NZ5vmL2MfO2t8LVI";
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${preload}<title>${escapeHtml(page.title)}</title><meta name="description" content="${escapeHtml(page.description)}">
-<link rel="canonical" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}"><link rel="alternate" type="application/rss+xml" title="TheBenzzCreations Blog" href="/feed.xml">${insights.some((article) => page.path === `/blog/${article.slug}`) ? `<link rel="alternate" type="text/markdown" href="${url}/index.md">` : ""}<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}"><link rel="alternate" type="application/rss+xml" title="TheBenzzCreations Blog" href="/feed.xml">${insights.some((article) => page.path === `/blog/${article.slug}`) ? `<link rel="alternate" type="text/markdown" href="${url}/index.md">` : ""}<meta name="robots" content="${page.robots?.index === false ? "noindex" : "index"},follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="${article ? "article" : "website"}">${article ? `<meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}"><meta property="article:section" content="${escapeHtml(article.category)}">` : ""}<meta property="og:site_name" content="TheBenzzCreations"><meta property="og:locale" content="en_IN"><meta property="og:url" content="${url}"><meta property="og:title" content="${escapeHtml(page.title)}"><meta property="og:description" content="${escapeHtml(page.description)}"><meta property="og:image" content="${image}"><meta property="og:image:secure_url" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHtml(page.title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(page.title)}"><meta name="twitter:description" content="${escapeHtml(page.description)}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${escapeHtml(page.title)}"><meta name="theme-color" content="#141518">
 ${verification ? `<meta name="google-site-verification" content="${escapeHtml(verification)}">` : ""}
@@ -226,12 +237,15 @@ ${homepage ? '<script defer src="/reference/background-loader.js"></script>' : "
 }
 
 function seoFooter() {
-  return `<div class="wrap seo-footer-links"><nav aria-label="Service information">${services.map((item) => `<a href="/services/${item.slug}">${escapeHtml(item.name)}</a>`).join("")}</nav><div><a href="mailto:${BUSINESS.email}">Email the studio</a><a href="tel:${BUSINESS.telephone}">Call the studio</a><a href="https://wa.me/${BUSINESS.telephone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>${BUSINESS.bookingUrl ? `<a href="${escapeHtml(BUSINESS.bookingUrl)}">Book a project discussion</a>` : ""}<a href="/services">All services</a><a href="/work">Project details</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/pricing">Pricing</a><a href="/global-services">Working internationally</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/feed.xml">Blog RSS feed</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button></div></div>`;
+  return `<div class="wrap seo-footer-links">${socialLinks()}<nav aria-label="Service information">${services.map((item) => `<a href="/services/${item.slug}">${escapeHtml(item.name)}</a>`).join("")}</nav><div><a href="mailto:${BUSINESS.email}">Email the studio</a><a href="tel:${BUSINESS.telephone}">Call the studio</a><a href="https://wa.me/${BUSINESS.telephone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>${BUSINESS.bookingUrl ? `<a href="${escapeHtml(BUSINESS.bookingUrl)}">Book a project discussion</a>` : ""}<a href="/services">All services</a><a href="/work">Project details</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/pricing">Pricing</a><a href="/global-services">Working internationally</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/feed.xml">Blog RSS feed</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button></div></div>`;
 }
 
 const readTemplate = () =>
   readFile(path.join(process.cwd(), "site", "index.html"), "utf8").then((html) =>
-    html.replace('<a href="#faq">FAQ</a>', '<a href="/blog">Blog</a><a href="#faq">FAQ</a>'),
+    html.replaceAll(site.fallbackEmail, site.email)
+      .replace('<form id="f"', `<form id="f" data-contact-email="${escapeHtml(site.email)}"`)
+      .replace('<a href="#faq">FAQ</a>', '<a href="/blog">Blog</a><a href="#faq">FAQ</a>')
+      .replace(/<select name="budget">[\s\S]*?<\/select>/, budgetSelect()),
   );
 
 export function serviceRows() {
@@ -281,7 +295,7 @@ export async function renderHome() {
     );
   });
   html = html.replace('</main>', '<section class="wrap seo-content"><h2>Build with a team that works worldwide.</h2><p>From New Delhi, we welcome project enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and beyond. Agree the scope, review schedule and launch responsibilities before development begins.</p><a class="seo-text-link" href="/global-services">How international delivery works</a><a class="seo-text-link" href="/faq">Read project FAQs</a><a class="seo-text-link" href="/blog">Prepare your project</a></section></main>');
-  html = html.replace("</main>", `${agencyGuideSection()}</main>`);
+  html = html.replace("</main>", `${agencyGuideSection(insights.map(article => article.slug))}</main>`);
   html = html.replace("</footer>", `${seoFooter()}</footer>`);
   html = html.replace('</head>', '<link rel="stylesheet" href="/reference/service-scroll.css"></head>');
   html = html.replace('</body>', '<script defer src="/reference/service-scroll.js"></script></body>');
@@ -291,12 +305,55 @@ export async function renderHome() {
     /<script src="(\/reference\/[^\"]+\.js)"><\/script>/g,
     '<script defer src="$1"></script>',
   );
-  html = html.replace(/(<main\b[^>]*>)/, `$1${quickAnswer(homeAnswer)}`).replace('</main>', `${trustMarkup()}${revisionNote()}</main>`);
-  return html;
+  html = html.replace(/(<main\b[^>]*>)/, `$1${quickAnswer(homeAnswer)}`).replace('</main>', `${trustMarkup()}${revisionNote(page.path)}</main>`);
+  return stripScheduledLinks(html, scheduledArticleSlugs);
 }
 
-function revisionNote() {
-  return `<p class="wrap seo-revision">By <a href="/about">TheBenzzCreations</a> ? Last updated <time datetime="${CONTENT_UPDATED}">${CONTENT_UPDATED}</time></p>`;
+function socialLinks() {
+  return site.socialLinks.length ? `<nav aria-label="Social profiles">${site.socialLinks.map(item => `<a href="${escapeHtml(item.url)}" rel="me noopener noreferrer" target="_blank">${escapeHtml(item.label)}</a>`).join(" &middot; ")}</nav>` : "";
+}
+
+function budgetSelect() {
+  // These are enquiry bands, not service prices or currency conversions.
+  const groups: [string, string[]][] = [
+    ["INR", ["Under INR 50,000", "INR 50,000–200,000", "INR 200,000+"]],
+    ["USD", ["Under USD 1,000", "USD 1,000–5,000", "USD 5,000+"]],
+    ["GBP", ["Under GBP 1,000", "GBP 1,000–5,000", "GBP 5,000+"]],
+    ["AED", ["Under AED 5,000", "AED 5,000–20,000", "AED 20,000+"]],
+    ["CAD", ["Under CAD 2,000", "CAD 2,000–10,000", "CAD 10,000+"]],
+  ];
+  return `<select name="budget"><option value="">Not sure yet</option>${groups.map(([currency, bands]) => `<optgroup label="${currency}">${bands.map(band => `<option>${escapeHtml(band)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+}
+
+function teamMarkup() {
+  const team = publishedAuthors();
+  return team.length ? `<section aria-labelledby="team-title"><h2 id="team-title">Our team</h2>${team.map(author => `<article><h3><a href="/authors/${author.slug}">${escapeHtml(author.name)}</a></h3><p>${escapeHtml(author.role)}</p><p>${escapeHtml(author.bio)}</p></article>`).join("")}</section>` : "";
+}
+
+export function caseStudyMarkup(slug: string) {
+  const study = caseStudies[slug];
+  if (!study) return "";
+  const images = study.screenshots?.length ? `<section class="wrap seo-content" aria-label="Project screenshots">${study.screenshots.map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`).join("")}</section>` : "";
+  const quote = study.clientQuote;
+  const testimonial = quote?.text && quote.name ? `<section class="wrap seo-content" aria-label="Client feedback"><figure><blockquote>${escapeHtml(quote.text)}</blockquote><figcaption>${escapeHtml(quote.name)}${quote.role ? `, ${escapeHtml(quote.role)}` : ""}${quote.sourceUrl ? ` <a href="${escapeHtml(quote.sourceUrl)}">Source</a>` : ""}</figcaption></figure></section>` : "";
+  const outcomes = study.outcomes?.length ? `<section class="wrap seo-content"><h2>Project outcomes</h2><ul>${study.outcomes.map(outcome => `<li>${escapeHtml(outcome)}</li>`).join("")}</ul></section>` : "";
+  const metrics = study.metrics?.length ? `<section class="wrap seo-content"><h2>Measured results</h2><dl>${study.metrics.map(metric => `<dt>${escapeHtml(metric.label)}</dt><dd>${escapeHtml(metric.value)} — ${escapeHtml(metric.context)}${metric.sourceUrl ? ` <a href="${escapeHtml(metric.sourceUrl)}">Source</a>` : ""}</dd>`).join("")}</dl></section>` : "";
+  return images + testimonial + outcomes + metrics;
+}
+
+export async function renderAuthor(slug: string) {
+  const author = findAuthor(slug);
+  const page = publicPages.find(page => page.path === `/authors/${slug}`);
+  if (!author || !page) return undefined;
+  const links = [...new Set([...(author.linkedin ? [author.linkedin] : []), ...author.sameAs])];
+  const articles = insights.filter(article => article.author === slug);
+  return pageShell(page, [["Home", "/"], ["About", "/about"], [author.name, page.path]],
+    `<article class="wrap seo-intro"><h1>${escapeHtml(author.name)}</h1><p>${escapeHtml(author.role)}</p><p>${escapeHtml(author.bio)}</p>${links.length ? `<nav aria-label="Author profiles">${links.map((url, index) => `<a rel="me" href="${escapeHtml(url)}">${url === author.linkedin ? "LinkedIn" : `Profile ${index + 1}`}</a>`).join(" &middot; ")}</nav>` : ""}</article>${articles.length ? `<section class="wrap seo-content"><h2>Published guides</h2><ul>${articles.map(article => `<li><a href="/blog/${article.slug}">${escapeHtml(article.h1)}</a></li>`).join("")}</ul></section>` : ""}`);
+}
+
+function revisionNote(pathname: string) {
+  const updated = lastContentChange(pathname);
+  return `<p class="wrap seo-revision">By <a href="/about">TheBenzzCreations</a> &middot; Last updated <time datetime="${updated}">${updated}</time></p>`;
 }
 function quickAnswer(answer: string) {
   return `<section class="wrap seo-content quick-answer" aria-label="Quick answer"><p><strong>Quick answer</strong></p><p>${escapeHtml(answer)}</p></section>`;
@@ -323,7 +380,7 @@ export async function pageShell(
       .replace("</footer>", `${seoFooter()}</footer>`) || "";
   const guides = service ? insights.filter((item) => item.service === service.slug || (item.tags || []).includes(service.slug)).concat(insights.filter(item => item.service !== service.slug).slice(0, 3)).filter((item, index, all) => all.findIndex(other => other.slug === item.slug) === index) : [];
   const reading = guides.length ? `<section class="wrap seo-content"><h2>Plan before you build</h2><div class="seo-service-grid">${guides.map((item) => `<article class="seo-card"><h3><a href="/blog/${item.slug}">${escapeHtml(item.h1)}</a></h3><p>${escapeHtml(item.description)}</p></article>`).join("")}</div></section>` : "";
-  return `<!DOCTYPE html><html lang="en-IN" class="no-js"><head>${renderHead(page, crumbs, service)}</head><body id="top" class="seo-page"><a class="skip" href="#main">Skip to content</a>${header}<main id="main" tabindex="-1"><div class="wrap">${breadcrumbs(crumbs)}</div>${service ? quickAnswer(serviceAnswers[service.slug]) : ""}${content}${entityContent(page.path)}${reading}${trustMarkup()}${revisionNote()}</main>${footer}<script defer src="/reference/navigation.js"></script></body></html>`;
+  return stripScheduledLinks(`<!DOCTYPE html><html lang="en-IN" class="no-js"><head>${renderHead(page, crumbs, service)}</head><body id="top" class="seo-page"><a class="skip" href="#main">Skip to content</a>${header}<main id="main" tabindex="-1"><div class="wrap">${breadcrumbs(crumbs)}</div>${service ? quickAnswer(serviceAnswers[service.slug]) : ""}${content}${entityContent(page.path)}${reading}${trustMarkup()}${revisionNote(page.path)}</main>${footer}<script defer src="/reference/navigation.js"></script></body></html>`, scheduledArticleSlugs);
 }
 
 function serviceCards(items: Service[]) {
@@ -408,14 +465,14 @@ export async function renderProject(slug: string) {
       ["Work", "/work"],
       [project.name, page.path],
     ],
-    `<section class="wrap seo-intro"><p class="mono">${project.slug === "inox" ? "Most recent project / Website / App / Software" : "Published website / Interface project"}</p><h1>${escapeHtml(project.name)}<span>A purpose-built digital experience.</span></h1><p>${escapeHtml(project.summary)}</p>${project.external ? `<a class="btn" href="${project.external}" target="_blank" rel="noopener noreferrer">Visit the published website</a>` : `<a class="btn" href="/contact">Discuss a similar project</a>`}</section><figure class="wrap seo-project-image">${projectImage(project, true)}<figcaption>${project.slug === "inox" ? "INOX project cover: website, app and software development." : "Preview from the studio's existing published portfolio."}</figcaption></figure><section class="wrap seo-content seo-detail"><div><h2>The challenge.</h2><p>${escapeHtml(project.challenge)}</p><h2>The approach.</h2><p>${escapeHtml(project.approach)}</p>${project.slug === "inox" ? `<h2>Complete product development</h2><p>Our work covers the complete INOX website, app and software, bringing the public brand experience and business applications into one development engagement.</p><ul><li>Website development with product collections, search, catalogues and enquiry journeys.</li><li>App development that extends the INOX digital experience beyond the website.</li><li>Custom business software and backend development.</li><li>DevOps, deployment workflows and ongoing application delivery.</li></ul><h2>Modern engineering and DevOps</h2><p>Development extends beyond individual screens. Our approach brings together frontend and backend engineering, release preparation, deployment and maintenance so the website, app and software can evolve as the business grows.</p><p>DevOps connects development with day-to-day delivery: managing application configuration, preparing releases, checking deployments and supporting subsequent updates. Performance, maintainability and dependable operation guide the work alongside the user experience.</p><h2>More applications in development</h2><p>INOX is our most recent project and an ongoing development engagement. Additional applications are currently in progress, extending the work beyond the completed website, app and software. Further project details will be shared as those applications are ready.</p>` : `<h2>Published outcome</h2><p>The linked interface and screenshot show the published work. No independently measured conversion, revenue or usage outcomes are available on this page.</p>`}${project.slug === "inox" ? "" : `<h2>Stack and project timeline</h2><p>Implementation stack, commissioning status and delivery dates have not been confirmed for public attribution. Contact the studio to discuss relevant implementation requirements for your own project.</p>`}</div><aside class="seo-card"><h2>Related services</h2><ul>${project.services
+    `<section class="wrap seo-intro"><p class="mono">${project.slug === "inox" ? "Most recent project / Website / App / Software" : "Published website / Interface project"}</p><h1>${escapeHtml(project.name)}<span>A purpose-built digital experience.</span></h1><p>${escapeHtml(project.summary)}</p>${project.external ? `<a class="btn" href="${project.external}" target="_blank" rel="noopener noreferrer">Visit the published website</a>` : `<a class="btn" href="/contact">Discuss a similar project</a>`}</section><figure class="wrap seo-project-image">${projectImage(project, true)}<figcaption>${project.slug === "inox" ? "INOX project cover: website, app and software development." : "Preview from the studio's existing published portfolio."}</figcaption></figure><section class="wrap seo-content seo-detail"><div><h2>The challenge.</h2><p>${escapeHtml(project.challenge)}</p><h2>The approach.</h2><p>${escapeHtml(project.approach)}</p>${project.slug === "inox" ? `<h2>Complete product development</h2><p>Our work covers the complete INOX website, app and software, bringing the public brand experience and business applications into one development engagement.</p><ul><li>Website development with product collections, search, catalogues and enquiry journeys.</li><li>App development that extends the INOX digital experience beyond the website.</li><li>Custom business software and backend development.</li><li>DevOps, deployment workflows and ongoing application delivery.</li></ul><h2>Modern engineering and DevOps</h2><p>Development extends beyond individual screens. Our approach brings together frontend and backend engineering, release preparation, deployment and maintenance so the website, app and software can evolve as the business grows.</p><p>DevOps connects development with day-to-day delivery: managing application configuration, preparing releases, checking deployments and supporting subsequent updates. Performance, maintainability and dependable operation guide the work alongside the user experience.</p><h2>More applications in development</h2><p>INOX is our most recent project and an ongoing development engagement. Additional applications are currently in progress, extending the work beyond the completed website, app and software. Further project details will be shared as those applications are ready.</p>` : `<h2>Published outcome</h2><p>The linked interface and screenshot show the published work.${caseStudies[slug]?.metrics?.length || caseStudies[slug]?.outcomes?.length ? "" : " No independently measured conversion, revenue or usage outcomes are available on this page."}</p>`}${project.slug === "inox" ? "" : `<h2>Stack and project timeline</h2><p>Implementation stack, commissioning status and delivery dates have not been confirmed for public attribution. Contact the studio to discuss relevant implementation requirements for your own project.</p>`}</div><aside class="seo-card"><h2>Related services</h2><ul>${project.services
       .map((slug) => {
         const item = services.find((service) => service.slug === slug)!;
         return `<li><a href="/services/${item.slug}">${escapeHtml(item.name)}</a></li>`;
       })
       .join(
         "",
-      )}</ul><p>Explore these services for a similar website, app or software project.</p></aside></section><section class="wrap seo-content"><h2 class="seo-section-title">More published work.</h2>${projectCards(projects.filter((item) => item.slug !== project.slug))}</section>${contactBand()}`,
+      )}</ul><p>Explore these services for a similar website, app or software project.</p></aside></section><section class="wrap seo-content"><h2 class="seo-section-title">More published work.</h2>${projectCards(projects.filter((item) => item.slug !== project.slug))}</section>${caseStudyMarkup(slug)}${contactBand()}`,
   );
 }
 
@@ -433,11 +490,11 @@ export async function renderPrivacy() {
 
 export async function renderInformation(pathname: string) {
   const page = publicPages.find((item) => item.path === pathname)!;
-  const contact = `<p>Email: <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p><p>Telephone: <a href="tel:${BUSINESS.telephone}">${BUSINESS.telephone}</a></p><p>Based in ${BUSINESS.location}. We collaborate remotely worldwide.</p><a class="btn" href="/#contact">Send a project enquiry</a>`;
+  const contact = `<p>Email: <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p><p>Telephone: <a href="tel:${BUSINESS.telephone}">${BUSINESS.telephone}</a></p><p>Based in ${BUSINESS.location}. We collaborate remotely worldwide.${BUSINESS.address.streetAddress ? ` Address: ${escapeHtml([BUSINESS.address.streetAddress, BUSINESS.address.addressLocality, BUSINESS.address.addressRegion, BUSINESS.address.postalCode, BUSINESS.address.addressCountry].filter(Boolean).join(", "))}.` : ""}</p><a class="btn" href="/#contact">Send a project enquiry</a>`;
   const content = pathname === "/pricing"
     ? `<h1>Project pricing</h1><p>Every project is scoped individually for clients worldwide. Prices are available on request, based on your scope, requirements and timeline.</p><h2>Essential Presence</h2><p>A website or landing page for a credible online presence. Pricing on request.</p><h2>Signature Digital Experience</h2><p>A custom website with a stronger identity and a clear enquiry journey. Custom quote.</p><h2>Custom Product Engineering</h2><p>Mobile apps, software platforms, e-commerce systems and AI integrations. Custom quote.</p><h2>Ongoing Partnership</h2><p>Maintenance, deployment, optimisation and development support. Pricing on request.</p><h2>What determines the quote?</h2><p>Page count, content preparation, custom functionality, integrations and review requirements determine the quote. Deliverables, third-party costs, timeline and support are defined in your individual proposal.</p><h2>Request an estimate</h2><p>Share your goals, required features, budget and important dates. You can contact us directly without JavaScript or an account.</p>${contact}`
     : pathname === "/about"
-    ? `<h1>About TheBenzzCreations</h1><p>${BRAND_DESCRIPTION}</p><h2>Design and engineering in one scope</h2><p>Published capabilities include React and Next.js websites, React Native applications, Node.js and Java / Spring Boot backends, business dashboards, e-commerce and AI integration. The technology follows your users, workflow and maintenance requirements.</p><h2>Published work</h2><p>Explore <a href="/work/nsar-workshop">NSAR Workshop</a>, <a href="/work/swiftpdf">SwiftPDF</a> and a <a href="/work/therapist-website">therapist website</a>. These pages describe published interfaces without claiming unverified customer results.</p><h2>Working across borders</h2><p>We welcome enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and other markets. Review overlap, channels and milestones are agreed for each engagement. <a href="/global-services">See how to plan international delivery</a>.</p><p>Explore our <a href="/services">services</a>, <a href="/work">published projects</a> and <a href="/#process">process</a>.</p>${contact}`
+    ? `<h1>About TheBenzzCreations</h1><p>${BRAND_DESCRIPTION}</p><h2>Design and engineering in one scope</h2><p>Published capabilities include React and Next.js websites, React Native applications, Node.js and Java / Spring Boot backends, business dashboards, e-commerce and AI integration. The technology follows your users, workflow and maintenance requirements.</p><h2>Published work</h2><p>Explore <a href="/work/nsar-workshop">NSAR Workshop</a>, <a href="/work/swiftpdf">SwiftPDF</a> and a <a href="/work/therapist-website">therapist website</a>. These pages describe published interfaces without claiming unverified customer results.</p>${teamMarkup()}<h2>Working across borders</h2><p>We welcome enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and other markets. Review overlap, channels and milestones are agreed for each engagement. <a href="/global-services">See how to plan international delivery</a>.</p><p>Explore our <a href="/services">services</a>, <a href="/work">published projects</a> and <a href="/#process">process</a>.</p>${contact}`
     : pathname === "/contact"
       ? `<h1>Contact TheBenzzCreations</h1><p>Share your business need, intended users, country or time zone and important dates so we can discuss scope and the next step. Include essential features and any existing systems that need to connect. Budget and timeline details are optional; every estimate follows a scope review. Please avoid sending passwords or sensitive customer data. See our <a href="/privacy">privacy policy</a> for enquiry handling and <a href="/blog/website-project-brief">project brief guide</a> for a useful starting point.</p>${contact}`
       : `<h1>Website terms of use</h1><p>Updated ${CONTENT_UPDATED}.</p><h2>Website information</h2><p>This website describes our services and published portfolio. Illustrative product concepts are identified separately from published projects. External websites are operated by their respective providers.</p><h2>Project enquiries</h2><p>Sending an enquiry starts a discussion. Project deliverables, integrations, third-party costs, timeline and support are defined in an individual proposal agreed with you.</p><h2>Privacy and contact</h2><p>See our <a href="/privacy">privacy policy</a> for enquiry handling and optional analytics choices. For questions about this website, <a href="/contact">contact us</a>.</p>`;
@@ -454,10 +511,10 @@ export async function renderResource(pathname: string) {
     if (guide) crumbs.push([guide.h1, pathname]);
     return pageShell(page, crumbs, guide
       ? renderEditorialArticle(guide, insights, SITE_ORIGIN)
-      : renderEditorialIndex(insights.slice(0, PAGE_SIZE)) + agencyGuideSection() + blogNavigation() + contactBand());
+      : renderEditorialIndex(insights.slice(0, PAGE_SIZE)) + agencyGuideSection(insights.map(article => article.slug)) + blogNavigation() + contactBand());
   }
   const content = pathname === "/faq"
-    ? `<section class="wrap seo-intro"><p class="mono">Project questions / Practical answers</p><h1>Before we build.<span>Your questions, answered.</span></h1><p>Compare software development agencies, explore industry requirements and get answers about scope, DevOps, pricing and search visibility. Project-specific commitments are confirmed in your proposal.</p></section><div class="wrap seo-content"><div class="faq-search" hidden><label for="faq-query">Search questions and answers</label><input id="faq-query" type="search" autocomplete="off" placeholder="Try payments, timeline or source code"><p id="faq-results" role="status" aria-live="polite"></p></div><nav class="faq-categories" aria-label="FAQ categories">${[...new Set(faqs.map((item) => item.category))].map((category, i) => `<a href="#category-${i}">${escapeHtml(category)}</a>`).join("")}</nav>${[...new Set(faqs.map((item) => item.category))].map((category, i) => `<section data-faq-category id="category-${i}"><h2>${escapeHtml(category)}</h2><div class="fq">${faqs.filter((item) => item.category === category).map((item) => `<details id="${item.id}" data-faq><summary>${escapeHtml(item.question)}<span class="pl" aria-hidden="true">+</span></summary><p>${escapeHtml(item.answer)} <a href="${item.path}">${escapeHtml(item.link)}</a>.</p></details>`).join("")}</div></section>`).join("")}</div>${agencyGuideSection()}<script defer src="/reference/faq.js"></script>`
+    ? `<section class="wrap seo-intro"><p class="mono">Project questions / Practical answers</p><h1>Before we build.<span>Your questions, answered.</span></h1><p>Compare software development agencies, explore industry requirements and get answers about scope, DevOps, pricing and search visibility. Project-specific commitments are confirmed in your proposal.</p></section><div class="wrap seo-content"><div class="faq-search" hidden><label for="faq-query">Search questions and answers</label><input id="faq-query" type="search" autocomplete="off" placeholder="Try payments, timeline or source code"><p id="faq-results" role="status" aria-live="polite"></p></div><nav class="faq-categories" aria-label="FAQ categories">${[...new Set(faqs.map((item) => item.category))].map((category, i) => `<a href="#category-${i}">${escapeHtml(category)}</a>`).join("")}</nav>${[...new Set(faqs.map((item) => item.category))].map((category, i) => `<section data-faq-category id="category-${i}"><h2>${escapeHtml(category)}</h2><div class="fq">${faqs.filter((item) => item.category === category).map((item) => `<details id="${item.id}" data-faq><summary>${escapeHtml(item.question)}<span class="pl" aria-hidden="true">+</span></summary><p>${escapeHtml(item.answer)} <a href="${item.path}">${escapeHtml(item.link)}</a>.</p></details>`).join("")}</div></section>`).join("")}</div>${agencyGuideSection(insights.map(article => article.slug))}<script defer src="/reference/faq.js"></script>`
     : pathname === "/global-services"
       ? `<section class="wrap seo-intro"><p class="mono">New Delhi / Working worldwide</p><h1>International projects.<span>A clear way to work together.</span></h1><p>Custom websites, mobile apps, business software and automation for startups and growing businesses. Based in New Delhi, India, we welcome remote enquiries from the United States, United Kingdom, Canada, UAE including Dubai, and worldwide.</p><a class="btn" href="/#contact">Discuss your project</a></section><section class="wrap seo-content seo-detail"><div><h2>Start with the business workflow</h2><p>Share the audience, the task they need to complete and the systems already in place. Separate essential launch features from later ideas. We review the requirements before agreeing deliverables, dependencies and a schedule.</p><h2>Plan reviews across time zones</h2><p>Tell us your country and time zone when enquiring. Meeting overlap, communication channels, decision makers and feedback milestones are agreed for the engagement. Consolidated written feedback helps keep asynchronous work clear.</p><h2>Design for the market you serve</h2><p>A US or Canadian launch may need regional date formats, multiple time zones and suitable payment options. UK projects may need their own content and billing conventions. UAE projects may involve AED pricing or a separately scoped Arabic interface. India-focused products may need INR and local payment workflows. These are discovery questions, not default features or claims of regulatory compliance.</p><p>Currency, payment provider availability, invoicing, privacy requirements and data hosting constraints depend on your business and customers. Your team approves business rules and obtains any specialist advice needed; technical requirements are agreed before implementation.</p><h2>Make launch responsibilities explicit</h2><p>Define who provides content, approves designs, owns domains and provider accounts, tests the workflow and maintains the system. Confirm source-code terms, third-party fees and support scope in the proposal. We do not list overseas offices or promise round-the-clock availability.</p></div><aside class="seo-card"><h2>A useful first message</h2><ul><li>Your business and intended users</li><li>Country, time zone and review availability</li><li>Core workflow and essential features</li><li>Existing website or system integrations</li><li>Target launch date and constraints</li><li>Optional budget range</li></ul><a href="/blog/website-project-brief">Prepare your brief</a><p><a href="/pricing">How project estimates work</a></p></aside></section><section class="wrap seo-content"><h2>Choose a starting point</h2>${serviceCards(services.slice(0, 5))}<p><a href="/faq#international">International project FAQs</a> · <a href="/about">Meet the studio</a> · <a href="/work">Published projects</a></p></section>`
       : "";
@@ -466,12 +523,18 @@ export async function renderResource(pathname: string) {
 
 function blogNavigation(current = 1) {
   const pages = Math.ceil(insights.length / PAGE_SIZE);
-  return `<nav class="wrap seo-content" aria-label="Blog pages">${Array.from({ length: pages }, (_, index) => `<a href="${index ? `/blog/page/${index + 1}` : "/blog"}"${index + 1 === current ? ' aria-current="page"' : ""}>Blog page ${index + 1}</a>`).join(" ? ")}</nav><nav class="wrap seo-content" aria-label="Blog categories and tags">${archivesFor(insights).filter(item => item.kind !== "page").map(item => `<a href="${item.path}">${escapeHtml(item.label.replaceAll("-", " "))} ${item.kind === "tag" ? "tag" : "guides"}</a>`).join(" ? ")}</nav>`;
+  const pageUrl = (number: number) => number === 1 ? "/blog" : `/blog/page/${number}`;
+  const previous = current > 1 ? `<a href="${pageUrl(current - 1)}" rel="prev">Previous blog page</a> · ` : "";
+  const next = current > 0 && current < pages ? ` · <a href="${pageUrl(current + 1)}" rel="next">Next blog page</a>` : "";
+  return `<nav class="wrap seo-content" aria-label="Blog pages">${previous}${Array.from({ length: pages }, (_, index) => `<a href="${pageUrl(index + 1)}"${index + 1 === current ? ' aria-current="page"' : ""}>Blog page ${index + 1}</a>`).join(" · ")}${next}</nav><nav class="wrap seo-content" aria-label="Blog categories">${archivesFor(insights).filter(item => item.kind === "category").map(item => `<a href="${item.path}">${escapeHtml(item.displayName)}</a>`).join(" · ")}</nav>`;
 }
 export async function renderBlogArchive(pathname: string) {
   const archive = archivesFor(insights).find(item => item.path === pathname);
   const page = publicPages.find(item => item.path === pathname);
   if (!archive || !page) return undefined;
-  const content = renderEditorialIndex(archive.articles).replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${escapeHtml(archive.label.replaceAll("-", " "))} ${archive.kind === "page" ? "" : archive.kind === "tag" ? "topic guides" : "category guides"}</h1>`);
-  return pageShell(page, [["Home", "/"], ["Blog", "/blog"], [archive.label, pathname]], content + blogNavigation(archive.kind === "page" ? Number(archive.label.slice(5)) : 0));
+  const heading = archive.kind === "page"
+    ? `Website, app and software planning guides — Page ${archive.path.split("/").at(-1)}`
+    : `${archive.displayName}: ${archive.kind === "tag" ? "topic articles" : "planning articles"}`;
+  const content = renderEditorialIndex(archive.articles, false).replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${escapeHtml(heading)}</h1>`);
+  return pageShell(page, [["Home", "/"], ["Blog", "/blog"], [archive.label, pathname]], content + blogNavigation(archive.kind === "page" ? Number(archive.path.split("/").at(-1)) : 0));
 }

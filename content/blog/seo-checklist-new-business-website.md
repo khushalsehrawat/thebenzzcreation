@@ -3,6 +3,7 @@
   "title": "SEO Checklist for a New Business Website: Launch Guide",
   "description": "Check a new website for crawlability, metadata, canonical URLs, useful content, structured data, internal links, accessibility and measurement before launch.",
   "date": "2026-11-21",
+  "publishDate": "2026-11-21",
   "updated": "2026-11-21",
   "author": "TheBenzzCreations",
   "tags": [

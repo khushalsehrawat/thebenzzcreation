@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { isPublished, realDate } from "./publication";
 import type { EditorialArticle } from "./editorial-types";
 
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -25,21 +26,30 @@ export function markdownHtml(body: string): string {
   }).join("");
 }
 
-export function loadArticles(): EditorialArticle[] {
+type ArticleSources = { file: string; source: string }[];
+type LoadOptions = { includeScheduled?: boolean; today?: string };
+export function loadArticles(options: LoadOptions = {}): EditorialArticle[] {
   const directory = path.join(process.cwd(), "content", "blog");
-  return readdirSync(directory).filter(file => file.endsWith(".md")).sort().map(file => {
-    const source = readFileSync(path.join(directory, file), "utf8").replace(/\r\n/g, "\n");
+  const sources = readdirSync(directory).filter(file => file.endsWith(".md")).sort()
+    .map(file => ({ file, source: readFileSync(path.join(directory, file), "utf8") }));
+  return parseArticleSources(sources, options);
+}
+
+export function parseArticleSources(sources: ArticleSources, options: LoadOptions = {}): EditorialArticle[] {
+  return sources.map(({ file, source: raw }) => {
+    const source = raw.replace(/\r\n/g, "\n");
     const match = source.match(/^---\n([\s\S]+?)\n---\n([\s\S]*)$/);
     if (!match) throw new Error(`${file}: missing JSON-compatible YAML frontmatter`);
     const front = JSON.parse(match[1]);
-    for (const field of ["title", "description", "date", "updated", "author", "tags", "faq", "service", "h1", "intro", "answer", "category"]) {
+    for (const field of ["title", "description", "date", "publishDate", "updated", "author", "tags", "faq", "service", "h1", "intro", "answer", "category"]) {
       if (front[field] === undefined) throw new Error(`${file}: missing ${field}`);
     }
+    for (const field of ["date", "publishDate", "updated"]) if (!realDate(front[field])) throw new Error(`${file}: invalid ${field}`);
     const slug = file.slice(0, -3);
     const sections: [string, string][] = match[2].split(/^## /m).filter(Boolean).map(section => {
       const end = section.indexOf("\n");
       return [section.slice(0, end).trim(), front.format === "trusted-html" ? section.slice(end).trim() : markdownHtml(section.slice(end))];
     });
-    return { ...front, slug, key: slug, published: front.date, faqs: front.faq, sections } as EditorialArticle;
-  });
+    return { ...front, slug, key: slug, published: front.publishDate, faqs: front.faq, sections } as EditorialArticle;
+  }).filter(article => options.includeScheduled || isPublished(article, options.today));
 }

@@ -1,3 +1,4 @@
+import { selectPublishedArticles } from "./publication";
 import { approvedPricingContent } from "./editorial-pricing";
 import { agencyFaqs, agencyGuides } from "./agency-guides";
 import { archivesFor, archiveMetadata } from "./blog-archives";
@@ -40,6 +41,8 @@ const legacyInsights = [
     intro: "A useful brief explains the decisions a website must support. You do not need a finished technical specification, but clear inputs make scope and estimates easier to compare.",
     service: "website-development",
     sections: [
+      ["A brief you can copy into your enquiry", "Business goal: [the visitor action and why it matters]. Audience: [customer types, countries, languages and devices]. First release: [one complete journey, including failure handling]. Content: [page list, existing URLs, approved assets and named content owner]. Editing: [who updates which records]. Integrations: [provider, required operation, available documentation and access owner]. Constraints: [launch reason, budget envelope, currency and review availability]. Acceptance: [observable checks and the person signing off]. Handover: [repository, domain, hosting, analytics and support owners]. Replace each bracket with a specific answer; mark unknowns for discovery."],
+      ["Worked example: a service business enquiry site", "A useful first release might contain five service pages, two reviewed project examples and an enquiry journey. The business supplies final copy and images; the team implements reusable templates, form validation, email delivery and confirmation. Acceptance includes keyboard completion, a delivery-failure test, working internal links and redirects from retained legacy URLs. Checkout, customer accounts, translations and a CRM integration are excluded until separately scoped. Attach sample content and ask suppliers to flag dependencies before comparing their totals."],
       ["Start with one business goal", "Describe the audience and the action that matters: requesting an estimate, booking an appointment or placing an order. List the information visitors need before taking that action. For a service business, that might mean service scope, examples, coverage and a contact route rather than a large feature list."],
       ["Inventory the content and URLs", "List existing pages, useful search landing pages, images and downloadable files. Identify who approves copy and whether new writing or photography is required. If replacing a site, keep an inventory of important URLs so redirects can be planned before launch. Do not send passwords in a brief."],
       ["Describe a complete user journey", "Instead of asking for a booking feature, describe who chooses a slot, where availability comes from, what happens after submission and how cancellations work. Include empty states and errors. Mark each feature as essential for launch or suitable for a later phase."],
@@ -74,7 +77,7 @@ const existingInsights: EditorialArticle[] = [
     answer: article.intro,
     category: article.service === "website-development" ? "Development Guides" : "Business Software",
     published: RESOURCE_DATE,
-    updated: RESOURCE_DATE,
+    updated: article.slug === "website-project-brief" ? "2026-11-27" : RESOURCE_DATE,
     sections: article.sections.map(([heading, text]) => [heading, `<p>${text}</p>`]),
     faqs: [],
     sources: [],
@@ -85,8 +88,9 @@ const existingInsights: EditorialArticle[] = [
   })),
 ];
 
-const authored = loadArticles().map(article => ({ ...article, category: existingInsights.find(existing => existing.category.toLowerCase() === article.category.toLowerCase())?.category || article.category }));
-export const insights: EditorialArticle[] = [...existingInsights.filter(item => !authored.some(article => article.slug === item.slug)), ...authored].map(approvedPricingContent);
+const authored = loadArticles({ includeScheduled: true }).map(article => ({ ...article, category: existingInsights.find(existing => existing.category.toLowerCase() === article.category.toLowerCase())?.category || article.category }));
+export const insights = selectPublishedArticles(existingInsights, authored).map(approvedPricingContent);
+export const scheduledArticleSlugs = [...new Set([...existingInsights, ...authored].map(article => article.slug))].filter(slug => !insights.some(article => article.slug === slug));
 
 export const resourcePages = [
   ...archivesFor(insights).map(archiveMetadata),

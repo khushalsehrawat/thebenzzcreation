@@ -3,6 +3,7 @@
   "title": "Website Maintenance: What It Includes and Why It Matters",
   "description": "Understand website maintenance: dependency updates, backups, monitoring, form delivery, content checks, access control, recovery and support responsibilities.",
   "date": "2026-11-21",
+  "publishDate": "2026-11-21",
   "updated": "2026-11-21",
   "author": "TheBenzzCreations",
   "tags": [

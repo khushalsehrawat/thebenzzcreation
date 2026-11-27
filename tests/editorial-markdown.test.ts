@@ -29,7 +29,7 @@ test("all articles expose matching Markdown answers, citations and canonical sou
   }
 });
 
-test("comparison tables preserve columns while unapproved prices stay unpublished", async () => {
+test("comparison tables preserve columns without adding unsourced gateway prices", async () => {
   const response = await GET(new Request(SITE_ORIGIN), { params: Promise.resolve({ slug: "ecommerce-website-india-payment-gateways" }) });
   const markdown = await response.text();
   assert.ok(markdown.includes("| Approach | Can suit | Confirm before committing |\n| --- | --- | --- |"));

@@ -12,6 +12,7 @@ export type EditorialArticle = {
   category: string;
   service: string;
   published: string;
+  publishDate?: string;
   updated: string;
   sections: [string, string][];
   faqs: { question: string; answer: string }[];

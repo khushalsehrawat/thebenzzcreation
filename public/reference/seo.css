@@ -43,3 +43,5 @@ body:not(.seo-page) main > .quick-answer{margin-top:6rem}
 .bd .mockup-heading{font:700 1.6rem/1 var(--head);letter-spacing:-.05em;margin:.7rem 0 1rem;text-transform:uppercase}
 .agency-prompts{max-width:100%;margin-bottom:2.5rem}.agency-prompts summary{align-items:flex-start}.agency-prompt-action{flex-shrink:0;color:#ff899b;font-size:.85rem;line-height:1.6;letter-spacing:0}.agency-prompt-hide,.agency-prompts details[open] .agency-prompt-show{display:none}.agency-prompts details[open] .agency-prompt-hide{display:inline}.agency-prompts summary:focus-visible{outline:2px solid #ff899b;outline-offset:5px}.agency-prompts details{scroll-margin-top:110px}.agency-guides-heading{margin-bottom:1.5rem}
 @media(max-width:600px){.agency-prompts summary{flex-direction:column;gap:.6rem}}
+.seo-footer-links nav+nav{margin-top:1rem}
+.seo-footer-links nav[aria-label="Social profiles"] a{display:inline-flex;align-items:center;min-height:24px}

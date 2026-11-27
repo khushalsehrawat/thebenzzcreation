@@ -34,7 +34,7 @@ test("FAQ answers and ten categories are server-visible with valid contextual de
 test("supplied sitemap covers public pages and service enquiry URLs", async () => {
   const xml = sitemapEntries().map(item => `<loc>${item.url}</loc>`).join("");
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  for (const page of publicPages) assert.ok(urls.includes(SITE_ORIGIN + page.path));
+  for (const page of publicPages.filter(page => page.robots?.index !== false)) assert.ok(urls.includes(SITE_ORIGIN + page.path));
   assert.ok(!urls.includes(SITE_ORIGIN + "/llms.txt"));
   assert.equal(urls.filter((url) => url.includes("?service=")).length, 0);
   assert.equal(new Set(urls).size, urls.length);

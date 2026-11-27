@@ -3,7 +3,8 @@
   "title": "Website Development Cost in India: Scope Guide 2026",
   "description": "Plan website costs in India with a scope checklist covering content, design, integrations, migration, testing, hosting and ongoing maintenance responsibilities.",
   "date": "2026-11-21",
-  "updated": "2026-11-21",
+  "publishDate": "2026-11-21",
+  "updated": "2026-11-27",
   "author": "TheBenzzCreations",
   "tags": [
     "website-development",
@@ -42,6 +43,20 @@
 Explain what the website should help a visitor do. A service website may need to explain an offer and collect a qualified enquiry. A customer portal may need accounts, permissions and access to existing records. Both can contain a similar number of screens while requiring very different engineering and operational work.
 
 Describe a complete journey, including what happens after the main action. An enquiry form needs validation, a reliable destination, confirmation and failure handling. A booking flow needs availability, cancellation rules and an owner for exceptions. Those details make an estimate useful. A request for a professional website leaves too many responsibilities open to interpretation.
+
+## Illustrative website budgets you can recalculate
+
+These are editorial planning examples dated 27 November 2026, in INR. They are not observed Indian market prices, TheBenzzCreations rates or offers. Both the hours and the blended rate of INR 2,500/hour are chosen assumptions; replace them with an itemised supplier estimate.
+
+| Example first release | Assumed team hours | Calculation | Scope boundary |
+| --- | --- | --- | --- |
+| Five-page service website | 60 to 100 | INR 150,000 to 250,000 | Supplied copy and images, reusable layout, enquiry form, basic SEO and launch QA |
+| Editable business website | 120 to 220 | INR 300,000 to 550,000 | CMS setup, three page templates, editor training and a small reviewed content import |
+| Connected customer portal | 300 to 600 | INR 750,000 to 1,500,000 | Sign-in, two roles, one documented API integration and an admin workflow |
+
+The hours cover discovery, design, implementation, testing and release for the stated boundaries. They exclude new copywriting, branding, translation, extensive migration, checkout, subscriptions, hosting, ongoing maintenance and taxes. A difficult integration can exceed these examples. Hours across roles do not establish a calendar delivery date.
+
+For example, 80 hours x INR 2,500 = INR 200,000. An optional assumed 20% uncertainty reserve adds INR 40,000, giving INR 240,000 before tax and recurring bills. The reserve is a planning choice, not an industry statistic. Price a separate annual operating budget and ask what evidence would reduce uncertainty. USD, GBP, CAD or AED comparisons need a dated exchange-rate source plus payment fees; none is assumed here.
 
 ## Separate the main cost drivers
 

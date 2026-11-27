@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { insights } from "../lib/resources";
+import { archivesFor, PAGE_SIZE } from "../lib/blog-archives";
 import { SITE_ORIGIN, publicPages } from "../lib/seo-content";
 
 async function main() {
@@ -23,7 +24,7 @@ async function main() {
   page.on("pageerror", (error) => errors.push(error.message));
   await mkdir("artifacts/blog", { recursive: true });
   try {
-    for (const path of ["/blog", ...insights.map(({ slug }) => `/blog/${slug}`)]) {
+    for (const path of ["/blog", ...archivesFor(insights).filter(item => item.kind === "page").map(item => item.path), ...insights.map(({ slug }) => `/blog/${slug}`)]) {
       const response = await page.goto(base + path, { waitUntil: "networkidle" });
       assert.equal(response?.status(), 200, path);
       await page.evaluate(() => document.fonts.ready);
@@ -37,7 +38,7 @@ async function main() {
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), SITE_ORIGIN + path);
       assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), meta.description);
       const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)["@graph"];
-      assert.ok(graph.some((node: Record<string, unknown>) => node["@type"] === (path === "/blog" ? "Blog" : "Article")));
+      assert.ok(graph.some((node: Record<string, unknown>) => node["@type"] === (path === "/blog" ? "Blog" : path.startsWith("/blog/page/") ? "WebPage" : "Article")));
       for (const width of [390, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} overflow at ${width}px`);
@@ -60,15 +61,15 @@ async function main() {
       console.log(`PASS metadata, responsive layout and accessibility ${path}`);
     }
     await page.goto(base + "/blog", { waitUntil: "networkidle" });
-    await page.locator("#guide-search").fill("website cost");
+    await page.locator("#guide-search").fill("mobile app cost");
     assert.equal(await page.locator("[data-article]:visible").count(), 1);
     await page.locator("#guide-category").selectOption("AI & Automation");
     assert.equal(await page.locator("[data-article]:visible").count(), 0);
     assert.ok(await page.locator("[data-editorial-empty]").isVisible());
     await page.getByRole("button", { name: "Reset filters" }).click();
-    await page.waitForFunction((count) => document.querySelectorAll("[data-article]:not([hidden])").length === count, insights.length);
+    await page.waitForFunction((count) => document.querySelectorAll("[data-article]:not([hidden])").length === count, Math.min(PAGE_SIZE, insights.length));
     await page.locator("#guide-category").selectOption("AI & Automation");
-    assert.equal(await page.locator("[data-article]:visible").count(), insights.filter((item) => item.category === "AI & Automation").length);
+    assert.equal(await page.locator("[data-article]:visible").count(), insights.slice(0, PAGE_SIZE).filter((item) => item.category === "AI & Automation").length);
     report.checks.push("Search, category intersection, empty state and reset");
 
     await page.goto(base + "/blog/website-development-cost-2026", { waitUntil: "networkidle" });
@@ -83,23 +84,31 @@ async function main() {
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), SITE_ORIGIN + "/blog/website-development-cost-2026");
     report.checks.push("TOC anchor, keyboard FAQ and canonical clipboard link");
     assert.equal(googleRequests.length, 0, "No Google requests before consent");
+    // Test consent with intercepted QA IDs, independent of production configuration.
+    await context.route(base + "/blog/website-development-cost-2026", async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/"measurementId":"[^"]*"/, '"measurementId":"G-QATEST1234"');
+      await route.fulfill({ response, body });
+    });
+    await page.reload({ waitUntil: "networkidle" });
+    if (await page.locator('.analytics-panel:not([hidden])').count()) await page.locator('[data-choice="denied"]').click();
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="granted"]').click();
-    await page.waitForFunction(() => document.querySelectorAll('script[src*="googletagmanager.com"]').length === 2);
-    assert.equal(await page.locator('script[src*="gtm.js?id=GTM-PGV57RK3"]').count(), 1);
+    await page.waitForFunction(() => document.querySelectorAll('script[src*="googletagmanager.com"]').length === 1);
+    assert.equal(await page.locator('script[src*="gtag/js?id=G-QATEST1234"]').count(), 1);
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="denied"]').click();
     await page.reload({ waitUntil: "networkidle" });
     assert.equal(await page.locator('script[src*="googletagmanager.com"]').count(), 0);
-    report.checks.push("GTM and GA consent loading, single container and persisted withdrawal");
+    report.checks.push("GA consent loading, single configured script and persisted withdrawal with intercepted QA traffic");
 
     const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     try {
       const plain = await nojs.newPage();
       await plain.goto(base + "/blog");
-      assert.equal(await plain.locator("[data-article]").count(), insights.length);
+      assert.equal(await plain.locator("[data-article]").count(), Math.min(PAGE_SIZE, insights.length));
       await plain.goto(base + "/blog/website-development-cost-2026");
-      assert.ok((await plain.locator(".editorial-prose").innerText()).includes("USD 6,000"));
+      assert.ok((await plain.locator(".editorial-prose").innerText()).includes("INR 150,000"));
       await plain.locator(".editorial-faq summary").first().click();
       assert.ok(await plain.locator(".editorial-faq details p").first().isVisible());
     } finally { await nojs.close(); }

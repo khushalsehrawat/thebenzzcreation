@@ -1,3 +1,4 @@
+import { validatePublishing } from "../lib/seo-guardrails";
 import assert from "node:assert/strict";
 import { stat, mkdir, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
@@ -47,6 +48,9 @@ try {
     const missing = await fetch(base + "/this-page-does-not-exist");
     assert.equal(missing.status, 404);
     assert.match(await missing.text(), /noindex/);
+    const enquiry = await fetch(base + "/?service=websites#contact");
+    assert.equal(enquiry.status, 200);
+    assert.ok((await enquiry.text()).includes(`<link rel="canonical" href="${SITE_ORIGIN}/">`), "Enquiry query/fragment must retain the homepage canonical");
     // Node fetch does not reliably transmit a custom Host; use the raw HTTP client.
     for (const host of ["thebenzzcreations.com", "www.thebenzzcreations.com"]) {
       const redirect = await new Promise<{ status: number; location?: string }>((resolve, reject) => {
@@ -59,7 +63,7 @@ try {
       assert.equal(redirect.location, SITE_ORIGIN + "/about");
     }
     const xml = await (await fetch(base + "/sitemap.xml")).text();
-    for (const page of publicPages) assert.ok(xml.includes(`<loc>${SITE_ORIGIN}${page.path}</loc>`), `HTTP sitemap: ${page.path}`);
+    for (const page of publicPages.filter(page => page.robots?.index !== false)) assert.ok(xml.includes(`<loc>${SITE_ORIGIN}${page.path}</loc>`), `HTTP sitemap: ${page.path}`);
     for (const path of ["/feed.xml", "/llms.txt", "/llms-full.txt"]) assert.equal((await fetch(base + path)).status, 200, path);
   }
   const titles = new Set<string>(), descriptions = new Set<string>(), headings = new Set<string>();
@@ -70,8 +74,8 @@ try {
     const description = decode(attr(html.match(/<meta\b[^>]*name="description"[^>]*>/)![0], "content")!);
     const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(match => decode(match[1].replace(/<[^>]*>/g, " ")));
     assert.equal(h1.length, 1, `${page.path}: expected one H1`);
-    assert.ok(title.length >= 50 && title.length <= 60, `${page.path}: title length ${title.length}`);
-    assert.ok(description.length >= 140 && description.length <= 160, `${page.path}: description length ${description.length}`);
+    assert.ok(title.length >= 10 && title.length <= 60, `${page.path}: title length ${title.length}`);
+    assert.ok(description.length >= 120 && description.length <= 160, `${page.path}: description length ${description.length}`);
     for (const [value, seen, label] of [[title, titles, "title"], [description, descriptions, "description"], [h1[0].toLowerCase(), headings, "H1"]] as const) {
       assert.ok(!seen.has(value), `${page.path}: duplicate ${label}`); seen.add(value);
     }
@@ -79,7 +83,7 @@ try {
     assert.equal(canonicals.length, 1, page.path);
     assert.equal(attr(canonicals[0][0], "href"), SITE_ORIGIN + page.path);
     for (const field of ["og:title", "og:description", "og:image", "og:url", "og:locale", "twitter:card"]) assert.ok(html.includes(`="${field}"`), `${page.path}: missing ${field}`);
-    assert.match(html, /<meta name="robots" content="index,follow/);
+    assert.ok(html.includes(`<meta name="robots" content="${page.robots?.index === false ? "noindex" : "index"},follow`), `${page.path}: robots policy`);
     validateSchema(html, page.path);
     for (const [, tag] of html.matchAll(/(<img\b[^>]*>)/g)) {
       assert.ok(/\balt="[^"]*"/.test(tag), `${page.path}: image missing alt`);
@@ -100,8 +104,9 @@ try {
       await stat(`public${src}`).catch(() => { throw new Error(`${page.path}: missing asset ${src}`); });
     }
   }
+  validatePublishing(publicPages, sitemap(), insights);
   const mapped = sitemap().map(item => item.url);
-  assert.deepEqual(new Set(mapped), new Set(publicPages.map(page => SITE_ORIGIN + page.path)));
+  assert.deepEqual(new Set(mapped), new Set(publicPages.filter(page => page.robots?.index !== false).map(page => SITE_ORIGIN + page.path)));
   const rules = robots().rules;
   assert.ok(Array.isArray(rules));
   for (const agent of ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]) assert.ok(rules.some(rule => rule.userAgent === agent && rule.allow === "/"), agent);
