@@ -72,9 +72,9 @@
       const script = document.createElement("script");
       script.async = true;
       script.src =
-        "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+        "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
       script.dataset.consent = "analytics";
-      document.head.append(script);
+      document.head.prepend(script);
     }
     if (!pageViewSent) {
       pageViewSent = true;

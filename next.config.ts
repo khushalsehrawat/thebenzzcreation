@@ -7,7 +7,6 @@ const legacyServices: Record<string, string> = {
   "ai-automation": "ai-integration-automation",
   ecommerce: "ecommerce-development",
   "seo-support": "digital-marketing",
-  "brand-identity": "ui-ux-design",
   "ai-visuals": "ui-ux-design",
 };
 const nextConfig: NextConfig = {

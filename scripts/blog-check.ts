@@ -95,7 +95,7 @@ async function main() {
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="granted"]').click();
     await page.waitForFunction(() => document.querySelectorAll('script[src*="googletagmanager.com"]').length === 1);
-    assert.equal(await page.locator('script[src*="gtag/js?id=G-QATEST1234"]').count(), 1);
+    assert.equal(await page.locator('script[src*="gtm.js?id=G-QATEST1234"]').count(), 1);
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="denied"]').click();
     await page.reload({ waitUntil: "networkidle" });

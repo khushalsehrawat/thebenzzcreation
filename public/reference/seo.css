@@ -45,3 +45,5 @@ body:not(.seo-page) main > .quick-answer{margin-top:6rem}
 @media(max-width:600px){.agency-prompts summary{flex-direction:column;gap:.6rem}}
 .seo-footer-links nav+nav{margin-top:1rem}
 .seo-footer-links nav[aria-label="Social profiles"] a{display:inline-flex;align-items:center;min-height:24px}
+
+.contact-enquiry{max-width:900px}.contact-enquiry form{display:grid;gap:1rem}.contact-enquiry textarea{width:100%}.contact-enquiry .f2{gap:1rem}.contact-enquiry .err{display:block;color:#ffb6c1}.contact-enquiry label{display:block}

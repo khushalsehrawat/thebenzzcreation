@@ -1,5 +1,6 @@
+import { contactForm } from "./contact-form";
 import { stripScheduledLinks } from "./publication";
-import { site, caseStudies } from "../src/lib/site";
+import { site, caseStudies, aiDeliveryEvidence } from "../src/lib/site";
 import { findAuthor, publishedAuthors } from "./authors";
 import { lastContentChange } from "./page-dates";
 import { trustMarkup } from "./trust";
@@ -22,6 +23,7 @@ import {
   projects,
   publicPages,
   services,
+  allServices,
   type Service,
 } from "./seo-content";
 
@@ -39,12 +41,12 @@ const safeJson = (value: unknown) =>
 export type PageInfo = (typeof publicPages)[number];
 
 export function analyticsConfig() {
-  // Public measurement ID verified in the existing live site's HTML. Empty override disables analytics.
+  // Owner-supplied Google tag. An explicit empty environment override disables it.
   const candidate =
     process.env.NEXT_PUBLIC_GA_ID ??
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ??
     process.env.GA4_MEASUREMENT_ID ??
-    "";
+    site.googleTagId;
   return {
     measurementId: /^G-[A-Z0-9]{4,20}$/.test(candidate) ? candidate : "",
     consentVersion: 1,
@@ -76,11 +78,12 @@ export function schemaFor(
     },
     address: Object.fromEntries(Object.entries(BUSINESS.address).filter(([, value]) => value)),
     image: `${SITE_ORIGIN}/social/home.jpg`,
-    knowsAbout: services.map(item => item.name),
+    knowsAbout: [...new Set([...BUSINESS.knowsAbout, ...allServices.map(item => item.name)])],
     ...(BUSINESS.founder ? { founder: { "@type": "Person", name: BUSINESS.founder.name, jobTitle: BUSINESS.founder.role } } : {}),
     areaServed: [
       { "@type": "Place", name: "Worldwide" },
       ...PRIMARY_MARKETS.map((name) => ({ "@type": "Country", name })),
+      ...BUSINESS.servedCities.map(name => ({ "@type": "City", name })),
     ],
   };
   const serviceNode = (item: Service) => ({
@@ -136,7 +139,7 @@ export function schemaFor(
       ...(service
         ? [serviceNode(service)]
         : ["/", "/services"].includes(page.path)
-          ? services.map(serviceNode)
+          ? allServices.map(serviceNode)
           : []),
       ...publishedAuthors().filter(author => page.path === `/authors/${author.slug}` || insights.some(article => page.path === `/blog/${article.slug}` && article.author === author.slug)).map(author => ({
         "@type": "Person", "@id": `${SITE_ORIGIN}/authors/${author.slug}#person`,
@@ -189,7 +192,7 @@ export function schemaFor(
               "@type": "ItemList",
               "@id": `${url}#service-list`,
               name: "Digital services",
-              itemListElement: services.map((item, index) => ({
+              itemListElement: allServices.map((item, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
                 name: item.name,
@@ -218,7 +221,8 @@ export function renderHead(
   const verification =
     process.env.GOOGLE_SITE_VERIFICATION ??
     "8MsySZqeSGdkv-ve9SoSqPVqLD5NZ5vmL2MfO2t8LVI";
-  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  return `<script type="application/json" id="site-analytics-config">${safeJson(analyticsConfig())}</script><script defer src="/reference/analytics.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${preload}<title>${escapeHtml(page.title)}</title><meta name="description" content="${escapeHtml(page.description)}">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}"><link rel="alternate" type="application/rss+xml" title="TheBenzzCreations Blog" href="/feed.xml">${insights.some((article) => page.path === `/blog/${article.slug}`) ? `<link rel="alternate" type="text/markdown" href="${url}/index.md">` : ""}<meta name="robots" content="${page.robots?.index === false ? "noindex" : "index"},follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="${article ? "article" : "website"}">${article ? `<meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}"><meta property="article:section" content="${escapeHtml(article.category)}">` : ""}<meta property="og:site_name" content="TheBenzzCreations"><meta property="og:locale" content="en_IN"><meta property="og:url" content="${url}"><meta property="og:title" content="${escapeHtml(page.title)}"><meta property="og:description" content="${escapeHtml(page.description)}"><meta property="og:image" content="${image}"><meta property="og:image:secure_url" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHtml(page.title)}">
@@ -232,17 +236,17 @@ ${homepage ? '<link rel="alternate" type="text/markdown" href="/index.md">' : ""
 <link rel="stylesheet" href="/reference/fonts.css"><link rel="stylesheet" href="/reference/design.css"><link rel="stylesheet" href="/reference/alignment.css"><link rel="stylesheet" href="/reference/seo.css">
 ${page.path.startsWith("/blog") ? '<link rel="stylesheet" href="/reference/editorial.css">' : ""}
 ${jsonLdMarkup(schemaFor(page, breadcrumb, service))}
-<script type="application/json" id="site-analytics-config">${safeJson(analyticsConfig())}</script><script defer src="/reference/analytics.js"></script>
 ${homepage ? '<script defer src="/reference/background-loader.js"></script>' : ""}`;
 }
 
 function seoFooter() {
-  return `<div class="wrap seo-footer-links">${socialLinks()}<nav aria-label="Service information">${services.map((item) => `<a href="/services/${item.slug}">${escapeHtml(item.name)}</a>`).join("")}</nav><div><a href="mailto:${BUSINESS.email}">Email the studio</a><a href="tel:${BUSINESS.telephone}">Call the studio</a><a href="https://wa.me/${BUSINESS.telephone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>${BUSINESS.bookingUrl ? `<a href="${escapeHtml(BUSINESS.bookingUrl)}">Book a project discussion</a>` : ""}<a href="/services">All services</a><a href="/work">Project details</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/pricing">Pricing</a><a href="/global-services">Working internationally</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/feed.xml">Blog RSS feed</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button></div></div>`;
+  return `<div class="wrap seo-footer-links">${socialLinks()}<nav aria-label="Service information">${allServices.map((item) => `<a href="/services/${item.slug}">${escapeHtml(item.name)}</a>`).join("")}</nav><div><a href="mailto:${BUSINESS.email}">Email the studio</a><a href="tel:${BUSINESS.telephone}">Call the studio</a><a href="https://wa.me/${BUSINESS.telephone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>${BUSINESS.bookingUrl ? `<a href="${escapeHtml(BUSINESS.bookingUrl)}">Book a project discussion</a>` : ""}<a href="/services">All services</a><a href="/work">Project details</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/pricing">Pricing</a><a href="/global-services">Working internationally</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/feed.xml">Blog RSS feed</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button></div></div>`;
 }
 
 const readTemplate = () =>
   readFile(path.join(process.cwd(), "site", "index.html"), "utf8").then((html) =>
     html.replaceAll(site.fallbackEmail, site.email)
+      .replace('<a class="btn" href="#contact" data-svc="">Book a strategy call</a>', site.bookingUrl ? `<a class="btn" href="${escapeHtml(site.bookingUrl)}" target="_blank" rel="noopener noreferrer">Book a strategy call</a>` : '<a class="btn" href="#contact" data-svc="">Book a strategy call</a>')
       .replace('<form id="f"', `<form id="f" data-contact-email="${escapeHtml(site.email)}"`)
       .replace('<a href="#faq">FAQ</a>', '<a href="/blog">Blog</a><a href="#faq">FAQ</a>')
       .replace(/<select name="budget">[\s\S]*?<\/select>/, budgetSelect()),
@@ -252,7 +256,7 @@ export function serviceRows() {
   return services
     .map(
       (item, index) =>
-        `<div class="sr${index === 0 ? " on" : ""}"><h3 class="service-heading"><button class="sh2" aria-expanded="${index === 0}" aria-controls="b${index}"><span>0${index + 1}</span><span class="service-name">${escapeHtml(item.frontendName)}</span></button></h3><div class="sb" id="b${index}"><div><p>${escapeHtml(item.frontendDescription)}</p><ul>${item.frontendBullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><div class="service-actions"><a class="btn k" href="#contact" data-svc="${escapeHtml(item.frontendName)}">Discuss this</a><a class="service-detail-link" href="/services/${item.slug}">Explore ${escapeHtml(item.name)} <span aria-hidden="true">↗</span></a></div></div></div></div>`,
+        `<div class="sr${index === 0 ? " on" : ""}"><h3 class="service-heading"><button class="sh2" aria-expanded="${index === 0}" aria-controls="b${index}"><span>0${index + 1}</span><span class="service-name">${escapeHtml(item.frontendName)}</span></button></h3><div class="sb" id="b${index}"><div><p>${escapeHtml(item.frontendDescription)}</p><ul>${item.frontendBullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><div class="service-actions"><a class="btn k" href="#contact" data-svc="${escapeHtml(item.frontendName)}">Discuss this</a><a class="service-detail-link" href="/services/${item.slug === "ui-ux-design" ? "brand-identity" : item.slug}">Explore ${escapeHtml(item.slug === "ui-ux-design" ? "Brand Identity" : item.name)} <span aria-hidden="true">↗</span></a></div></div></div></div>`,
     )
     .join("");
 }
@@ -327,7 +331,7 @@ function budgetSelect() {
 
 function teamMarkup() {
   const team = publishedAuthors();
-  return team.length ? `<section aria-labelledby="team-title"><h2 id="team-title">Our team</h2>${team.map(author => `<article><h3><a href="/authors/${author.slug}">${escapeHtml(author.name)}</a></h3><p>${escapeHtml(author.role)}</p><p>${escapeHtml(author.bio)}</p></article>`).join("")}</section>` : "";
+  return team.length ? `<section aria-labelledby="team-title"><h2 id="team-title">Our team</h2>${team.map(author => `<article><h3><a href="/authors/${author.slug}">${escapeHtml(author.name)}</a></h3><p>${escapeHtml(author.role)}</p><p>${escapeHtml(author.bio)}</p>${author.experience ? `<p>${escapeHtml(author.experience)}</p>` : ""}${author.linkedin ? `<a href="${escapeHtml(author.linkedin)}">LinkedIn</a>` : ""}</article>`).join("")}</section>` : "";
 }
 
 export function caseStudyMarkup(slug: string) {
@@ -414,7 +418,7 @@ export async function renderServiceIndex() {
       ["Home", "/"],
       ["Services", "/services"],
     ],
-    `<section class="seo-intro wrap"><p class="mono">Design + development / Worldwide</p><h1>Digital services.<br><span>Connected to your business.</span></h1><p>Custom websites, mobile applications, business software, AI integrations and digital design for businesses worldwide. From New Delhi, we collaborate remotely with teams in India, the United States, United Kingdom, United Arab Emirates and Canada.</p></section><section class="wrap seo-content" aria-label="Development and design services">${serviceCards(services)}</section>${contactBand()}`,
+    `<section class="seo-intro wrap"><p class="mono">Design + development / Worldwide</p><h1>Digital services.<br><span>Connected to your business.</span></h1><p>Custom websites, mobile applications, business software, AI integrations and digital design for businesses worldwide. From New Delhi, we collaborate remotely with teams in India, the United States, United Kingdom, United Arab Emirates and Canada.</p></section><section class="wrap seo-content" aria-label="Development and design services">${serviceCards(allServices)}</section>${contactBand()}`,
   );
 }
 
@@ -424,7 +428,7 @@ function contactBand(service?: Service) {
 }
 
 export async function renderService(slug: string) {
-  const service = services.find((item) => item.slug === slug);
+  const service = allServices.find((item) => item.slug === slug);
   const page = publicPages.find((item) => item.path === `/services/${slug}`);
   if (!service || !page) return undefined;
   const actualProjects = projects.filter((item) =>
@@ -437,7 +441,7 @@ export async function renderService(slug: string) {
       ["Services", "/services"],
       [service.name, page.path],
     ],
-    `<section class="wrap seo-intro"><p class="mono">${escapeHtml(service.eyebrow)}</p><h1>${escapeHtml(service.name)}<span>Built around your business.</span></h1><p>${escapeHtml(service.intro)}</p><a class="btn" href="/?service=${service.enquiry}#contact">Discuss ${escapeHtml(service.name.toLowerCase())}</a></section><section class="wrap seo-content seo-detail"><div><h2>What we can build.</h2>${service.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}<p><a href="/global-services">Plan international collaboration</a> or <a href="/faq">browse project FAQs</a>.</p><h2>Is this the right fit?</h2><p>${escapeHtml(service.fit)}</p></div><aside class="seo-card"><h2>What the scope can include</h2><ul>${service.deliverables.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><p>Deliverables, integrations, third-party costs, timeline and support are defined in your proposal.</p><a class="seo-text-link" href="/#process">How our process works ↗</a></aside></section><section class="wrap seo-content"><h2 class="seo-section-title">Questions about ${escapeHtml(service.name.toLowerCase())}.</h2><div class="fq">${service.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}<span class="pl" aria-hidden="true">+</span></summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div></section>${actualProjects.length ? `<section class="wrap seo-content"><h2 class="seo-section-title">Related published projects.</h2>${projectCards(actualProjects)}</section>` : `<section class="wrap seo-content seo-note"><h2>Explore the studio's work.</h2><p>Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.</p><a class="seo-text-link" href="/work/nsar-workshop">Explore the NSAR Workshop website example</a><p>This example shows website work, rather than evidence of a delivered mobile or AI product.</p><a class="seo-text-link" href="/work">View the published portfolio ↗</a></section>`}<section class="wrap seo-content"><h2 class="seo-section-title">Services that connect.</h2>${serviceCards(services.filter((item) => service.related.includes(item.slug)))}</section>${contactBand(service)}`,
+    `<section class="wrap seo-intro"><p class="mono">${escapeHtml(service.eyebrow)}</p><h1>${escapeHtml(service.name)}<span>Built around your business.</span></h1><p>${escapeHtml(service.intro)}</p><a class="btn" href="/?service=${service.enquiry}#contact">Discuss ${escapeHtml(service.name)}</a></section><section class="wrap seo-content seo-detail"><div><h2>What we can build.</h2>${service.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}<p><a href="/global-services">Plan international collaboration</a> or <a href="/faq">browse project FAQs</a>.</p><h2>Is this the right fit?</h2><p>${escapeHtml(service.fit)}</p></div><aside class="seo-card"><h2>What the scope can include</h2><ul>${service.deliverables.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><p>Deliverables, integrations, third-party costs, timeline and support are defined in your proposal.</p><a class="seo-text-link" href="/#process">How our process works ↗</a></aside></section>${service.slug === "brand-identity" ? `<section class="wrap seo-content"><h2>Studio identity sample</h2><figure><img src="/brand-mark.png" width="160" height="160" alt="TheBenzzCreations studio brand mark"><figcaption>The studio's own existing brand mark, used on this website. This is a studio identity sample, not a client testimonial.</figcaption></figure></section>` : ""}<section class="wrap seo-content"><h2 class="seo-section-title">Questions about ${escapeHtml(service.name)}.</h2><div class="fq">${service.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}<span class="pl" aria-hidden="true">+</span></summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div></section>${service.slug === "ai-integration-automation" && aiDeliveryEvidence ? `<section class="wrap seo-content"><h2>Explore the studio's work</h2><h3>${escapeHtml(aiDeliveryEvidence.title)}</h3><p>${escapeHtml(aiDeliveryEvidence.scope)}</p><h4>Human review</h4><p>${escapeHtml(aiDeliveryEvidence.humanReview)}</p><h4>Observed result</h4><p>${escapeHtml(aiDeliveryEvidence.result)}</p><a href="${escapeHtml(aiDeliveryEvidence.url)}">Open the pilot or working demo</a></section>` : ""}${actualProjects.length ? `<section class="wrap seo-content"><h2 class="seo-section-title">Related published projects.</h2>${projectCards(actualProjects)}</section>` : `<section class="wrap seo-content seo-note"><h2>Explore the studio's work.</h2><p>Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.</p><a class="seo-text-link" href="/work/nsar-workshop">Explore the NSAR Workshop website example</a><p>This example shows website work, rather than evidence of a delivered mobile or AI product.</p><a class="seo-text-link" href="/work">View the published portfolio ↗</a></section>`}<section class="wrap seo-content"><h2 class="seo-section-title">Services that connect.</h2>${serviceCards(services.filter((item) => service.related.includes(item.slug)))}</section>${contactBand(service)}`,
     service,
   );
 }
@@ -490,13 +494,13 @@ export async function renderPrivacy() {
 
 export async function renderInformation(pathname: string) {
   const page = publicPages.find((item) => item.path === pathname)!;
-  const contact = `<p>Email: <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p><p>Telephone: <a href="tel:${BUSINESS.telephone}">${BUSINESS.telephone}</a></p><p>Based in ${BUSINESS.location}. We collaborate remotely worldwide.${BUSINESS.address.streetAddress ? ` Address: ${escapeHtml([BUSINESS.address.streetAddress, BUSINESS.address.addressLocality, BUSINESS.address.addressRegion, BUSINESS.address.postalCode, BUSINESS.address.addressCountry].filter(Boolean).join(", "))}.` : ""}</p><a class="btn" href="/#contact">Send a project enquiry</a>`;
+  const contact = `<p>Email: <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p><p>Telephone: <a href="tel:${BUSINESS.telephone}">${BUSINESS.telephone}</a></p><p>Based in ${BUSINESS.location}. We collaborate remotely worldwide.${BUSINESS.address.streetAddress ? ` Address: ${escapeHtml([BUSINESS.address.streetAddress, BUSINESS.address.addressLocality, BUSINESS.address.addressRegion, BUSINESS.address.postalCode, BUSINESS.address.addressCountry].filter(Boolean).join(", "))}.` : ""}</p><a class="btn" href="/#contact">Send a project enquiry</a>${site.bookingUrl ? `<p><a href="${escapeHtml(site.bookingUrl)}" target="_blank" rel="noopener noreferrer">Book a strategy call</a></p>` : ""}`;
   const content = pathname === "/pricing"
     ? `<h1>Project pricing</h1><p>Every project is scoped individually for clients worldwide. Prices are available on request, based on your scope, requirements and timeline.</p><h2>Essential Presence</h2><p>A website or landing page for a credible online presence. Pricing on request.</p><h2>Signature Digital Experience</h2><p>A custom website with a stronger identity and a clear enquiry journey. Custom quote.</p><h2>Custom Product Engineering</h2><p>Mobile apps, software platforms, e-commerce systems and AI integrations. Custom quote.</p><h2>Ongoing Partnership</h2><p>Maintenance, deployment, optimisation and development support. Pricing on request.</p><h2>What determines the quote?</h2><p>Page count, content preparation, custom functionality, integrations and review requirements determine the quote. Deliverables, third-party costs, timeline and support are defined in your individual proposal.</p><h2>Request an estimate</h2><p>Share your goals, required features, budget and important dates. You can contact us directly without JavaScript or an account.</p>${contact}`
     : pathname === "/about"
     ? `<h1>About TheBenzzCreations</h1><p>${BRAND_DESCRIPTION}</p><h2>Design and engineering in one scope</h2><p>Published capabilities include React and Next.js websites, React Native applications, Node.js and Java / Spring Boot backends, business dashboards, e-commerce and AI integration. The technology follows your users, workflow and maintenance requirements.</p><h2>Published work</h2><p>Explore <a href="/work/nsar-workshop">NSAR Workshop</a>, <a href="/work/swiftpdf">SwiftPDF</a> and a <a href="/work/therapist-website">therapist website</a>. These pages describe published interfaces without claiming unverified customer results.</p>${teamMarkup()}<h2>Working across borders</h2><p>We welcome enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and other markets. Review overlap, channels and milestones are agreed for each engagement. <a href="/global-services">See how to plan international delivery</a>.</p><p>Explore our <a href="/services">services</a>, <a href="/work">published projects</a> and <a href="/#process">process</a>.</p>${contact}`
     : pathname === "/contact"
-      ? `<h1>Contact TheBenzzCreations</h1><p>Share your business need, intended users, country or time zone and important dates so we can discuss scope and the next step. Include essential features and any existing systems that need to connect. Budget and timeline details are optional; every estimate follows a scope review. Please avoid sending passwords or sensitive customer data. See our <a href="/privacy">privacy policy</a> for enquiry handling and <a href="/blog/website-project-brief">project brief guide</a> for a useful starting point.</p>${contact}`
+      ? `<h1>Contact TheBenzzCreations</h1><p>Share your business need, intended users, country or time zone and important dates so we can discuss scope and the next step. Include essential features and any existing systems that need to connect. Budget and timeline details are optional; every estimate follows a scope review. Please avoid sending passwords or sensitive customer data. See our <a href="/privacy">privacy policy</a> for enquiry handling and <a href="/blog/website-project-brief">project brief guide</a> for a useful starting point.</p>${contact.replace('href="/#contact"', 'href="#enquiry-title"')}${contactForm()}`
       : `<h1>Website terms of use</h1><p>Updated ${CONTENT_UPDATED}.</p><h2>Website information</h2><p>This website describes our services and published portfolio. Illustrative product concepts are identified separately from published projects. External websites are operated by their respective providers.</p><h2>Project enquiries</h2><p>Sending an enquiry starts a discussion. Project deliverables, integrations, third-party costs, timeline and support are defined in an individual proposal agreed with you.</p><h2>Privacy and contact</h2><p>See our <a href="/privacy">privacy policy</a> for enquiry handling and optional analytics choices. For questions about this website, <a href="/contact">contact us</a>.</p>`;
   return pageShell(page, [["Home", "/"], [pathname.slice(1), pathname]], `<article class="wrap seo-intro seo-legal">${content}</article>`);
 }

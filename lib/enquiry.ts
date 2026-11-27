@@ -27,6 +27,8 @@ export type EnquiryPayload = {
   company: string;
   service: string;
   budget: string;
+  country?: string;
+  timezone?: string;
   message: string;
   timeline: string;
   website: string;
@@ -68,6 +70,8 @@ export function validateEnquiry(input: unknown): ValidationResult {
     company: "",
     service: "",
     budget: "",
+    country: "",
+    timezone: "",
     message: "",
     timeline: "",
     website: "",
@@ -80,6 +84,8 @@ export function validateEnquiry(input: unknown): ValidationResult {
     company: 160,
     service: 120,
     budget: 120,
+    country: 100,
+    timezone: 100,
     message: 5000,
     timeline: 120,
     website: 200,
@@ -140,6 +146,8 @@ export function enquiryEmailText(data: EnquiryPayload): string {
     `Phone / WhatsApp: ${data.phone || "Not supplied"}`,
     `Business / brand: ${data.company || "Not supplied"}`,
     `Service: ${label}`,
+    `Country: ${data.country || "Not supplied"}`,
+    `Time zone: ${data.timezone || "Not supplied"}`,
     `Estimated budget: ${data.budget || "Not supplied"}`,
     `Preferred timeline: ${data.timeline || "Not supplied"}`,
     "",

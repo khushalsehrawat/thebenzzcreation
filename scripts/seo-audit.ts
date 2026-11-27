@@ -109,7 +109,7 @@ try {
   assert.deepEqual(new Set(mapped), new Set(publicPages.filter(page => page.robots?.index !== false).map(page => SITE_ORIGIN + page.path)));
   const rules = robots().rules;
   assert.ok(Array.isArray(rules));
-  for (const agent of ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]) assert.ok(rules.some(rule => rule.userAgent === agent && rule.allow === "/"), agent);
+  for (const agent of ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot"]) assert.ok(rules.some(rule => rule.userAgent === agent && rule.allow === "/"), agent);
   for (const article of insights) for (const slug of article.related) assert.ok(insights.some(item => item.slug === slug), `${article.slug}: missing related ${slug}`);
   await mkdir("artifacts/seo", { recursive: true });
   await writeFile("artifacts/seo/build-audit.json", JSON.stringify({ mode: base ? "production HTTP" : "rendered source", pages: [...pages.keys()], passed: true }, null, 2));

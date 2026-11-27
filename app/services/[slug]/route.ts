@@ -1,9 +1,9 @@
-import { services } from "@/lib/seo-content";
+import { allServices } from "@/lib/seo-content";
 import { renderService } from "@/lib/seo";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return allServices.map((service) => ({ slug: service.slug }));
 }
 export async function GET(
   _request: Request,

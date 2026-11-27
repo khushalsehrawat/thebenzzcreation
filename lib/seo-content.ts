@@ -1,5 +1,5 @@
 import { authorPages } from "./authors";
-import { planningFaqs } from "./answer-content";
+import { serviceFaqs } from "./service-faqs";
 import { resourcePages } from "./resources";
 import { site } from "../src/lib/site";
 export const SITE_ORIGIN = site.url;
@@ -480,7 +480,28 @@ export const projects = [
   },
 ];
 
-for (const service of services) service.faq.push(...planningFaqs(service.name));
+for (const service of services) service.faq.push(...(serviceFaqs[service.slug] || []));
+export const brandService: Service = {
+  ...services.find(service => service.slug === "ui-ux-design")!,
+  slug: "brand-identity", name: "Brand Identity", title: "Brand Identity & Visual Design | TheBenzzCreations",
+  description: "Explore brand identity design for businesses: logo usage, colour, typography and reusable assets, with the studio's own visual identity as a real sample.",
+  eyebrow: "Brand identity / Clear visual foundations",
+  intro: "Give your business a consistent visual language across its website, documents and digital products. Start with audience, positioning and practical uses before choosing visual directions.",
+  paragraphs: ["Brand identity work can define logo use, colour, typography and reusable graphic elements. Specify which applications matter first: a website header, business document, social asset or product interface.", "Review directions against real content and sizes. Check readability, contrast and whether the mark remains recognizable in a small navigation bar or a single-colour application.", "Agree source-file formats, font licences, approved variations and usage notes at handover. The sample below is this studio's existing identity; it is not a separate client case study."],
+  deliverables: ["Audience and visual brief", "Scoped logo and identity exploration", "Colour and typography rules", "Agreed digital asset formats", "Usage notes and handover"],
+  fit: "For businesses that need a coherent visual foundation before extending it into websites, products and communications.",
+  projects: [], enquiry: "brand-identity", related: ["ui-ux-design", "website-development"],
+  faq: [
+    ["What belongs in a brand identity brief?", "Name the audience, offer, intended applications and existing constraints. Include current assets and identify who approves visual directions."],
+    ["Is brand identity the same as UI/UX design?", "Brand identity defines visual expression across touchpoints. UI/UX design organizes the way people understand and use a product. A project may need both, with separate deliverables."],
+    ["Can we retain an existing logo?", "Yes. An identity extension can begin with an existing mark, provided the business holds the necessary rights and supplies usable source files."],
+    ["Which files should be included at handover?", "Agree editable source files, suitable export formats, approved variants and usage notes. List third-party font and asset licences separately."],
+    ["How are colours and typography checked?", "Test representative content, screen sizes and contrast. Document the approved palette, type hierarchy and any licensing or fallback requirements."],
+    ["Is the sample a client project?", "The sample on this page is TheBenzzCreations' existing studio identity. No separate client engagement or measured commercial outcome is claimed."],
+    ["Are printed materials included?", "Only when specifically scoped. Print production needs its own sizes, colour requirements, supplier checks and approval process."],
+  ],
+};
+export const allServices = [...services, brandService];
 
 export const homepageFaqs: [string, string][] = [
   [
@@ -569,7 +590,7 @@ export const publicPages: PublicPage[] = [
   ...resourcePages,
   ...informationPages,
   ...corePages,
-  ...services.map((service) => ({
+  ...allServices.map((service) => ({
     path: `/services/${service.slug}`,
     key: service.slug,
     title: service.title,

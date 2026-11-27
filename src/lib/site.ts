@@ -1,4 +1,4 @@
-export type Author = { slug: string; name: string; role: string; bio: string; linkedin?: string; sameAs: string[]; updated: string };
+export type Author = { slug: string; name: string; role: string; bio: string; experience?: string; linkedin?: string; sameAs: string[]; updated: string };
 export type CaseStudy = {
   screenshots?: { src: string; alt: string; width: number; height: number; caption?: string }[];
   clientQuote?: { text: string; name: string; role?: string; sourceUrl?: string };
@@ -8,6 +8,8 @@ export type CaseStudy = {
 // TODO: Add consenting authors' real names, roles, bios, LinkedIn/sameAs and revision dates.
 // Leave empty until verified. Assign an author's slug to a post's `author` field.
 export const authors: Author[] = [];
+// TODO: Supply an actual AI pilot/demo and its observed result, with permission to publish.
+export const aiDeliveryEvidence: null | { title: string; url: string; scope: string; humanReview: string; result: string } = null;
 // TODO: Add approved screenshots, attributable quotes and evidenced outcomes/metrics.
 export const caseStudies: Record<string, CaseStudy> = {
   inox: {}, "nsar-workshop": {}, swiftpdf: {}, "therapist-website": {},
@@ -22,6 +24,7 @@ export const pageModified: Record<string, string> = {
   "/services/website-development": "2026-11-27", "/services/mobile-app-development": "2026-11-27",
   "/services/custom-software-development": "2026-11-27", "/services/ai-integration-automation": "2026-11-27",
   "/services/ecommerce-development": "2026-11-27", "/services/ui-ux-design": "2026-11-27",
+  "/services/brand-identity": "2026-11-27",
   "/services/digital-marketing": "2026-11-27",
   "/work/inox": "2026-11-27", "/work/nsar-workshop": "2026-11-27",
   "/work/swiftpdf": "2026-11-27", "/work/therapist-website": "2026-11-27",
@@ -34,6 +37,7 @@ const fallbackEmail = "thebenzzcreationsofficial@gmail.com";
 export const site = {
   name: "TheBenzzCreations",
   url: "https://www.thebenzzcreations.com",
+  googleTagId: "G-Q9JRF078F9",
   logo: { path: "/brand-mark.png", width: 512, height: 512 },
   domainEmail,
   fallbackEmail,
@@ -48,5 +52,7 @@ export const site = {
   founder: null as null | { name: string; role: string; biography: string; image?: string },
   bookingUrl: null as string | null,
   markets: ["India", "United States", "United Kingdom", "United Arab Emirates", "Canada"],
+  servedCities: ["Dubai"],
+  knowsAbout: ["Website development", "Custom software development", "Mobile app development", "AI integration and workflow automation", "UI/UX design", "Brand identity"],
   updated: "2026-11-21",
 };

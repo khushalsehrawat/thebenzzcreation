@@ -21,7 +21,7 @@ import {
 } from "../lib/seo";
 
 test("canonical registry contains unique real public pages and metadata", () => {
-  assert.equal(publicPages.length, 18 + projects.length + insights.length + archivesFor(insights).length);
+  assert.equal(publicPages.length, 19 + projects.length + insights.length + archivesFor(insights).length);
   for (const key of ["path", "title", "description"] as const)
     assert.equal(
       new Set(publicPages.map((page) => page[key])).size,
@@ -126,13 +126,13 @@ test("structured data describes the actual business and avoids fabricated review
   );
 });
 
-test("analytics configuration defaults off and accepts explicit valid overrides", () => {
+test("analytics configuration uses the owner tag and accepts explicit valid overrides", () => {
   const oldPublic = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
     oldServer = process.env.GA4_MEASUREMENT_ID;
   try {
     delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
     delete process.env.GA4_MEASUREMENT_ID;
-    assert.equal(analyticsConfig().measurementId, "");
+    assert.equal(analyticsConfig().measurementId, "G-Q9JRF078F9");
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "";
     assert.equal(analyticsConfig().measurementId, "");
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-TEST12345";

@@ -9,7 +9,7 @@
     "Software engineering": "custom-software",
     "AI and automation": "ai-automation",
     "E-commerce": "ecommerce",
-    "Design and brand": "ui-ux-design",
+    "Design and brand": "brand-identity",
     "Growth and support": "seo-support",
     "Not sure yet": "websites",
   };
@@ -22,6 +22,8 @@
     phone: "phone",
     company: "biz",
     budget: "budget",
+    country: "country",
+    timezone: "timezone",
     timeline: "time",
   };
   for (const [name, max] of Object.entries({
@@ -35,7 +37,7 @@
     form.elements[name].maxLength = max;
   for (const name of ["name", "email", "msg", "svc"])
     form.elements[name].required = true;
-  for (const name of ["svc", "phone", "biz", "budget", "time"]) {
+  for (const name of ["svc", "phone", "biz", "budget", "time", "country", "timezone"]) {
     const error = document.createElement("span");
     error.className = "err";
     error.dataset.e = name;
@@ -93,6 +95,8 @@
       company: data.biz.trim(),
       service: serviceMap[data.svc],
       budget: data.budget,
+      country: data.country.trim(),
+      timezone: data.timezone.trim(),
       message: data.msg.trim(),
       timeline: data.time.trim(),
       website: "",
@@ -120,7 +124,7 @@
         result.delivery?.provider === "web3forms" &&
         typeof result.delivery.accessKey === "string"
       ) {
-        const message = `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || "Not supplied"}\nBusiness: ${payload.company || "Not supplied"}\nService: ${data.svc}\nBudget: ${payload.budget || "Not supplied"}\nTimeline: ${payload.timeline || "Not supplied"}\n\n${payload.message}\n\nThe sender agreed to be contacted under the privacy policy.`;
+        const message = `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || "Not supplied"}\nBusiness: ${payload.company || "Not supplied"}\nService: ${data.svc}\nCountry: ${payload.country || "Not supplied"}\nTime zone: ${payload.timezone || "Not supplied"}\nBudget: ${payload.budget || "Not supplied"}\nTimeline: ${payload.timeline || "Not supplied"}\n\n${payload.message}\n\nThe sender agreed to be contacted under the privacy policy.`;
         const delivered = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
