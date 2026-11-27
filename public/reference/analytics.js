@@ -1,4 +1,4 @@
-﻿/* Consent-first GA4. No Google requests before explicit analytics consent. */
+﻿/* Google loader is server-rendered once; custom analytics events remain consent-controlled. */
 (() => {
   let config = { measurementId: "" };
   try {
@@ -60,7 +60,8 @@
     });
     if (!loaded) {
       loaded = true;
-      window.gtag("js", new Date());
+      const existing = document.querySelector("script[data-google-tag]");
+      if (!existing) window.gtag("js", new Date());
       window.gtag("config", id, {
         send_page_view: false,
         allow_google_signals: false,
@@ -69,12 +70,14 @@
         page_referrer: safeReferrer(),
         page_title: document.title,
       });
+      if (!existing) {
       const script = document.createElement("script");
       script.async = true;
       script.src =
         "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
       script.dataset.consent = "analytics";
       document.head.prepend(script);
+      }
     }
     if (!pageViewSent) {
       pageViewSent = true;

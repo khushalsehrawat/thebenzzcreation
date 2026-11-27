@@ -43,15 +43,15 @@ try {
   });
   await consent.route(base + "/faq", async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace(/"measurementId":"[^"]*"/, '"measurementId":"G-QATEST1234"');
+    const body = (await response.text()).replaceAll("G-Q9JRF078F9", "G-QATEST1234").replace(/"measurementId":"[^"]*"/, '"measurementId":"G-QATEST1234"');
     await route.fulfill({ response, body });
   });
   const tab = await consent.newPage();
   await tab.goto(base + "/faq", { waitUntil: "networkidle" });
-  assert.equal(requests.length, 0, "No Google requests before consent");
+  assert.equal(requests.length, 1, "One owner-requested Google loader before consent");
   await tab.locator('[data-choice="granted"]').click();
   await tab.waitForFunction(() => window.dataLayer.some(args => args[0] === "event" && args[1] === "page_view"));
-  await tab.waitForFunction(() => document.querySelector('script[data-consent="analytics"]'));
+  await tab.waitForFunction(() => document.querySelector('script[data-google-tag]'));
   await tab.evaluate(() => document.addEventListener("click", event => { if (event.target.closest("a")) event.preventDefault(); }));
   for (const selector of ['a[href^="https://wa.me/"]', 'a[href^="tel:"]', 'a.btn']) {
     const link = tab.locator(selector).first();

@@ -29,7 +29,7 @@ async function main() {
       assert.equal(response?.status(), 200, path);
       await page.evaluate(() => document.fonts.ready);
       if (await page.locator('.analytics-panel:not([hidden])').count()) {
-        assert.equal(googleRequests.length, 0);
+        assert.ok(googleRequests.every(url => url.includes("/gtm.js?")));
         await page.locator('[data-choice="denied"]').click();
       }
       assert.equal(await page.locator("h1").count(), 1);
@@ -83,11 +83,11 @@ async function main() {
     await page.waitForFunction(() => document.querySelector("[data-copy-status]")?.textContent === "Link copied.");
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), SITE_ORIGIN + "/blog/website-development-cost-2026");
     report.checks.push("TOC anchor, keyboard FAQ and canonical clipboard link");
-    assert.equal(googleRequests.length, 0, "No Google requests before consent");
+    assert.ok(googleRequests.every(url => url.includes("/gtm.js?")), "Only the Google loader before consent");
     // Test consent with intercepted QA IDs, independent of production configuration.
     await context.route(base + "/blog/website-development-cost-2026", async route => {
       const response = await route.fetch();
-      const body = (await response.text()).replace(/"measurementId":"[^"]*"/, '"measurementId":"G-QATEST1234"');
+      const body = (await response.text()).replaceAll("G-Q9JRF078F9", "G-QATEST1234").replace(/"measurementId":"[^"]*"/, '"measurementId":"G-QATEST1234"');
       await route.fulfill({ response, body });
     });
     await page.reload({ waitUntil: "networkidle" });
@@ -99,7 +99,7 @@ async function main() {
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="denied"]').click();
     await page.reload({ waitUntil: "networkidle" });
-    assert.equal(await page.locator('script[src*="googletagmanager.com"]').count(), 0);
+    assert.equal(await page.locator('script[src*="googletagmanager.com"]').count(), 1);
     report.checks.push("GA consent loading, single configured script and persisted withdrawal with intercepted QA traffic");
 
     const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
