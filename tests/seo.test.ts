@@ -1,3 +1,4 @@
+import { authorPages } from "../lib/authors";
 import { archivesFor } from "../lib/blog-archives";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -21,8 +22,8 @@ import {
 } from "../lib/seo";
 
 test("canonical registry contains unique real public pages and metadata", () => {
-  // 19 core pages + the founder's author page.
-  assert.equal(publicPages.length, 20 + projects.length + insights.length + archivesFor(insights).length);
+  // Core pages, published content, archives and registered authors.
+  assert.equal(publicPages.length, 19 + projects.length + insights.length + archivesFor(insights).length + authorPages().length);
   for (const key of ["path", "title", "description"] as const)
     assert.equal(
       new Set(publicPages.map((page) => page[key])).size,

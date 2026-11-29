@@ -1,3 +1,4 @@
+import { faqs } from "../lib/resources.ts";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
@@ -5,6 +6,7 @@ import { mkdir, writeFile, stat } from "node:fs/promises";
 import sharp from "sharp";
 import {
   publicPages,
+  homepageFaqs,
   services,
   projects,
   SITE_ORIGIN,
@@ -83,7 +85,7 @@ try {
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     try {
       const doc = await nojs.newPage(); await doc.goto(base + "/faq");
-      assert.equal(await doc.locator("[data-faq]").count(), 17);
+      assert.equal(await doc.locator("[data-faq]").count(), faqs.length);
       await doc.locator("#ownership summary").click();
       assert.ok(await doc.locator("#ownership p").isVisible());
     } finally { await nojs.close(); }
@@ -99,8 +101,7 @@ try {
         html.includes('rel="canonical" href="' + SITE_ORIGIN + item.path + '"'),
       );
       assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
-      assert.ok(!html.includes('name="robots" content="noindex'));
-      assert.ok(!html.includes('name="robots" content="noindex'));
+      assert.equal(html.includes('name="robots" content="noindex'), item.robots?.index === false);
       assert.match(html, /name="google-site-verification"/);
       assert.match(html, /name="twitter:card" content="summary_large_image"/);
       assert.ok(html.includes(`${SITE_ORIGIN}/social/${item.key}.jpg`));
@@ -162,10 +163,10 @@ try {
       (match) => match[1],
     );
     for (const item of publicPages) {
-      assert.ok(urls.includes(SITE_ORIGIN + item.path));
+      assert.equal(urls.includes(SITE_ORIGIN + item.path), item.robots?.index !== false, item.path);
     }
-    assert.ok(urls.includes(SITE_ORIGIN + "/llms.txt"));
-    assert.equal(urls.filter((url) => url.includes("?service=")).length, 7);
+    assert.ok(!urls.includes(SITE_ORIGIN + "/llms.txt"));
+    assert.equal(urls.filter((url) => url.includes("?service=")).length, 0);
     assert.equal(new Set(urls).size, urls.length);
     assert.ok(
       !urls.some(
@@ -183,7 +184,7 @@ try {
       base + "/services/website-development?ref=check",
       { headers: { Host: "thebenzzcreations.com" }, maxRedirects: 0 },
     );
-    assert.equal(apex.status(), 308);
+    assert.equal(apex.status(), 301);
     assert.equal(
       apex.headers().location,
       SITE_ORIGIN + "/services/website-development?ref=check",
@@ -195,7 +196,7 @@ try {
       },
       maxRedirects: 0,
     });
-    assert.equal(http.status(), 308);
+    assert.equal(http.status(), 301);
     assert.equal(http.headers().location, SITE_ORIGIN + "/services");
     return { urls: urls.length };
   });
@@ -254,7 +255,7 @@ try {
         const qaPage = await nojs.newPage();
         await qaPage.goto(base, { waitUntil: "networkidle" });
         assert.equal(await qaPage.locator("#sr .sr").count(), 7);
-        assert.equal(await qaPage.locator("#fq details").count(), 8);
+        assert.equal(await qaPage.locator("#fq details").count(), homepageFaqs.length);
         for (const service of services)
           assert.ok(
             (await qaPage.locator("#sr").innerText()).includes(
@@ -294,7 +295,8 @@ try {
   await check(
     "Internal links and fragment targets have real destinations",
     async () => {
-      const known = new Set(publicPages.map((item) => item.path));
+      const known = new Set([...publicPages.map((item) => item.path), "/feed.xml"]);
+      assert.equal((await context.request.get(base + "/feed.xml")).status(), 200);
       const fragments = new Map();
       for (const item of publicPages) {
         await visit(item.path);
@@ -495,7 +497,7 @@ try {
             );
           await qaPage.locator('[name="consent"]').check();
         };
-        assert.equal(googleRequests.length, 0);
+        assert.ok(googleRequests.length > 0 && googleRequests.every(url => url.includes("/gtm.js?")), "Only the owner-requested loader before analytics consent");
         await fill();
         await qaPage.locator('#f [type="submit"]').click();
         await qaPage.waitForFunction(
@@ -504,7 +506,7 @@ try {
         assert.equal((await leads()).length, 0);
         await qaPage.locator('[data-choice="denied"]').click();
         await qaPage.reload({ waitUntil: "networkidle" });
-        assert.equal(googleRequests.length, 0);
+        assert.ok(googleRequests.length > 0 && googleRequests.every(url => url.includes("/gtm.js?")), "Only the owner-requested loader before analytics consent");
         assert.equal(
           await qaPage.locator(".analytics-panel").isVisible(),
           false,
@@ -512,9 +514,10 @@ try {
         await qaPage.locator("footer [data-analytics-settings]").click();
         await qaPage.locator('[data-choice="granted"]').click();
         await qaPage.waitForTimeout(200);
-        assert.equal(googleRequests.length, 2);
-        assert.ok(googleRequests.some((url) => url.includes("G-TEST12345")));
-        assert.ok(googleRequests.some((url) => url.includes("GTM-PGV57RK3")));
+        assert.ok(googleRequests.every(url => url.includes("/gtm.js?id=G-Q9JRF078F9")), "Reuse the single owner loader per document");
+        assert.equal(await qaPage.locator("script[data-google-tag]").count(), 1);
+        assert.ok(await qaPage.evaluate(() => window.dataLayer.some(args => args[0] === "config" && args[1] === "G-TEST12345")));
+        assert.ok(googleRequests.some((url) => url.includes("G-Q9JRF078F9")));
         await fill();
         await qaPage.locator('#f [type="submit"]').click();
         await qaPage.waitForFunction(
@@ -571,9 +574,9 @@ try {
         );
         assert.equal((await leads()).length, 1);
         await qaPage.reload({ waitUntil: "networkidle" });
-        assert.equal(googleRequests.length, 2);
+        assert.equal(googleRequests.length, 3, "One owner loader on each of three document loads");
         return {
-          noRequestsBeforeConsent: true,
+          noAnalyticsEventsBeforeConsent: true,
           leadEvents: 1,
           noPersonalDataInAnalytics: true,
           deniedPreferencePersists: true,

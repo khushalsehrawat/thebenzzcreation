@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { insights } from "../lib/resources";
 import { archivesFor, PAGE_SIZE } from "../lib/blog-archives";
-import { renderBlogArchive, renderResource } from "../lib/seo";
+import sitemap from "../app/sitemap";
+import { renderHome, renderBlogArchive, renderResource } from "../lib/seo";
 import { articleMarkdown } from "../lib/editorial-markdown";
 import { SITE_ORIGIN } from "../lib/seo-content";
 import { GET as feed } from "../app/feed.xml/route";
@@ -62,4 +63,31 @@ test("RSS includes every canonical article once with stable published dates and 
     assert.ok(xml.includes(`<pubDate>${new Date(article.published).toUTCString()}</pubDate>`));
   }
   assert.doesNotMatch(xml, /withheld until owner approval/);
+});
+
+
+test("patch articles and verified profiles resolve through the published entity graph", async () => {
+  const slugs = ["fixed-price-vs-time-and-materials", "website-app-software-one-system"];
+  const entries = sitemap();
+  for (const slug of slugs) {
+    assert.equal(insights.filter(article => article.slug === slug).length, 1);
+    const url = SITE_ORIGIN + "/blog/" + slug;
+    assert.equal(entries.filter(entry => entry.url === url).length, 1);
+    const html = (await renderResource("/blog/" + slug))!;
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    const graph = JSON.parse(html.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
+    const article = graph.find((node: Record<string, unknown>) => node["@type"] === "Article");
+    const person = graph.find((node: Record<string, unknown>) => node["@id"] === article.author["@id"]);
+    assert.equal(person.name, "Khushal Sehrawat");
+    assert.ok(person.sameAs.includes("https://github.com/khushalsehrawat"));
+    assert.equal(new Set(graph.map((node: Record<string, unknown>) => node["@id"])).size, graph.length);
+  }
+  assert.equal(entries.filter(entry => entry.url === SITE_ORIGIN + "/authors/khushal-sehrawat").length, 1);
+  const home = await renderHome();
+  assert.ok(home.includes('href="https://clutch.co/profile/thebenzzcreations"'));
+  const graph = JSON.parse(home.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
+  const organization = graph.find((node: Record<string, unknown>) => node["@type"] === "Organization");
+  assert.ok(organization.sameAs.includes("https://clutch.co/profile/thebenzzcreations"));
+  assert.equal(organization.founder["@id"], SITE_ORIGIN + "/authors/khushal-sehrawat#person");
+  assert.doesNotMatch(home, /Demo data|Concept demos/);
 });

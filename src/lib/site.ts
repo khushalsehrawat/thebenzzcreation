@@ -60,9 +60,9 @@ export const site = {
   email: domainEmail || fallbackEmail,
   telephone: "+919899788325",
   location: "New Delhi, India",
-  sameAs: ["https://www.instagram.com/thebenzzcreations/"],
+  sameAs: ["https://www.instagram.com/thebenzzcreations/", "https://clutch.co/profile/thebenzzcreations"],
   // TODO: Add real LinkedIn/GitHub URLs here and to sameAs when verified.
-  socialLinks: [{ label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }],
+  socialLinks: [{ label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }, { label: "Clutch", url: "https://clutch.co/profile/thebenzzcreations" }],
   // TODO: Supply the actual street address and postal code; never invent an office.
   address: { "@type": "PostalAddress", streetAddress: "", addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "", addressCountry: "IN" },
   founder: { name: "Khushal Sehrawat", role: "Founder & Lead Developer", biography: founderBio, url: "/authors/khushal-sehrawat" } as null | { name: string; role: string; biography: string; url?: string; image?: string; linkedin?: string },

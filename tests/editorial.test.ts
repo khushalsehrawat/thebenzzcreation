@@ -1,3 +1,4 @@
+import { findAuthor } from "../lib/authors";
 import { archivesFor, PAGE_SIZE } from "../lib/blog-archives";
 import { renderBlogArchive } from "../lib/seo";
 import sitemapEntries from "../app/sitemap";
@@ -13,7 +14,7 @@ import { renderResource, renderService } from "../lib/seo";
 
 test("six distinct flagship guides preserve existing slugs and have resolvable topic links", async () => {
   assert.equal(flagshipArticles.length, 6);
-  assert.equal(insights.length, flagshipArticles.length + buyingGuides.length + agencyGuides.length + 10);
+  assert.equal(insights.length, flagshipArticles.length + buyingGuides.length + agencyGuides.length + 12);
   for (const slug of ["website-project-brief", "custom-software-vs-off-the-shelf"]) {
     assert.ok(insights.some((item) => item.slug === slug));
   }
@@ -41,7 +42,7 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     assert.equal(node.headline, article.h1);
     assert.equal(node.datePublished, article.published);
     assert.equal(node.dateModified, article.updated);
-    assert.equal(node.author["@id"], `${SITE_ORIGIN}/authors/khushal-sehrawat#person`);
+    assert.equal(node.author["@id"], findAuthor(article.author) ? `${SITE_ORIGIN}/authors/${article.author}#person` : `${SITE_ORIGIN}/#organization`);
     assert.ok(html.includes("About the author"));
     assert.deepEqual((node.citation || []).map((source: { url: string }) => source.url), article.sources.map((source) => source.url));
     assert.ok(html.includes('<meta property="og:type" content="article">'));

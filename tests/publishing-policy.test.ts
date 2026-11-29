@@ -9,6 +9,7 @@ import { parseArticleSources } from "../lib/content-loader";
 import { selectPublishedArticles } from "../lib/publication";
 import { validatePublishing } from "../lib/seo-guardrails";
 import { authors, caseStudies, site } from "../src/lib/site";
+import { findAuthor } from "../lib/authors";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 
@@ -77,7 +78,7 @@ test("visible identity, international budget bands, category navigation and opti
   for (const slug of Object.keys(caseStudies)) assert.equal(caseStudyMarkup(slug), "");
   const article = insights[0];
   const node = (): { author: unknown } => schemaFor(publicPages.find(page => page.path === `/blog/${article.slug}`)!, [["Home", "/"]])["@graph"].find(node => node["@type"] === "Article") as { author: unknown };
-  assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/authors/khushal-sehrawat#person" });
+  assert.deepEqual(node().author, { "@id": findAuthor(article.author) ? `${SITE_ORIGIN}/authors/${article.author}#person` : SITE_ORIGIN + "/#organization" });
   const original = article.author;
   authors.push({ slug: "qa-author", name: "QA Author", role: "Test fixture", bio: "Test-only biography", sameAs: [], updated: "2026-11-27" });
   try {
@@ -85,6 +86,8 @@ test("visible identity, international budget bands, category navigation and opti
     assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/authors/qa-author#person" });
     assert.ok((await renderResource(`/blog/${article.slug}`))!.includes('href="/authors/qa-author">QA Author'));
     assert.ok((await renderInformation("/about")).includes('id="founder-title"'));
+    article.author = "unregistered-author";
+    assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/#organization" });
   } finally { authors.pop(); article.author = original; }
   assert.equal(site.email, site.domainEmail || site.fallbackEmail);
 });

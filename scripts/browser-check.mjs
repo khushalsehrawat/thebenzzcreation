@@ -40,7 +40,7 @@ async function home() {
 try {
   await check("Reference design, local assets and aligned hero", async () => {
     await home();
-      assert.match(await page.title(), /Website & App Development Worldwide/);
+      assert.match(await page.title(), /Custom Software, App & Website Studio/);
     await page.waitForTimeout(1800);
     const data = await page.evaluate(() => ({
       three: typeof window.THREE,
@@ -102,18 +102,12 @@ try {
       );
     },
   );
-  await check("Concept tabs and keyboard navigation", async () => {
+  await check("Published work replaces concept showcase and demo counters", async () => {
     await home();
-    const tabs = page.getByRole("tab");
-    assert.equal(await tabs.count(), 5);
-    for (let i = 0; i < 5; i++) {
-      await tabs.nth(i).click();
-      assert.equal(await tabs.nth(i).getAttribute("aria-selected"), "true");
-    }
-    await tabs.first().focus();
-    await page.keyboard.press("ArrowRight");
-    assert.equal(await tabs.nth(1).getAttribute("aria-selected"), "true");
-    assert.equal(await tabs.nth(1).getAttribute("tabindex"), "0");
+    assert.equal(await page.locator('#work .pj:not([aria-hidden="true"])').count(), 5);
+    assert.equal(await page.locator("#stg, .fp, [role=tab]").count(), 0);
+    assert.ok(!(await page.locator("main").innerText()).match(/Demo data|Concept demos/));
+    assert.equal((await context.request.get(base + "/work/inox")).status(), 200);
   });
   await check("All navigation sections exist including Packages", async () => {
     await home();
