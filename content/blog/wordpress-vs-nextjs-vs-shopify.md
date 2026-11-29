@@ -51,7 +51,7 @@
   "cta": "Choosing a website platform? Bring your editing, selling and integration requirements to a project discussion.",
   "date": "2026-11-20",
   "publishDate": "2026-11-20",
-  "author": "TheBenzzCreations",
+  "author": "khushal-sehrawat",
   "tags": [
     "website-development",
     "planning"

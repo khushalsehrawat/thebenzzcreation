@@ -31,10 +31,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(
 pvp.innerHTML='';pick(0);
 /* ================= showcase ================= */
 const T=[["Websites","web"],["Mobile apps","mob"],["Dashboards","dash"],["E-commerce","store"],["AI tools","wf"]],tb=$('#tabs'),lay=$('#lay');
-tb.innerHTML=T.map((t,i)=>`<button role="tab" id="t${i}" aria-selected="${!i}" aria-controls="lay">${t[0]}</button>`).join('');
+if(tb&&lay){tb.innerHTML=T.map((t,i)=>`<button role="tab" id="t${i}" aria-selected="${!i}" aria-controls="lay">${t[0]}</button>`).join('');
 function showT(i){[...tb.children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));lay.setAttribute('aria-labelledby','t'+i);lay.innerHTML=PV[T[i][1]]();tick()}
 tb.onclick=e=>{const b=e.target.closest('button');if(b)showT([...tb.children].indexOf(b))};showT(0);
-if(fine&&!rm)$('#stg').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();lay.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');lay.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')});
+if(fine&&!rm)$('#stg').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();lay.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');lay.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')})}
 function tick(){}
 if(!rm)setInterval(()=>$$('.cnt').forEach(e=>{e.textContent=(+e.textContent+(Math.random()<.6?1:0))}),1700);
 /* portfolio tilt */
@@ -52,7 +52,7 @@ new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(c);addEventListen
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});c.addEventListener('pointerleave',()=>{mx=my=-1})})();
 /* ================= faq ================= */
 const F=[["How much does a custom website cost?","It depends on pages, features and integrations, so every project is quoted individually. Share your brief and we’ll reply with a clear estimate."],["Do you develop Android and iOS apps?","Yes, including cross-platform apps built with React Native, connected to an admin panel or your existing systems."],["Can you build custom software for my business?","Yes: internal tools, CRMs, inventory systems, dashboards and the Java / Spring Boot or Node.js back ends behind them."],["Can AI be integrated into existing systems?","Often, yes. We integrate existing AI models and services into your workflows, and we’ll say plainly if it isn’t a good fit."],["Do you build e-commerce websites and apps?","Yes: catalogues, checkout, payment gateway integration, inventory, orders and admin dashboards."],["How long does a project take?","A focused website can take a few weeks. Apps and software take longer. We agree a timeline after discovery."],["Do you help with deployment and maintenance?","Yes. We support deployment and can agree ongoing maintenance, with the scope defined before we start."],["How do we start?","Send the form or message us on WhatsApp. We’ll reply with a short note and a link to book a call."]];
-$('#fq').innerHTML=F.map(f=>`<details name="faq"><summary>${f[0]}<span class="pl" aria-hidden="true">+</span></summary><p>${f[1]}</p></details>`).join('');
+if(!$('#fq').dataset.prerendered)$('#fq').innerHTML=F.map(f=>`<details name="faq"><summary>${f[0]}<span class="pl" aria-hidden="true"></span></summary><p>${f[1]}</p></details>`).join('');
 /* ================= nav, reveal, progress, magnetic ================= */
 const mb=$('#mb'),nv=$('#nv'),hd=$('#hd'),pg=$('#pg');
 mb.onclick=()=>{const o=nv.classList.toggle('o');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''};

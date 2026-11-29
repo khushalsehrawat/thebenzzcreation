@@ -9,7 +9,11 @@ import type { EditorialArticle } from "./editorial-types";
 
 // Editorial dates describe this revision, never a build or request timestamp.
 export const RESOURCE_DATE = "2026-11-18";
-export const BRAND_DESCRIPTION = "TheBenzzCreations is an independent digital development studio based in New Delhi, India, building websites, mobile apps, custom software and automation for businesses worldwide.";
+export const BRAND_DESCRIPTION = "TheBenzzCreations is an independent digital studio in New Delhi, India, founded by Khushal Sehrawat. It builds websites, mobile apps, custom business software and AI automation for companies in India, the United States, the United Kingdom, the UAE and Canada.";
+/** Short, quotable studio summary for the homepage and /about. */
+export const STUDIO_SUMMARY = `${BRAND_DESCRIPTION} Recent work includes the website, companion app and business software for INOX Decor.`;
+/** Every published guide is credited to the founder. */
+export const DEFAULT_AUTHOR = "khushal-sehrawat";
 
 export type Faq = { id: string; category: string; question: string; answer: string; path: string; link: string };
 export const faqs: Faq[] = [
@@ -89,7 +93,7 @@ const existingInsights: EditorialArticle[] = [
 ];
 
 const authored = loadArticles({ includeScheduled: true }).map(article => ({ ...article, category: existingInsights.find(existing => existing.category.toLowerCase() === article.category.toLowerCase())?.category || article.category }));
-export const insights = selectPublishedArticles(existingInsights, authored).map(approvedPricingContent);
+export const insights = selectPublishedArticles(existingInsights, authored).map(approvedPricingContent).map(article => ({ ...article, author: DEFAULT_AUTHOR }));
 export const scheduledArticleSlugs = [...new Set([...existingInsights, ...authored].map(article => article.slug))].filter(slug => !insights.some(article => article.slug === slug));
 
 export const resourcePages = [

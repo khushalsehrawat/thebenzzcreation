@@ -505,8 +505,8 @@ export const allServices = [...services, brandService];
 
 export const homepageFaqs: [string, string][] = [
   [
-    "How do I choose the best software development agency for my project?",
-    "Compare relevant work, discovery deliverables, full-stack engineering, DevOps and support against your requirements. We built the complete website, app and software for INOX Decor, our most recent project. Explore our portfolio and agency selection guides before discussing your scope.",
+    "Who will I work with?",
+    "You work directly with Khushal Sehrawat, the studio's founder and lead developer, who handles design and engineering from discovery to deployment. There is no account manager in between.",
   ],
   [
     "Can you build a website, app and business software together?",
@@ -550,9 +550,9 @@ export const corePages = [
   {
     path: "/",
     key: "home",
-    title: "Website & App Development Worldwide | TheBenzzCreations",
+    title: "Custom Software, App & Website Studio | TheBenzzCreations",
     description:
-      "Custom websites, mobile apps, software, AI and digital design for businesses worldwide. Working remotely with India, the US, UK, UAE and Canada.",
+      "New Delhi studio building websites, mobile apps, custom software and AI automation for businesses in India, the US, UK, UAE and Canada. Get a scoped quote.",
   },
   {
     path: "/services",

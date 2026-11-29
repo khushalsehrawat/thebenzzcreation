@@ -18,7 +18,7 @@ const first=await page.locator('#bg').screenshot();
 await page.waitForTimeout(500);
 const second=await page.locator('#bg').screenshot();
 assert.equal(first.equals(second),false,'Sculpture animates at rest');
-await page.locator('#build').evaluate(el=>scrollTo({top:el.offsetTop,behavior:'instant'}));
+await page.locator('#ai').evaluate(el=>scrollTo({top:el.offsetTop,behavior:'instant'}));
 await page.waitForTimeout(1600);
 await page.screenshot({path:'artifacts/hero-3d-scroll.png'});
 await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));

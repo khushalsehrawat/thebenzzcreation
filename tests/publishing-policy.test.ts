@@ -60,7 +60,9 @@ test("build guardrails reject noindex/noncanonical sitemap entries, duplicate me
 
 test("visible identity, international budget bands, category navigation and optional trust fields are consistent", async () => {
   const home = await renderHome();
-  assert.match(home, /<h1 class="h2s fi">Website &amp; app development studio for businesses worldwide<\/h1>/);
+  assert.match(home, /<h1 class="h2s fi">Websites, apps and custom software for growing businesses<\/h1>/);
+  assert.ok(!/Demo data|Concept demos/.test(home), "homepage must not show demo counters");
+  assert.match(home, /Khushal Sehrawat/);
   assert.match(home, /class="hero-slogan"/);
   for (const currency of ["INR", "USD", "GBP", "AED", "CAD"]) assert.ok(home.includes(`<optgroup label="${currency}">`));
   assert.match(home, /<meta charset="utf-8">/);
@@ -75,14 +77,14 @@ test("visible identity, international budget bands, category navigation and opti
   for (const slug of Object.keys(caseStudies)) assert.equal(caseStudyMarkup(slug), "");
   const article = insights[0];
   const node = (): { author: unknown } => schemaFor(publicPages.find(page => page.path === `/blog/${article.slug}`)!, [["Home", "/"]])["@graph"].find(node => node["@type"] === "Article") as { author: unknown };
-  assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/#organization" });
+  assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/authors/khushal-sehrawat#person" });
   const original = article.author;
   authors.push({ slug: "qa-author", name: "QA Author", role: "Test fixture", bio: "Test-only biography", sameAs: [], updated: "2026-11-27" });
   try {
     article.author = "qa-author";
     assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/authors/qa-author#person" });
     assert.ok((await renderResource(`/blog/${article.slug}`))!.includes('href="/authors/qa-author">QA Author'));
-    assert.ok((await renderInformation("/about")).includes('id="team-title"'));
+    assert.ok((await renderInformation("/about")).includes('id="founder-title"'));
   } finally { authors.pop(); article.author = original; }
   assert.equal(site.email, site.domainEmail || site.fallbackEmail);
 });

@@ -164,7 +164,7 @@ const guides: Guide[] = [
 
 export const agencyGuides: EditorialArticle[] = guides.map(guide => ({
   ...guide, key: guide.slug, published: "2026-11-23", updated: guide.slug === "seo-aeo-geo-business-website" ? "2026-11-27" : "2026-11-23",
-  author: "TheBenzzCreations", category: guide.slug === "seo-aeo-geo-business-website" ? "Development Guides" : "Business Software", tags: [guide.service],
+  author: "khushal-sehrawat", category: guide.slug === "seo-aeo-geo-business-website" ? "Development Guides" : "Business Software", tags: [guide.service],
 }));
 
 export const agencyFaqs = [

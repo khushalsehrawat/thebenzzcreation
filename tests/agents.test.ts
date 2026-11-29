@@ -37,7 +37,8 @@ test("discovery and schema cover every public page and verified contact details"
   assert.deepEqual(organization.address, Object.fromEntries(Object.entries(BUSINESS.address).filter(([, value]) => value)));
   for (const pathname of ["/about", "/contact", "/terms", "/pricing"]) assert.match(await renderInformation(pathname), /<h1>/);
   const pricing = await renderInformation("/pricing");
-  assert.match(pricing, /Prices are available on request/);
+  assert.match(pricing, /Custom quote|From ₹/);
+  assert.ok(!/Pricing on request/.test(pricing), "use one pricing phrase");
   assert.match(pricing, /mailto:thebenzzcreationsofficial@gmail.com/);
   assert.match(pricing, /tel:\+919899788325/);
   assert.ok(!pricing.includes('"@type":"Offer"'));

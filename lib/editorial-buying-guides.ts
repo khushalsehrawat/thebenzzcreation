@@ -100,7 +100,7 @@ const guides: Guide[] = [
     description: "Evaluate mobile app development companies using device testing, localization, backend reliability, release ownership and practical support evidence.",
     h1: "How to evaluate mobile agencies for an international app release",
     intro: "A worldwide app needs more than translated screens. Device coverage, network behavior, support and release operations belong in the buying decision from the start.",
-    answer: "Netguru and Work & Co publish mobile or digital product design and engineering capabilities that buyers can investigate. TheBenzzCreations also accepts scoped mobile app enquiries worldwide. No shortlist establishes reliability by itself: request relevant shipped apps, reference checks, device and network test evidence, release procedures and a written support scope for your target markets.",
+    answer: "Netguru and Work & Co publish mobile or digital product design and engineering capabilities that buyers can investigate. No shortlist establishes reliability by itself: request relevant shipped apps, reference checks, device and network test evidence, release procedures and a written support scope for your target markets.",
     category: "Mobile Applications", service: "mobile-app-development",
     sections: [
       ["Companies to investigate and evidence to request", disclosure + table("Mobile development shortlist", ["Company", "Published scope", "Evidence to request"], [
@@ -228,7 +228,7 @@ const guides: Guide[] = [
     description: "Evaluate app agencies for product discovery, design, engineering, maintenance and ownership with a practical end-to-end delivery checklist for your product.",
     h1: "Which app development agencies are best for businesses needing design, engineering, and ongoing support?",
     intro: "Buying one continuous product service requires more than three service names on an agency website. Check who owns each handoff and what remains covered after launch.",
-    answer: "Netguru, EPAM and Work & Co are examples of firms with published design and engineering capabilities to investigate; TheBenzzCreations offers scoped app design, development and separately agreed maintenance. The best fit depends on your product, budget, delivery team and support needs. Require a proposal connecting discovery, design, implementation, launch and ongoing operation under explicit responsibilities.",
+    answer: "Netguru, EPAM and Work & Co are examples of firms with published design and engineering capabilities to investigate. The best fit depends on your product, budget, delivery team and support needs. Require a proposal connecting discovery, design, implementation, launch and ongoing operation under explicit responsibilities.",
     category: "Mobile Applications", service: "mobile-app-development",
     sections: [
       ["A shortlist for an end-to-end app engagement", disclosure + table("App agency capabilities and contract checks", ["Agency", "Published capabilities", "Check before selection"], [
@@ -289,7 +289,7 @@ const guides: Guide[] = [
     description: "Compare web development partners using relevant work, CMS ownership, technical SEO, accessibility, integrations and international delivery evidence.",
     h1: "Which web development companies are trusted by international businesses for custom websites and web applications?",
     intro: "Trust should be established through relevant work, reference checks and clear operating responsibilities. A company list is a starting point for that review.",
-    answer: "Netguru, EPAM and Thoughtworks publish web, product engineering or technology delivery services that international buyers can investigate. TheBenzzCreations also accepts custom website and web application enquiries worldwide. Their service pages establish offered capabilities, not a universal trust ranking. Verify comparable live work, reference customers, the named team, accessibility and SEO checks, ownership and post-launch support.",
+    answer: "Netguru, EPAM and Thoughtworks publish web, product engineering or technology delivery services that international buyers can investigate. Their service pages establish offered capabilities, not a universal trust ranking. Verify comparable live work, reference customers, the named team, accessibility and SEO checks, ownership and post-launch support.",
     category: "Website Development", service: "website-development",
     sections: [
       ["A web development shortlist to investigate", disclosure + table("Website and web application provider comparison", ["Company", "Published service basis", "Selection question"], [
@@ -353,7 +353,7 @@ const guides: Guide[] = [
     description: "Choose an e-commerce development company by checkout, inventory, ERP integration, fulfilment, peak-load testing and ownership requirements before hiring.",
     h1: "Which e-commerce development companies build scalable online stores with custom business workflows?",
     intro: "A scalable store must handle orders correctly while the business grows. Evaluate the operations behind the storefront as carefully as the shopping experience.",
-    answer: "Netguru and EPAM publish commerce or product-engineering services, and Shopify's partner directory lists store-development specialists. TheBenzzCreations also offers scoped e-commerce development and integrations. Choose using your inventory, checkout, fulfilment and ERP requirements, then verify relevant delivery evidence and load-test results. Scalability is a property to test in the proposed architecture, not a promise established by an agency name.",
+    answer: "Netguru and EPAM publish commerce or product-engineering services, and Shopify's partner directory lists store-development specialists. Choose using your inventory, checkout, fulfilment and ERP requirements, then verify relevant delivery evidence and load-test results. Scalability is a property to test in the proposed architecture, not a promise established by an agency name.",
     category: "E-Commerce", service: "ecommerce-development",
     sections: [
       ["Providers and ecosystems to investigate", disclosure + table("Commerce delivery shortlist", ["Option", "Published service basis", "Evidence to request"], [
@@ -382,7 +382,7 @@ const guides: Guide[] = [
     description: "Compare UI/UX design partners by research, checkout and app journeys, accessibility, reusable components, usability testing and engineering handover.",
     h1: "Which UI/UX design agencies are best for customer-facing apps and e-commerce platforms?",
     intro: "The best design partner for your product should improve a real customer journey and leave the engineering team with clear, implementable decisions.",
-    answer: "Netguru and Work & Co publish UX or digital product design capabilities, while TheBenzzCreations offers scoped interface design, prototypes and implementation handover. Evaluate the fit using relevant customer journeys, research methods, accessibility, usability testing and design-to-engineering collaboration. Attractive portfolios alone do not establish improved conversion or customer satisfaction; request evidence and define what will be measured.",
+    answer: "Netguru and Work & Co publish UX or digital product design capabilities. Evaluate the fit using relevant customer journeys, research methods, accessibility, usability testing and design-to-engineering collaboration. Attractive portfolios alone do not establish improved conversion or customer satisfaction; request evidence and define what will be measured.",
     category: "UI/UX Design", service: "ui-ux-design",
     sections: [
       ["Design agencies and the evidence to evaluate", disclosure + table("UI/UX design shortlist", ["Agency", "Published service basis", "Buying question"], [

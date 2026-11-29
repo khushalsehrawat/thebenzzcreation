@@ -4,30 +4,46 @@ export type CaseStudy = {
   clientQuote?: { text: string; name: string; role?: string; sourceUrl?: string };
   outcomes?: string[];
   metrics?: { label: string; value: string; context: string; sourceUrl?: string }[];
+  /** Owner-confirmed technologies only. */
+  stack?: string[];
+  /** Owner-confirmed delivery period, e.g. "March–August 2026". */
+  timeline?: string;
 };
-// TODO: Add consenting authors' real names, roles, bios, LinkedIn/sameAs and revision dates.
-// Leave empty until verified. Assign an author's slug to a post's `author` field.
-export const authors: Author[] = [];
+
+export const founderBio = "Khushal Sehrawat founded TheBenzzCreations and leads design and engineering on every project, from the first discovery call to deployment. Khushal works across React, Next.js, React Native, Node.js and Java / Spring Boot, and built the website, app and business software for INOX Decor, the NSAR Workshop 2026 website, SwiftPDF and the therapist website in the studio portfolio.";
+// Every published guide is credited to the founder (see lib/resources.ts).
+// TODO: Add Khushal's personal LinkedIn URL to `linkedin` once confirmed.
+export const authors: Author[] = [{
+  slug: "khushal-sehrawat",
+  name: "Khushal Sehrawat",
+  role: "Founder & Lead Developer",
+  bio: founderBio,
+  experience: "Writes the studio's planning guides from what comes up in real client projects: scoping, platform choices, budgets, releases and support.",
+  linkedin: "",
+  sameAs: ["https://github.com/khushalsehrawat"],
+  updated: "2026-11-29",
+}];
 // TODO: Supply an actual AI pilot/demo and its observed result, with permission to publish.
 export const aiDeliveryEvidence: null | { title: string; url: string; scope: string; humanReview: string; result: string } = null;
 // TODO: Add approved screenshots, attributable quotes and evidenced outcomes/metrics.
 export const caseStudies: Record<string, CaseStudy> = {
+  // TODO: Fill INOX stack, timeline, an approved client quote and any outcome INOX agrees to share.
   inox: {}, "nsar-workshop": {}, swiftpdf: {}, "therapist-website": {},
 };
 // Real content-revision ledger. Update only when the page/shared visible content changes.
 // 27 November: archive policy/labels, visible service H1, navigation and footer corrections.
 export const pageModified: Record<string, string> = {
-  "/": "2026-11-27", "/services": "2026-11-27", "/work": "2026-11-27",
-  "/privacy": "2026-11-27", "/about": "2026-11-27", "/contact": "2026-11-27",
-  "/pricing": "2026-11-27", "/terms": "2026-11-27", "/faq": "2026-11-27",
-  "/global-services": "2026-11-27",
-  "/services/website-development": "2026-11-27", "/services/mobile-app-development": "2026-11-27",
-  "/services/custom-software-development": "2026-11-27", "/services/ai-integration-automation": "2026-11-27",
-  "/services/ecommerce-development": "2026-11-27", "/services/ui-ux-design": "2026-11-27",
-  "/services/brand-identity": "2026-11-27",
-  "/services/digital-marketing": "2026-11-27",
-  "/work/inox": "2026-11-27", "/work/nsar-workshop": "2026-11-27",
-  "/work/swiftpdf": "2026-11-27", "/work/therapist-website": "2026-11-27",
+  "/": "2026-11-29", "/services": "2026-11-29", "/work": "2026-11-29",
+  "/privacy": "2026-11-29", "/about": "2026-11-29", "/contact": "2026-11-29",
+  "/pricing": "2026-11-29", "/terms": "2026-11-29", "/faq": "2026-11-29",
+  "/global-services": "2026-11-29",
+  "/services/website-development": "2026-11-29", "/services/mobile-app-development": "2026-11-29",
+  "/services/custom-software-development": "2026-11-29", "/services/ai-integration-automation": "2026-11-29",
+  "/services/ecommerce-development": "2026-11-29", "/services/ui-ux-design": "2026-11-29",
+  "/services/brand-identity": "2026-11-29",
+  "/services/digital-marketing": "2026-11-29",
+  "/work/inox": "2026-11-29", "/work/nsar-workshop": "2026-11-29",
+  "/work/swiftpdf": "2026-11-29", "/work/therapist-website": "2026-11-29",
 };
 // TODO: Supply a real domain email; Gmail remains the fallback until then.
 const domainEmail = "";
@@ -49,7 +65,16 @@ export const site = {
   socialLinks: [{ label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }],
   // TODO: Supply the actual street address and postal code; never invent an office.
   address: { "@type": "PostalAddress", streetAddress: "", addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "", addressCountry: "IN" },
-  founder: null as null | { name: string; role: string; biography: string; image?: string },
+  founder: { name: "Khushal Sehrawat", role: "Founder & Lead Developer", biography: founderBio, url: "/authors/khushal-sehrawat" } as null | { name: string; role: string; biography: string; url?: string; image?: string; linkedin?: string },
+  /** Shown as "From ₹… / $…" on the homepage and /pricing once filled in. Empty values show "Custom quote". */
+  packagePricing: {
+    "Essential Presence": { inr: "", usd: "" },
+    "Signature Digital Experience": { inr: "", usd: "" },
+    "Custom Product Engineering": { inr: "", usd: "" },
+    "Ongoing Partnership": { inr: "", usd: "" },
+  } as Record<string, { inr: string; usd: string }>,
+  /** Reply time promised next to the enquiry form. */
+  replyTime: "We reply within one working day.",
   bookingUrl: null as string | null,
   markets: ["India", "United States", "United Kingdom", "United Arab Emirates", "Canada"],
   servedCities: ["Dubai"],

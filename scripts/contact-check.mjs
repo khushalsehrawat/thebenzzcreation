@@ -24,6 +24,7 @@ try {
   await page.locator('[name="name"]').fill("QA Native Form");
   await page.locator('[name="email"]').fill("qa@example.com");
   await page.locator('[name="service"]').selectOption("brand-identity");
+  await page.locator(".contact-enquiry .more-details > summary").click();
   await page.locator('[name="country"]').fill("United Kingdom");
   await page.locator('[name="timezone"]').fill("Europe/London");
   await page.locator('[name="budget"]').fill("GBP 5,000");

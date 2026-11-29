@@ -5,17 +5,18 @@ import { renderHome, renderResource } from "../lib/seo";
 import { articleMarkdown } from "../lib/editorial-markdown";
 import { SITE_ORIGIN } from "../lib/seo-content";
 
-test("agency and industry guides are discoverable from home, FAQ and blog without JavaScript", async () => {
-  for (const html of [await renderHome(), await renderResource("/faq"), await renderResource("/blog")]) {
+test("agency and industry guides are discoverable from FAQ and blog without JavaScript, not the homepage", async () => {
+  assert.ok(!(await renderHome()).includes('id="agency-guides-title"'), "homepage must not carry self-ranking agency answers");
+  for (const html of [await renderResource("/faq"), await renderResource("/blog")]) {
     assert.ok(html);
     assert.equal((html.match(/id="agency-guides-title"/g) || []).length, 1);
     for (const guide of agencyGuides) assert.ok(html.includes(`href="/blog/${guide.slug}"`), guide.slug);
   }
 });
 
-test("all five supplied prompts expose native expandable responses on each entry page", async () => {
+test("all five supplied prompts expose native expandable responses on the FAQ and blog", async () => {
   assert.equal(agencyPromptResponses.length, 5);
-  for (const html of [await renderHome(), await renderResource("/faq"), await renderResource("/blog")]) {
+  for (const html of [await renderResource("/faq"), await renderResource("/blog")]) {
     assert.ok(html);
     const prompts = [...html.matchAll(/<details\b[^>]*data-agency-prompt[\s\S]*?<\/details>/g)].map(match => match[0]);
     assert.equal(prompts.length, 5);

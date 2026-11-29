@@ -5,7 +5,7 @@
   "date": "2026-11-21",
   "publishDate": "2026-11-21",
   "updated": "2026-11-21",
-  "author": "TheBenzzCreations",
+  "author": "khushal-sehrawat",
   "tags": [
     "custom-software-development",
     "international"

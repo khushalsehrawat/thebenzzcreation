@@ -20,6 +20,7 @@
     if (desktop.matches && nav.classList.contains("o")) menu.click();
   });
   const tabs = document.querySelector("#tabs");
+  if (!tabs) return;
   const update = () =>
     [...tabs.children].forEach((tab) => {
       tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;

@@ -21,7 +21,8 @@ import {
 } from "../lib/seo";
 
 test("canonical registry contains unique real public pages and metadata", () => {
-  assert.equal(publicPages.length, 19 + projects.length + insights.length + archivesFor(insights).length);
+  // 19 core pages + the founder's author page.
+  assert.equal(publicPages.length, 20 + projects.length + insights.length + archivesFor(insights).length);
   for (const key of ["path", "title", "description"] as const)
     assert.equal(
       new Set(publicPages.map((page) => page[key])).size,

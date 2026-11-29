@@ -41,7 +41,8 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     assert.equal(node.headline, article.h1);
     assert.equal(node.datePublished, article.published);
     assert.equal(node.dateModified, article.updated);
-    assert.equal(node.author["@id"], `${SITE_ORIGIN}/#organization`);
+    assert.equal(node.author["@id"], `${SITE_ORIGIN}/authors/khushal-sehrawat#person`);
+    assert.ok(html.includes("About the author"));
     assert.deepEqual((node.citation || []).map((source: { url: string }) => source.url), article.sources.map((source) => source.url));
     assert.ok(html.includes('<meta property="og:type" content="article">'));
     assert.ok(html.includes(`datetime="${article.updated}"`));

@@ -47,3 +47,8 @@ body:not(.seo-page) main > .quick-answer{margin-top:6rem}
 .seo-footer-links nav[aria-label="Social profiles"] a{display:inline-flex;align-items:center;min-height:24px}
 
 .contact-enquiry{max-width:900px}.contact-enquiry form{display:grid;gap:1rem}.contact-enquiry textarea{width:100%}.contact-enquiry .f2{gap:1rem}.contact-enquiry .err{display:block;color:#ffb6c1}.contact-enquiry label{display:block}
+
+/* 2026-11-29 audit: headings in "Why work with us", empty FAQ icon, optional enquiry fields. */
+.why h3{font:inherit;margin:0;letter-spacing:inherit}.pl:empty::before{content:"+"}
+.more-details{margin:.4rem 0 1rem}.more-details>summary{cursor:pointer;font-size:.95rem;font-weight:700;color:#ff7186;padding:.4rem 0;list-style-position:inside}.more-details[open]>summary{margin-bottom:.8rem}
+.founder-card{margin:2rem 0}.founder-card h2{margin-bottom:.4rem}

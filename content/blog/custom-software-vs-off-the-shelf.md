@@ -21,7 +21,7 @@
   "cta": "Bring your requirements and existing systems to a project discussion.",
   "date": "2026-11-18",
   "publishDate": "2026-11-18",
-  "author": "TheBenzzCreations",
+  "author": "khushal-sehrawat",
   "tags": [
     "custom-software-development",
     "planning"
