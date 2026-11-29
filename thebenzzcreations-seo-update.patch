@@ -1,0 +1,541 @@
+diff --git a/content/blog/ai-integration-existing-business-software.md b/content/blog/ai-integration-existing-business-software.md
+index 828a1a5..f22aafd 100644
+--- a/content/blog/ai-integration-existing-business-software.md
++++ b/content/blog/ai-integration-existing-business-software.md
+@@ -1,5 +1,5 @@
+ ---
+-{"title":"How AI Integration Works in Existing Business Software","description":"Plan AI integration in existing business software with clear task boundaries, approved data access, evaluation examples, human review and operational fallbacks.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"TheBenzzCreations","tags":["ai-integration-automation","business-software"],"faq":[{"question":"Do we need to replace our software to add AI?","answer":"Often, an integration can work alongside an existing system. First confirm API access, permissions and the task to improve. Missing interfaces or unreliable source data may require other work before a model is useful."},{"question":"Can AI take actions without human approval?","answer":"Only when the business has deliberately authorised a suitable, controlled workflow. Start with drafts or read-only assistance and evaluate failures. Consequential decisions need explicit boundaries, oversight and a dependable fallback."},{"question":"How do we know whether an AI pilot works?","answer":"Compare representative outputs with agreed expected results. Measure corrections, missed cases, operating cost and operational failures. A convincing demonstration is insufficient evidence for a wider rollout."}],"h1":"How AI integration works in existing business software","intro":"AI integration is an application engineering project around a defined business task. The model is one component; useful delivery also needs reliable records, access controls, evaluation and a person responsible for exceptions.","answer":"AI integration connects a model to approved data and a specific workflow in your existing software. Start with a bounded task, check API access and permissions, build representative evaluations and keep human approval for consequential actions. Release a measured pilot with visible failures and a manual fallback before expanding access or automation.","category":"AI & Automation","service":"ai-integration-automation","related":["workflow-automation-where-to-start","ai-automation-for-small-business","custom-software-vs-off-the-shelf"],"sources":[],"cta":"Scope a bounded AI pilot around your existing workflow."}
++{"title":"How AI Integration Works in Existing Business Software","description":"Plan AI integration in existing business software with clear task boundaries, approved data access, evaluation examples, human review and operational fallbacks.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"khushal-sehrawat","tags":["ai-integration-automation","business-software"],"faq":[{"question":"Do we need to replace our software to add AI?","answer":"Often, an integration can work alongside an existing system. First confirm API access, permissions and the task to improve. Missing interfaces or unreliable source data may require other work before a model is useful."},{"question":"Can AI take actions without human approval?","answer":"Only when the business has deliberately authorised a suitable, controlled workflow. Start with drafts or read-only assistance and evaluate failures. Consequential decisions need explicit boundaries, oversight and a dependable fallback."},{"question":"How do we know whether an AI pilot works?","answer":"Compare representative outputs with agreed expected results. Measure corrections, missed cases, operating cost and operational failures. A convincing demonstration is insufficient evidence for a wider rollout."}],"h1":"How AI integration works in existing business software","intro":"AI integration is an application engineering project around a defined business task. The model is one component; useful delivery also needs reliable records, access controls, evaluation and a person responsible for exceptions.","answer":"AI integration connects a model to approved data and a specific workflow in your existing software. Start with a bounded task, check API access and permissions, build representative evaluations and keep human approval for consequential actions. Release a measured pilot with visible failures and a manual fallback before expanding access or automation.","category":"AI & Automation","service":"ai-integration-automation","related":["workflow-automation-where-to-start","ai-automation-for-small-business","custom-software-vs-off-the-shelf"],"sources":[],"cta":"Scope a bounded AI pilot around your existing workflow."}
+ ---
+ ## Choose a task rather than a general assistant
+ 
+diff --git a/content/blog/custom-software-vs-off-the-shelf.md b/content/blog/custom-software-vs-off-the-shelf.md
+index d46b24c..59690e0 100644
+--- a/content/blog/custom-software-vs-off-the-shelf.md
++++ b/content/blog/custom-software-vs-off-the-shelf.md
+@@ -21,7 +21,7 @@
+   "cta": "Bring your requirements and existing systems to a project discussion.",
+   "date": "2026-11-18",
+   "publishDate": "2026-11-18",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "custom-software-development",
+     "planning"
+diff --git a/content/blog/ecommerce-website-india-payment-gateways.md b/content/blog/ecommerce-website-india-payment-gateways.md
+index 43a8fcd..d5c4503 100644
+--- a/content/blog/ecommerce-website-india-payment-gateways.md
++++ b/content/blog/ecommerce-website-india-payment-gateways.md
+@@ -1,5 +1,5 @@
+ ---
+-{"title":"Build an E-Commerce Website in India: Payments Guide","description":"Plan an Indian e-commerce website from catalogue and checkout to gateway verification, order states, refunds, stock handling and a practical launch checklist.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"TheBenzzCreations","tags":["ecommerce-development","payments"],"faq":[{"question":"Which payment gateway should an Indian store use?","answer":"Choose after checking merchant eligibility, required methods, settlement, refunds and integration support. Ask the provider to confirm the options available for your own business account. A brand name alone does not establish fit."},{"question":"Does a successful checkout screen prove an order is paid?","answer":"No. The server must verify the provider's payment information and update the order through a trusted flow. Browser redirects can be interrupted or manipulated, so they must not be the only payment evidence."},{"question":"Can we add international payments later?","answer":"Potentially, after checking provider availability and business eligibility. International currencies, settlement, shipping and refund operations need separate discovery. Avoid promising support before the merchant account and workflow have been reviewed."}],"h1":"How to build an e-commerce website in India with payment gateways","intro":"A store is an operational system as well as a product catalogue. Customers need a clear checkout, while staff need reliable stock, payments, fulfilment and refund records when ordinary transactions do not go perfectly.","answer":"Start an Indian e-commerce website by defining the catalogue, order workflow and merchant requirements. Choose a platform and eligible gateway, create orders on the server, verify payment results and test fulfilment and refunds. Confirm invoicing requirements with your accountant and treat stock reconciliation, customer support and account ownership as part of launch readiness.","category":"E-commerce","service":"ecommerce-development","related":["shopify-vs-woocommerce-vs-custom-ecommerce","website-maintenance-guide","custom-software-vs-off-the-shelf"],"sources":[{"label":"Razorpay Standard Checkout integration steps","url":"https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps"}],"cta":"Map your catalogue, checkout and operational requirements."}
++{"title":"Build an E-Commerce Website in India: Payments Guide","description":"Plan an Indian e-commerce website from catalogue and checkout to gateway verification, order states, refunds, stock handling and a practical launch checklist.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"khushal-sehrawat","tags":["ecommerce-development","payments"],"faq":[{"question":"Which payment gateway should an Indian store use?","answer":"Choose after checking merchant eligibility, required methods, settlement, refunds and integration support. Ask the provider to confirm the options available for your own business account. A brand name alone does not establish fit."},{"question":"Does a successful checkout screen prove an order is paid?","answer":"No. The server must verify the provider's payment information and update the order through a trusted flow. Browser redirects can be interrupted or manipulated, so they must not be the only payment evidence."},{"question":"Can we add international payments later?","answer":"Potentially, after checking provider availability and business eligibility. International currencies, settlement, shipping and refund operations need separate discovery. Avoid promising support before the merchant account and workflow have been reviewed."}],"h1":"How to build an e-commerce website in India with payment gateways","intro":"A store is an operational system as well as a product catalogue. Customers need a clear checkout, while staff need reliable stock, payments, fulfilment and refund records when ordinary transactions do not go perfectly.","answer":"Start an Indian e-commerce website by defining the catalogue, order workflow and merchant requirements. Choose a platform and eligible gateway, create orders on the server, verify payment results and test fulfilment and refunds. Confirm invoicing requirements with your accountant and treat stock reconciliation, customer support and account ownership as part of launch readiness.","category":"E-commerce","service":"ecommerce-development","related":["shopify-vs-woocommerce-vs-custom-ecommerce","website-maintenance-guide","custom-software-vs-off-the-shelf"],"sources":[{"label":"Razorpay Standard Checkout integration steps","url":"https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps"}],"cta":"Map your catalogue, checkout and operational requirements."}
+ ---
+ ## Map an order from discovery to resolution
+ 
+diff --git a/content/blog/fixed-price-vs-time-and-materials.md b/content/blog/fixed-price-vs-time-and-materials.md
+new file mode 100644
+index 0000000..9ad7c70
+--- /dev/null
++++ b/content/blog/fixed-price-vs-time-and-materials.md
+@@ -0,0 +1,121 @@
++---
++{
++  "title": "Fixed Price vs Time and Materials for Software Projects",
++  "description": "Compare fixed price, time and materials and milestone contracts for websites, apps and custom software: risk, scope change, budgeting and how to choose.",
++  "date": "2026-11-29",
++  "publishDate": "2026-11-29",
++  "updated": "2026-11-29",
++  "author": "khushal-sehrawat",
++  "tags": ["custom-software-development", "pricing"],
++  "faq": [
++    {
++      "question": "Is a fixed-price software project less risky for the client?",
++      "answer": "It limits the agreed budget for the agreed scope, which suits well-defined work. The risk moves into scope: anything not written down becomes a change request. For unclear products, a fixed price can encourage a supplier to deliver the narrowest reading of the brief."
++    },
++    {
++      "question": "How do we control cost on a time and materials contract?",
++      "answer": "Set a budget cap per phase, agree a prioritised backlog, and review working software and hours at a fixed interval, such as every two weeks. The client should be able to stop or reprioritise at each review without penalty."
++    },
++    {
++      "question": "Can we combine fixed price and time and materials?",
++      "answer": "Yes, and many projects do. A common pattern is a fixed-price discovery phase, a fixed or capped price for a first release, then time and materials or a monthly retainer for improvements and support."
++    }
++  ],
++  "h1": "Fixed price vs time and materials: choosing a software contract model",
++  "intro": "The way a software project is priced shapes how scope changes, disagreements and surprises are handled. Choosing the model deliberately is as important as comparing the totals in two quotes.",
++  "answer": "Choose fixed price when the scope is well defined and unlikely to change, such as a marketing website with agreed pages. Choose time and materials when the product is still being discovered, such as a new app or internal software, and control it with phase budgets and regular reviews. Many projects combine both: a fixed discovery phase, a fixed or capped first release, then time and materials for later work.",
++  "category": "Business Software",
++  "service": "custom-software-development",
++  "related": ["custom-software-development-cost", "offshore-development-studio-checklist", "website-project-brief"],
++  "sources": [],
++  "cta": "Discuss which pricing model suits your project's scope."
++}
++---
++## Why the pricing model matters
++
++Two quotes for the same project can carry very different risks even when the totals look similar. One may be a fixed price for a tightly written scope. Another may be an estimate billed by time. The first protects the budget but makes change expensive. The second absorbs change but needs active management to stay within budget.
++
++Neither model is better in general. Each suits a different kind of uncertainty. The useful question is how much of the project is known today, and who should carry the cost of what is not yet known.
++
++## Fixed price
++
++Under a fixed-price contract, the supplier agrees to deliver a defined scope for a set amount. Payment is usually split across milestones, such as design approval, development complete and launch.
++
++### When fixed price works well
++
++- The deliverable is well understood, such as a company website with agreed pages, a contact form and a content management system.
++- Designs or detailed requirements already exist and are approved.
++- Integrations are few and well documented.
++- The client needs a firm number for budget approval.
++
++### Where fixed price causes friction
++
++Every fixed price is a bet on scope. Suppliers protect themselves by writing the scope narrowly and adding contingency to the price. When the client discovers a new need halfway through, which is normal in product work, it becomes a change request with its own quote and delay.
++
++Fixed price can also push quality decisions in the wrong direction. If time runs short, the supplier has an incentive to meet the letter of the specification rather than the intent. Testing, accessibility and documentation are the first things to be squeezed unless they are written into the acceptance criteria.
++
++### How to make a fixed price fair
++
++- Write acceptance criteria for each feature, not only a feature list.
++- List what is excluded, such as content writing, translations or third-party fees.
++- Agree a change-request process with a rate card before work starts.
++- Tie milestone payments to working, reviewed software rather than dates.
++
++## Time and materials
++
++Under time and materials, the client pays for the time the team actually spends, at agreed rates, plus any direct costs. The supplier provides an estimate, but the final cost follows the work done.
++
++### When time and materials works well
++
++- The product is new and its requirements will be shaped by user feedback.
++- Integrations or data quality are uncertain until the team investigates them.
++- The client wants to reprioritise features as the business learns.
++- The work is ongoing, such as improvements and support after launch.
++
++### Where time and materials causes friction
++
++Without controls, cost can drift. A client who cannot see progress may lose trust even when the team is working well. Time and materials also asks more of the client: someone has to prioritise the backlog, answer questions quickly and review work regularly.
++
++### How to control a time and materials project
++
++- **Phase budgets.** Agree a cap for each phase and require approval before it is exceeded.
++- **A prioritised backlog.** The most valuable features are built first, so a stopped project still delivers something useful.
++- **Regular reviews.** Every one or two weeks, review working software alongside hours spent and the remaining estimate.
++- **Transparent reporting.** Time logs grouped by feature make it clear where the budget goes.
++- **The right to stop.** The client should be able to pause or end the engagement at a review point, with code and documentation handed over.
++
++## Milestone and hybrid models
++
++Most real projects mix the two approaches, using fixed price where the scope is clear and time and materials where it is not.
++
++A common sequence looks like this:
++
++1. **Fixed-price discovery.** A short, priced phase to define users, workflows, integrations and a first-release scope. The output is a document and often clickable designs that the client owns.
++2. **Fixed or capped first release.** With discovery complete, the first release can be priced with far less contingency.
++3. **Time and materials or retainer.** Improvements, new features and support continue on a monthly budget, reviewed regularly.
++
++This structure gives the client an early, low-cost decision point. If discovery shows that the project is larger than expected, the business can adjust scope before committing to the full build.
++
++## Comparing the models side by side
++
++| Question | Fixed price | Time and materials |
++|---|---|---|
++| Best for | Clear, stable scope | Evolving product or unknown integrations |
++| Budget certainty | High for the agreed scope | Managed through caps and reviews |
++| Cost of change | Change requests, often slower | Reprioritise the backlog |
++| Client effort | Heavier up front, in the specification | Ongoing, in reviews and prioritisation |
++| Main risk | Narrow delivery of an incomplete brief | Budget drift without controls |
++
++## International projects
++
++When the client and the development team are in different countries, the contract model also affects communication. Fixed-price projects rely on a detailed written scope, which helps when teams share fewer working hours. Time and materials projects depend on regular reviews, so agree meeting times that overlap both time zones and a channel for written questions between meetings.
++
++Confirm the invoice currency, payment method, transfer fees and any tax questions in the proposal. Your accountant should advise on local tax treatment; the development team should not.
++
++## How we approach pricing
++
++At TheBenzzCreations we price after understanding the scope rather than publishing a single starting rate, because a five-page website and a connected website, app and software system carry very different risks. For well-defined websites we typically propose a fixed scope with milestone payments. For apps and custom software we usually recommend a priced discovery phase first, then a fixed or capped first release. Our [pricing page](/pricing) explains how estimates are prepared, and the [custom software cost guide](/blog/custom-software-development-cost) covers what drives the total.
++
++## Next step
++
++Write down which parts of your project are certain and which are still open questions. That split usually points to the right model. [Tell us about your project](/#contact) and we will recommend a pricing structure alongside the estimate.
+diff --git a/content/blog/mobile-app-development-process.md b/content/blog/mobile-app-development-process.md
+index 9c2140b..ddf6fd1 100644
+--- a/content/blog/mobile-app-development-process.md
++++ b/content/blog/mobile-app-development-process.md
+@@ -1,5 +1,5 @@
+ ---
+-{"title":"Mobile App Development Process: From Brief to Release","description":"Follow the mobile app development process from discovery and prototype to backend integration, device testing, store preparation, handover and ongoing support.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"TheBenzzCreations","tags":["mobile-app-development","process"],"faq":[{"question":"How long does it take to build a mobile app?","answer":"The schedule depends on features, integrations, content, approvals and release requirements. Discovery should identify those dependencies before a delivery commitment is made. Store review is an external dependency rather than a guaranteed date."},{"question":"Should design happen before backend development?","answer":"Important user journeys should be understood early, while technical investigation can happen alongside design. Testing a risky integration before finalising screens can prevent rework. Agree interfaces and acceptance criteria before treating either side as complete."},{"question":"Who should own app store accounts?","answer":"The business should control the accounts and recovery methods used to publish its product. Invite developers with appropriate roles rather than sharing owner credentials. Confirm signing, handover and release responsibilities in the proposal."}],"h1":"Mobile app development process, step by step","intro":"An app project moves from a business task to an operational product through decisions that can be reviewed. Each stage should produce evidence: an agreed journey, a tested integration, a usable build or a verified handover.","answer":"A mobile app project starts with discovery, user journeys and technical feasibility. It then moves through interface design, backend and app implementation, device testing, release preparation and handover. Agree acceptance checks and responsibilities at each stage. A smaller complete release is easier to evaluate than a broad collection of unfinished features.","category":"Mobile Applications","service":"mobile-app-development","related":["react-native-vs-native-vs-flutter","mobile-app-development-cost-2026","offshore-development-studio-checklist"],"sources":[],"cta":"Define the first complete journey for your mobile product.","steps":[{"name":"Discover the core task","text":"Define users, the repeated task and the smallest useful release."},{"name":"Validate technical constraints","text":"Investigate device features, APIs, permissions and offline requirements."},{"name":"Design the experience","text":"Review complete journeys including loading, empty and error states."},{"name":"Build and integrate","text":"Implement the app and backend against agreed interfaces and acceptance checks."},{"name":"Test and prepare release","text":"Test supported devices, access, recovery and production configuration."},{"name":"Release and hand over","text":"Publish through business-controlled accounts and confirm operational responsibilities."}]}
++{"title":"Mobile App Development Process: From Brief to Release","description":"Follow the mobile app development process from discovery and prototype to backend integration, device testing, store preparation, handover and ongoing support.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"khushal-sehrawat","tags":["mobile-app-development","process"],"faq":[{"question":"How long does it take to build a mobile app?","answer":"The schedule depends on features, integrations, content, approvals and release requirements. Discovery should identify those dependencies before a delivery commitment is made. Store review is an external dependency rather than a guaranteed date."},{"question":"Should design happen before backend development?","answer":"Important user journeys should be understood early, while technical investigation can happen alongside design. Testing a risky integration before finalising screens can prevent rework. Agree interfaces and acceptance criteria before treating either side as complete."},{"question":"Who should own app store accounts?","answer":"The business should control the accounts and recovery methods used to publish its product. Invite developers with appropriate roles rather than sharing owner credentials. Confirm signing, handover and release responsibilities in the proposal."}],"h1":"Mobile app development process, step by step","intro":"An app project moves from a business task to an operational product through decisions that can be reviewed. Each stage should produce evidence: an agreed journey, a tested integration, a usable build or a verified handover.","answer":"A mobile app project starts with discovery, user journeys and technical feasibility. It then moves through interface design, backend and app implementation, device testing, release preparation and handover. Agree acceptance checks and responsibilities at each stage. A smaller complete release is easier to evaluate than a broad collection of unfinished features.","category":"Mobile Applications","service":"mobile-app-development","related":["react-native-vs-native-vs-flutter","mobile-app-development-cost-2026","offshore-development-studio-checklist"],"sources":[],"cta":"Define the first complete journey for your mobile product.","steps":[{"name":"Discover the core task","text":"Define users, the repeated task and the smallest useful release."},{"name":"Validate technical constraints","text":"Investigate device features, APIs, permissions and offline requirements."},{"name":"Design the experience","text":"Review complete journeys including loading, empty and error states."},{"name":"Build and integrate","text":"Implement the app and backend against agreed interfaces and acceptance checks."},{"name":"Test and prepare release","text":"Test supported devices, access, recovery and production configuration."},{"name":"Release and hand over","text":"Publish through business-controlled accounts and confirm operational responsibilities."}]}
+ ---
+ ## Discovery: define why an app is needed
+ 
+diff --git a/content/blog/offshore-development-studio-checklist.md b/content/blog/offshore-development-studio-checklist.md
+index c1cb4fa..4d0cbdd 100644
+--- a/content/blog/offshore-development-studio-checklist.md
++++ b/content/blog/offshore-development-studio-checklist.md
+@@ -5,7 +5,7 @@
+   "date": "2026-11-21",
+   "publishDate": "2026-11-21",
+   "updated": "2026-11-21",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "custom-software-development",
+     "international"
+diff --git a/content/blog/react-native-vs-native-vs-flutter.md b/content/blog/react-native-vs-native-vs-flutter.md
+index 0335398..ca9aa24 100644
+--- a/content/blog/react-native-vs-native-vs-flutter.md
++++ b/content/blog/react-native-vs-native-vs-flutter.md
+@@ -1,5 +1,5 @@
+ ---
+-{"title":"React Native vs Native vs Flutter: A Business Guide 2026","description":"Compare React Native, native development and Flutter by device requirements, team skills, accessibility, testing and maintenance before choosing your app stack.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"TheBenzzCreations","tags":["mobile-app-development","platforms"],"faq":[{"question":"Is React Native better than native development?","answer":"Neither is better for every product. Compare the required device features, supported platforms and team's ability to maintain native integrations. Prove the hardest feature before committing."},{"question":"Does Flutter remove the need for platform testing?","answer":"No. Shared application code still runs within different operating systems and device environments. Test permissions, accessibility, notifications and release behaviour on each supported platform."},{"question":"Can we change frameworks after launch?","answer":"Yes, but a rewrite can affect navigation, storage, integrations and release continuity. Keep backend contracts and business rules documented so a future migration has a reliable starting point."}],"h1":"React Native vs native vs Flutter: how to choose","intro":"Choose a mobile stack by testing the product's constraints, not by comparing demo screens. A shared codebase can simplify some work, while platform-specific features and release responsibilities still need deliberate engineering.","answer":"React Native suits teams comfortable with React and JavaScript that need shared Android and iOS development. Flutter suits teams choosing Dart and a shared widget-based interface. Native development suits products whose platform requirements justify separate implementations. Validate device integrations, accessibility and maintainability before deciding; no framework removes testing on both platforms.","category":"Mobile Applications","service":"mobile-app-development","related":["mobile-app-development-process","mobile-app-development-cost-2026","custom-software-vs-off-the-shelf"],"sources":[{"label":"React Native introduction","url":"https://reactnative.dev/docs/getting-started"},{"label":"Flutter architectural overview","url":"https://docs.flutter.dev/resources/architectural-overview"}],"cta":"Bring your device requirements to an app discovery discussion."}
++{"title":"React Native vs Native vs Flutter: A Business Guide 2026","description":"Compare React Native, native development and Flutter by device requirements, team skills, accessibility, testing and maintenance before choosing your app stack.","date":"2026-11-21","publishDate":"2026-11-21","updated":"2026-11-21","author":"khushal-sehrawat","tags":["mobile-app-development","platforms"],"faq":[{"question":"Is React Native better than native development?","answer":"Neither is better for every product. Compare the required device features, supported platforms and team's ability to maintain native integrations. Prove the hardest feature before committing."},{"question":"Does Flutter remove the need for platform testing?","answer":"No. Shared application code still runs within different operating systems and device environments. Test permissions, accessibility, notifications and release behaviour on each supported platform."},{"question":"Can we change frameworks after launch?","answer":"Yes, but a rewrite can affect navigation, storage, integrations and release continuity. Keep backend contracts and business rules documented so a future migration has a reliable starting point."}],"h1":"React Native vs native vs Flutter: how to choose","intro":"Choose a mobile stack by testing the product's constraints, not by comparing demo screens. A shared codebase can simplify some work, while platform-specific features and release responsibilities still need deliberate engineering.","answer":"React Native suits teams comfortable with React and JavaScript that need shared Android and iOS development. Flutter suits teams choosing Dart and a shared widget-based interface. Native development suits products whose platform requirements justify separate implementations. Validate device integrations, accessibility and maintainability before deciding; no framework removes testing on both platforms.","category":"Mobile Applications","service":"mobile-app-development","related":["mobile-app-development-process","mobile-app-development-cost-2026","custom-software-vs-off-the-shelf"],"sources":[{"label":"React Native introduction","url":"https://reactnative.dev/docs/getting-started"},{"label":"Flutter architectural overview","url":"https://docs.flutter.dev/resources/architectural-overview"}],"cta":"Bring your device requirements to an app discovery discussion."}
+ ---
+ ## Start with the tasks users repeat
+ 
+diff --git a/content/blog/seo-checklist-new-business-website.md b/content/blog/seo-checklist-new-business-website.md
+index 095d963..4faacbc 100644
+--- a/content/blog/seo-checklist-new-business-website.md
++++ b/content/blog/seo-checklist-new-business-website.md
+@@ -5,7 +5,7 @@
+   "date": "2026-11-21",
+   "publishDate": "2026-11-21",
+   "updated": "2026-11-21",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "digital-marketing",
+     "website-development",
+diff --git a/content/blog/web-development-companies-international-businesses.md b/content/blog/web-development-companies-international-businesses.md
+index 9f3f9c4..b2749c3 100644
+--- a/content/blog/web-development-companies-international-businesses.md
++++ b/content/blog/web-development-companies-international-businesses.md
+@@ -51,7 +51,7 @@
+   "updated": "2026-11-21",
+   "date": "2026-11-21",
+   "publishDate": "2026-11-21",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "website-development",
+     "planning"
+diff --git a/content/blog/website-app-software-one-system.md b/content/blog/website-app-software-one-system.md
+new file mode 100644
+index 0000000..619e2c5
+--- /dev/null
++++ b/content/blog/website-app-software-one-system.md
+@@ -0,0 +1,123 @@
++---
++{
++  "title": "Website, App and Software: Plan One Connected System",
++  "description": "Plan a website, mobile app and business software as one connected system: shared data, one backend, staged releases, ownership and a realistic build order.",
++  "date": "2026-11-29",
++  "publishDate": "2026-11-29",
++  "updated": "2026-11-29",
++  "author": "khushal-sehrawat",
++  "tags": ["custom-software-development", "planning"],
++  "faq": [
++    {
++      "question": "Should a website, app and internal software share one backend?",
++      "answer": "Usually, when they work with the same customers, products or orders. One backend gives every channel the same records and rules, so a price or stock change appears everywhere. Separate systems can still make sense when an off-the-shelf tool already handles one part well."
++    },
++    {
++      "question": "Which should we build first: the website, the app or the software?",
++      "answer": "Start with the part that holds the business data and the workflow staff depend on, then add the channels customers use. In practice that often means the data model and an admin tool first, a website second and an app once the core journeys are proven."
++    },
++    {
++      "question": "Is it cheaper to hire one team for all three?",
++      "answer": "It can reduce duplicated work because the data model, API and design system are built once. It is not automatically cheaper. Compare proposals by scope, ownership terms and support, not by the number of deliverables in one quote."
++    }
++  ],
++  "h1": "Website, app and business software: how to plan one connected system",
++  "intro": "Many growing businesses end up with a website from one supplier, an app from another and spreadsheets in between. Planning all three as one system avoids copying data by hand, conflicting prices and a rebuild every time a new channel is added.",
++  "answer": "Plan a website, app and business software around one shared data model and backend API. Define the records every channel uses, such as products, customers and orders, then decide which system is the source of truth for each. Build the backend and staff tools first, launch the website on the same API, and add the app once the core journeys work. Keep accounts, code and data in the business's name.",
++  "category": "Business Software",
++  "service": "custom-software-development",
++  "related": ["custom-software-vs-off-the-shelf", "mobile-app-development-process", "website-project-brief"],
++  "sources": [],
++  "cta": "Map your website, app and software around one shared workflow."
++}
++---
++## Why separate projects cause problems later
++
++A business rarely plans its whole digital system at once. A website comes first because customers need to find the company. An app follows when repeat customers want something faster. Internal software arrives last, usually after the team has outgrown spreadsheets and email threads.
++
++When each part is built separately, each one tends to store its own version of the same information. The website has a product list, the app has another, and the sales team keeps a third in a spreadsheet. A price change has to be made three times. Stock shown online drifts from stock on the shelf. A customer who registers in the app is unknown to the website. Staff spend time reconciling records instead of serving customers.
++
++None of this is caused by bad code. It is caused by missing decisions about where each piece of information lives and which system is allowed to change it. Those decisions are cheap to make at the start and expensive to retrofit.
++
++## Start with the records, not the screens
++
++Before anyone designs a page, list the records the business depends on. For a product company this might be products, variants or SKUs, price lists, stock, customers, enquiries, orders, dealers and documents such as catalogues. For a service business it might be clients, bookings, staff, invoices and job notes.
++
++For each record, answer four questions:
++
++- **Who creates it?** A customer, a staff member, an import from a supplier or another system.
++- **Who may change it?** Name roles, not people, so access survives staff changes.
++- **Where is the source of truth?** One system must win when two disagree.
++- **Which channels show it?** Website, app, staff dashboard, emails, reports.
++
++This list becomes the data model. It also becomes the backbone of the project brief, because it exposes integrations early. If stock already lives in an accounting or inventory tool, the new system should read from it rather than invent a second stock figure.
++
++## One backend, several front ends
++
++Once the records are clear, the common architecture is a single backend that owns the data and business rules, exposed through an API. The website, the mobile app and the staff dashboard are separate front ends that call the same API.
++
++This arrangement has practical benefits:
++
++- A rule such as "dealers see trade prices" is written once and applies everywhere.
++- Search, filters and product information behave the same on the website and in the app.
++- Security checks happen on the server, so a modified app cannot bypass them.
++- A new channel later, such as a partner portal, reuses the existing API instead of starting again.
++
++It also has costs. The API needs versioning so an older app on someone's phone keeps working after the backend changes. Authentication has to cover customers, staff and possibly partners. Hosting, monitoring and backups become shared responsibilities that need a named owner.
++
++Not everything belongs inside the custom backend. Payments, email delivery, accounting and analytics are usually better handled by established providers, connected through their own APIs. The custom work should concentrate on the workflow that is specific to the business.
++
++## A realistic build order
++
++Trying to launch the website, app and software on the same day concentrates risk. A staged order lets each release prove the foundations the next one depends on.
++
++### Stage 1: data model, backend and staff tools
++
++Build the core records, the API and a basic admin dashboard. Staff can start entering real products, prices and documents. This exposes gaps in the data, such as missing images or inconsistent SKUs, while they are still cheap to fix.
++
++### Stage 2: the public website
++
++Launch the website on the same API. Product pages, search, catalogue downloads and enquiry forms all read live data. Enquiries flow into the staff dashboard instead of a shared inbox. Technical SEO, accessibility and page speed belong in this stage, not after launch.
++
++### Stage 3: the app
++
++Add the mobile app once the core journeys are proven on the web. The app can focus on what benefits from being installed: saved lists, faster repeat orders, notifications or offline access for field staff. Because the API already exists, much of the work is interface and device testing rather than new business logic.
++
++### Stage 4: automation and reporting
++
++With real usage data in one place, add reports, alerts and automation. Examples include notifying sales staff when a dealer downloads a catalogue, flagging low stock, or summarising enquiries each week. AI features fit here too, applied to a defined task with human review.
++
++## What to agree before development starts
++
++A connected system involves more accounts and more moving parts than a single website. Agree these points in the proposal:
++
++- **Ownership.** Domains, hosting, app store accounts, source code repositories and third-party services should be registered to the business, with the development team invited as users.
++- **Environments.** A staging environment for review, separate from production, with test data that does not expose real customer details.
++- **Release process.** How changes move from development to staging to production, who approves them and how a faulty release is rolled back.
++- **App store responsibilities.** Who prepares listings, privacy declarations and screenshots, and who submits updates.
++- **Support scope.** What maintenance covers, how issues are reported and what response is expected.
++
++These items rarely appear in design mock-ups, yet they decide whether the system remains maintainable after launch.
++
++## Questions to ask a development team
++
++When comparing teams for a combined website, app and software project, ask questions that reveal how they handle the connections between parts:
++
++1. How will the website, app and dashboard share data, and where will each record's source of truth live?
++2. How will you keep older app versions working when the API changes?
++3. Which parts will you build and which will you integrate from existing providers?
++4. Can we see a live project where you delivered more than one of these channels on shared data?
++5. What is in the first release, and what is deliberately left for later?
++6. Who owns the code, accounts and data at handover?
++
++Clear answers to these questions matter more than the number of technologies listed in a proposal.
++
++## An example from our own work
++
++TheBenzzCreations delivered the website, a companion app and custom business software for INOX Decor, a kitchen hardware and interior fittings brand. The public website lets customers, designers and partners browse collections, search products and SKUs, download catalogues and send enquiries. The app and business software are built as part of the same delivery, and further applications are in progress. The [INOX project page](/work/inox) describes the scope.
++
++The lesson from projects like this is consistent: the visible screens take less time to get right than the shared decisions underneath them. Settling records, ownership and build order early is what lets a business add channels without starting again.
++
++## Next step
++
++If you are planning a website, app and software together, start by writing down the records your business depends on and the people who use them. Our [project brief guide](/blog/website-project-brief) covers what else to include. [Share your brief](/#contact) and we will map it into a staged plan.
+diff --git a/content/blog/website-development-cost-2026.md b/content/blog/website-development-cost-2026.md
+index 9f878dd..0060e8d 100644
+--- a/content/blog/website-development-cost-2026.md
++++ b/content/blog/website-development-cost-2026.md
+@@ -5,7 +5,7 @@
+   "date": "2026-11-21",
+   "publishDate": "2026-11-21",
+   "updated": "2026-11-27",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "website-development",
+     "pricing"
+diff --git a/content/blog/website-maintenance-guide.md b/content/blog/website-maintenance-guide.md
+index be47cb4..eff82c7 100644
+--- a/content/blog/website-maintenance-guide.md
++++ b/content/blog/website-maintenance-guide.md
+@@ -5,7 +5,7 @@
+   "date": "2026-11-21",
+   "publishDate": "2026-11-21",
+   "updated": "2026-11-21",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "website-development",
+     "maintenance"
+diff --git a/content/blog/wordpress-vs-nextjs-vs-shopify.md b/content/blog/wordpress-vs-nextjs-vs-shopify.md
+index 9cb83a2..cd45617 100644
+--- a/content/blog/wordpress-vs-nextjs-vs-shopify.md
++++ b/content/blog/wordpress-vs-nextjs-vs-shopify.md
+@@ -51,7 +51,7 @@
+   "cta": "Choosing a website platform? Bring your editing, selling and integration requirements to a project discussion.",
+   "date": "2026-11-20",
+   "publishDate": "2026-11-20",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "website-development",
+     "planning"
+diff --git a/content/blog/workflow-automation-where-to-start.md b/content/blog/workflow-automation-where-to-start.md
+index 30f1e9d..37177cd 100644
+--- a/content/blog/workflow-automation-where-to-start.md
++++ b/content/blog/workflow-automation-where-to-start.md
+@@ -5,7 +5,7 @@
+   "date": "2026-11-21",
+   "publishDate": "2026-11-21",
+   "updated": "2026-11-21",
+-  "author": "TheBenzzCreations",
++  "author": "khushal-sehrawat",
+   "tags": [
+     "ai-integration-automation",
+     "operations"
+diff --git a/lib/agency-guides.ts b/lib/agency-guides.ts
+index fd6b492..b8a7278 100644
+--- a/lib/agency-guides.ts
++++ b/lib/agency-guides.ts
+@@ -164,7 +164,7 @@ const guides: Guide[] = [
+ 
+ export const agencyGuides: EditorialArticle[] = guides.map(guide => ({
+   ...guide, key: guide.slug, published: "2026-11-23", updated: guide.slug === "seo-aeo-geo-business-website" ? "2026-11-27" : "2026-11-23",
+-  author: "TheBenzzCreations", category: guide.slug === "seo-aeo-geo-business-website" ? "Development Guides" : "Business Software", tags: [guide.service],
++  author: "khushal-sehrawat", category: guide.slug === "seo-aeo-geo-business-website" ? "Development Guides" : "Business Software", tags: [guide.service],
+ }));
+ 
+ export const agencyFaqs = [
+diff --git a/site/index.html b/site/index.html
+index 94a486a..d9630c1 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -58,7 +58,7 @@
+ <div class="sl rv"><b>05</b><span class="mono">Showcase</span><i></i></div>
+ <h2 class="rv">Ideas into<br>interfaces.</h2>
+ <div class="sc"><div><div class="tabs" id="tabs" role="tablist" aria-label="Product types"></div><span class="dem mono">Concept demos, not client projects</span></div>
+-<div class="stg" id="stg"><div class="lay" id="lay" role="tabpanel"></div><div class="fp a"><span>Demo data</span><b class="cnt">128</b></div><div class="fp b"><span>Demo data</span><b class="cnt">14</b></div></div></div>
++<div class="stg" id="stg"><div class="lay" id="lay" role="tabpanel"></div></div></div>
+ </div></section>
+ 
+ <section id="ai"><div class="wrap">
+diff --git a/src/lib/site.ts b/src/lib/site.ts
+index 62e1255..ee4cdbf 100644
+--- a/src/lib/site.ts
++++ b/src/lib/site.ts
+@@ -7,7 +7,11 @@ export type CaseStudy = {
+ };
+ // TODO: Add consenting authors' real names, roles, bios, LinkedIn/sameAs and revision dates.
+ // Leave empty until verified. Assign an author's slug to a post's `author` field.
+-export const authors: Author[] = [];
++export const authors: Author[] = [{
++  slug: "khushal-sehrawat", name: "Khushal Sehrawat", role: "Founder",
++  bio: "Khushal Sehrawat is the founder of TheBenzzCreations, an independent studio in New Delhi, India. He leads scoping, design and engineering on the studio's website, mobile app and custom software projects for businesses in India, the US, UK, UAE and Canada, including the website, app and business software for INOX Decor.",
++  sameAs: ["https://github.com/khushalsehrawat"], updated: "2026-11-29",
++}];
+ // TODO: Supply an actual AI pilot/demo and its observed result, with permission to publish.
+ export const aiDeliveryEvidence: null | { title: string; url: string; scope: string; humanReview: string; result: string } = null;
+ // TODO: Add approved screenshots, attributable quotes and evidenced outcomes/metrics.
+@@ -17,8 +21,8 @@ export const caseStudies: Record<string, CaseStudy> = {
+ // Real content-revision ledger. Update only when the page/shared visible content changes.
+ // 27 November: archive policy/labels, visible service H1, navigation and footer corrections.
+ export const pageModified: Record<string, string> = {
+-  "/": "2026-11-27", "/services": "2026-11-27", "/work": "2026-11-27",
+-  "/privacy": "2026-11-27", "/about": "2026-11-27", "/contact": "2026-11-27",
++  "/": "2026-11-29", "/services": "2026-11-27", "/work": "2026-11-27",
++  "/privacy": "2026-11-27", "/about": "2026-11-29", "/contact": "2026-11-27",
+   "/pricing": "2026-11-27", "/terms": "2026-11-27", "/faq": "2026-11-27",
+   "/global-services": "2026-11-27",
+   "/services/website-development": "2026-11-27", "/services/mobile-app-development": "2026-11-27",
+@@ -44,12 +48,12 @@ export const site = {
+   email: domainEmail || fallbackEmail,
+   telephone: "+919899788325",
+   location: "New Delhi, India",
+-  sameAs: ["https://www.instagram.com/thebenzzcreations/"],
++  sameAs: ["https://www.instagram.com/thebenzzcreations/", "https://clutch.co/profile/thebenzzcreations"],
+   // TODO: Add real LinkedIn/GitHub URLs here and to sameAs when verified.
+-  socialLinks: [{ label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }],
++  socialLinks: [{ label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }, { label: "Clutch", url: "https://clutch.co/profile/thebenzzcreations" }],
+   // TODO: Supply the actual street address and postal code; never invent an office.
+   address: { "@type": "PostalAddress", streetAddress: "", addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "", addressCountry: "IN" },
+-  founder: null as null | { name: string; role: string; biography: string; image?: string },
++  founder: { name: "Khushal Sehrawat", role: "Founder", biography: "Khushal Sehrawat is the founder of TheBenzzCreations, an independent studio in New Delhi, India. He leads scoping, design and engineering on the studio's website, mobile app and custom software projects for businesses in India, the US, UK, UAE and Canada, including the website, app and business software for INOX Decor." } as null | { name: string; role: string; biography: string; image?: string },
+   bookingUrl: null as string | null,
+   markets: ["India", "United States", "United Kingdom", "United Arab Emirates", "Canada"],
+   servedCities: ["Dubai"],
+diff --git a/tests/editorial.test.ts b/tests/editorial.test.ts
+index 4e61c34..a5e8623 100644
+--- a/tests/editorial.test.ts
++++ b/tests/editorial.test.ts
+@@ -9,11 +9,12 @@ import { buyingGuides } from "../lib/editorial-buying-guides";
+ import { agencyGuides } from "../lib/agency-guides";
+ import { articleText, readingMinutes } from "../lib/editorial-types";
+ import { publicPages, SITE_ORIGIN } from "../lib/seo-content";
++import { findAuthor } from "../lib/authors";
+ import { renderResource, renderService } from "../lib/seo";
+ 
+ test("six distinct flagship guides preserve existing slugs and have resolvable topic links", async () => {
+   assert.equal(flagshipArticles.length, 6);
+-  assert.equal(insights.length, flagshipArticles.length + buyingGuides.length + agencyGuides.length + 10);
++  assert.equal(insights.length, flagshipArticles.length + buyingGuides.length + agencyGuides.length + 12);
+   for (const slug of ["website-project-brief", "custom-software-vs-off-the-shelf"]) {
+     assert.ok(insights.some((item) => item.slug === slug));
+   }
+@@ -41,7 +42,7 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
+     assert.equal(node.headline, article.h1);
+     assert.equal(node.datePublished, article.published);
+     assert.equal(node.dateModified, article.updated);
+-    assert.equal(node.author["@id"], `${SITE_ORIGIN}/#organization`);
++    assert.equal(node.author["@id"], findAuthor(article.author) ? `${SITE_ORIGIN}/authors/${article.author}#person` : `${SITE_ORIGIN}/#organization`);
+     assert.deepEqual((node.citation || []).map((source: { url: string }) => source.url), article.sources.map((source) => source.url));
+     assert.ok(html.includes('<meta property="og:type" content="article">'));
+     assert.ok(html.includes(`datetime="${article.updated}"`));
+diff --git a/tests/publishing-policy.test.ts b/tests/publishing-policy.test.ts
+index c966221..6eca488 100644
+--- a/tests/publishing-policy.test.ts
++++ b/tests/publishing-policy.test.ts
+@@ -9,6 +9,7 @@ import { parseArticleSources } from "../lib/content-loader";
+ import { selectPublishedArticles } from "../lib/publication";
+ import { validatePublishing } from "../lib/seo-guardrails";
+ import { authors, caseStudies, site } from "../src/lib/site";
++import { findAuthor } from "../lib/authors";
+ import sitemap from "../app/sitemap";
+ import robots from "../app/robots";
+ 
+@@ -75,7 +76,7 @@ test("visible identity, international budget bands, category navigation and opti
+   for (const slug of Object.keys(caseStudies)) assert.equal(caseStudyMarkup(slug), "");
+   const article = insights[0];
+   const node = (): { author: unknown } => schemaFor(publicPages.find(page => page.path === `/blog/${article.slug}`)!, [["Home", "/"]])["@graph"].find(node => node["@type"] === "Article") as { author: unknown };
+-  assert.deepEqual(node().author, { "@id": SITE_ORIGIN + "/#organization" });
++  assert.deepEqual(node().author, { "@id": findAuthor(article.author) ? `${SITE_ORIGIN}/authors/${article.author}#person` : SITE_ORIGIN + "/#organization" });
+   const original = article.author;
+   authors.push({ slug: "qa-author", name: "QA Author", role: "Test fixture", bio: "Test-only biography", sameAs: [], updated: "2026-11-27" });
+   try {
+diff --git a/tests/seo.test.ts b/tests/seo.test.ts
+index 1e4daba..2236c3b 100644
+--- a/tests/seo.test.ts
++++ b/tests/seo.test.ts
+@@ -1,4 +1,5 @@
+ import { archivesFor } from "../lib/blog-archives";
++import { authorPages } from "../lib/authors";
+ import assert from "node:assert/strict";
+ import test from "node:test";
+ import { insights } from "../lib/resources";
+@@ -21,7 +22,7 @@ import {
+ } from "../lib/seo";
+ 
+ test("canonical registry contains unique real public pages and metadata", () => {
+-  assert.equal(publicPages.length, 19 + projects.length + insights.length + archivesFor(insights).length);
++  assert.equal(publicPages.length, 19 + projects.length + insights.length + archivesFor(insights).length + authorPages().length);
+   for (const key of ["path", "title", "description"] as const)
+     assert.equal(
+       new Set(publicPages.map((page) => page[key])).size,
