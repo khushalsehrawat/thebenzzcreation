@@ -7,7 +7,7 @@ import { trustMarkup } from "./trust";
 import { agencyGuideSection } from "./agency-guides";
 import { archivesFor, PAGE_SIZE } from "./blog-archives";
 import { entityContent } from "./entity-content";
-import { homeAnswer, serviceAnswers } from "./answer-content";
+import { serviceAnswers } from "./answer-content";
 import { jsonLdMarkup } from "../src/components/JsonLd";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -311,7 +311,7 @@ export async function renderHome() {
     /<script src="(\/reference\/[^\"]+\.js)"><\/script>/g,
     '<script defer src="$1"></script>',
   );
-  html = html.replace(/(<main\b[^>]*>)/, `$1${quickAnswer(homeAnswer)}`).replace('</main>', `${trustMarkup()}${revisionNote(page.path)}</main>`);
+  html = html.replace('</main>', `${trustMarkup()}${revisionNote(page.path)}</main>`);
   return stripScheduledLinks(html, scheduledArticleSlugs);
 }
 
