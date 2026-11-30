@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/next';
+
 export const metadata = {
   metadataBase: new URL("https://www.thebenzzcreations.com"),
   title: "Page not found | TheBenzzCreations",
@@ -21,6 +23,7 @@ export default function RootLayout({
         }}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
