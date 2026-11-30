@@ -32,8 +32,10 @@ pvp.innerHTML='';pick(0);
 /* ================= showcase ================= */
 const T=[["Websites","web"],["Mobile apps","mob"],["Dashboards","dash"],["E-commerce","store"],["AI tools","wf"]],tb=$('#tabs'),lay=$('#lay');
 if(tb&&lay){tb.innerHTML=T.map((t,i)=>`<button role="tab" id="t${i}" aria-selected="${!i}" aria-controls="lay">${t[0]}</button>`).join('');
-function showT(i){[...tb.children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));lay.setAttribute('aria-labelledby','t'+i);lay.innerHTML=PV[T[i][1]]();tick()}
+function showT(i){[...tb.children].forEach((b,j)=>{b.setAttribute('aria-selected',j==i);b.tabIndex=j===i?0:-1});lay.setAttribute('aria-labelledby','t'+i);lay.innerHTML=PV[T[i][1]]();tick()}
 tb.onclick=e=>{const b=e.target.closest('button');if(b)showT([...tb.children].indexOf(b))};showT(0);
+tb.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(fine&&b&&b.getAttribute('aria-selected')!=='true')showT([...tb.children].indexOf(b))});
+tb.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Home','End'];if(!keys.includes(e.key))return;e.preventDefault();const buttons=[...tb.children],current=buttons.indexOf(document.activeElement);const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(current+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;showT(next);buttons[next].focus()});
 if(fine&&!rm)$('#stg').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();lay.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');lay.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')})}
 function tick(){}
 if(!rm)setInterval(()=>$$('.cnt').forEach(e=>{e.textContent=(+e.textContent+(Math.random()<.6?1:0))}),1700);

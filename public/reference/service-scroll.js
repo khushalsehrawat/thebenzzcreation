@@ -156,5 +156,6 @@ function setupSectionScroll(showcase = false) {
   motion.addEventListener('change', measure);
   measure();
 }
-setupSectionScroll();
+// Showcase advances through its previews on scroll or swipe.
+// Services retain direct selection and normal page scrolling.
 setupSectionScroll(true);

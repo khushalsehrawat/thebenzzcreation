@@ -290,7 +290,7 @@ export async function renderHome() {
   );
   html = html.replace(
     '<p class="sub rv">Hover or tap a category to see what we build and what it does for your business.</p>',
-    '<p class="sub rv">Scroll or swipe to explore each service, or select a category to jump ahead. <a class="inline-service-link" href="/services">Explore all development and design services.</a></p>',
+    '<p class="sub rv">Hover or click a category to explore each service. <a class="inline-service-link" href="/services">Explore all development and design services.</a></p>',
   );
   projects.forEach((project) => {
     if (!project.external) return;
