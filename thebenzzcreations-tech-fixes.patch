@@ -1,0 +1,168 @@
+diff --git a/package.json b/package.json
+index 501d030..597f630 100644
+--- a/package.json
++++ b/package.json
+@@ -12,7 +12,7 @@
+     "test:browser": "node scripts/browser-check.mjs",
+     "assets:seo": "tsx scripts/generate-seo-assets.tsx",
+     "sitemap:sync": "tsx scripts/sync-blog-sitemap.ts",
+-    "prebuild": "npm run content:check && npm run assets:seo && npm run discovery:generate && npm run schema:check && npm run seo:check",
++    "prebuild": "npm run content:check && npm run assets:seo && npm run discovery:generate && npm run schema:check && npm run seo:check && npm run assets:minify",
+     "predev": "npm run assets:seo",
+     "test:seo": "tsx scripts/seo-check.mjs",
+     "test:blog": "tsx scripts/blog-check.ts",
+@@ -24,7 +24,8 @@
+     "postbuild": "npm run seo:check:built",
+     "indexnow:ping": "tsx scripts/indexnow.ts",
+     "lighthouse": "npx --yes --package=@lhci/cli@0.15.1 lhci autorun",
+-    "test:seo:browser": "node scripts/seo-browser.mjs"
++    "test:seo:browser": "node scripts/seo-browser.mjs",
++    "assets:minify": "tsx scripts/minify-assets.ts"
+   },
+   "dependencies": {
+     "next": "16.4.5",
+@@ -44,7 +45,8 @@
+     "eslint-config-next": "16.4.5",
+     "tsx": "^4.20.0",
+     "playwright": "^1.58.0",
+-    "@axe-core/playwright": "^4.10.0"
++    "@axe-core/playwright": "^4.10.0",
++    "esbuild": "^0.28.2"
+   },
+   "overrides": {
+     "@typescript-eslint/typescript-estree": {
+diff --git a/public/9d0dac3e744d92d24d7f40ff63fd05c4.txt b/public/9d0dac3e744d92d24d7f40ff63fd05c4.txt
+new file mode 100644
+index 0000000..4f4a415
+--- /dev/null
++++ b/public/9d0dac3e744d92d24d7f40ff63fd05c4.txt
+@@ -0,0 +1 @@
++9d0dac3e744d92d24d7f40ff63fd05c4
+\ No newline at end of file
+diff --git a/public/reference/analytics.js b/public/reference/analytics.js
+index 5da3123..8be4169 100644
+--- a/public/reference/analytics.js
++++ b/public/reference/analytics.js
+@@ -106,7 +106,7 @@
+           "=; Max-Age=0; Path=/; SameSite=Lax" +
+           (domain ? "; Domain=" + domain : "");
+   }
+-  const panel = document.createElement("aside");
++  const panel = document.createElement("div");
+   panel.className = "analytics-panel";
+   panel.hidden = true;
+   panel.setAttribute("role", "dialog");
+diff --git a/scripts/minify-assets.ts b/scripts/minify-assets.ts
+new file mode 100644
+index 0000000..8f3779d
+--- /dev/null
++++ b/scripts/minify-assets.ts
+@@ -0,0 +1,31 @@
++// Minifies the hand-written scripts and styles in public/reference for production builds.
++// It rewrites files in place, so it only runs on build servers (CI=1, which Vercel and most
++// hosts set) or when MINIFY_ASSETS=1. Local builds keep the readable source files.
++import { readdir, readFile, writeFile } from "node:fs/promises";
++import { join } from "node:path";
++import { transform } from "esbuild";
++
++const dir = "public/reference";
++const enabled = process.env.MINIFY_ASSETS === "1" || (process.env.CI && process.env.MINIFY_ASSETS !== "0");
++
++async function main() {
++  if (!enabled) {
++    console.log("Asset minification skipped (set MINIFY_ASSETS=1 to run it locally).");
++    return;
++  }
++  let before = 0;
++  let after = 0;
++  const files = (await readdir(dir)).filter(name => /\.(js|css)$/.test(name) && !/\.min\.(js|css)$/.test(name));
++  for (const name of files) {
++    const path = join(dir, name);
++    const source = await readFile(path, "utf8");
++    const loader = name.endsWith(".css") ? "css" : "js";
++    const result = await transform(source, { loader, minify: true, legalComments: "none", target: loader === "js" ? "es2019" : undefined });
++    await writeFile(path, result.code);
++    before += Buffer.byteLength(source);
++    after += Buffer.byteLength(result.code);
++  }
++  console.log(`Minified ${files.length} files in ${dir}: ${(before / 1024).toFixed(1)} KB -> ${(after / 1024).toFixed(1)} KB.`);
++}
++
++main().catch(error => { console.error(error); process.exitCode = 1; });
+diff --git a/site/index.html b/site/index.html
+index aff2312..a04a5b0 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -46,7 +46,7 @@
+ </div></section>
+ 
+ <section class="dark" id="work" style="padding-bottom:3rem"><div class="wrap">
+-<div class="sl rv"><b>04</b><span class="mono">Selected work</span><i></i></div>
++<div class="sl rv"><b>05</b><span class="mono">Selected work</span><i></i></div>
+ <h2 class="rv">Recent<br>client work</h2></div>
+ <div class="trk" tabindex="0" role="region" aria-label="Projects, scroll horizontally">
+ <article class="pj"><div class="tp mono"><span>Website / App / Software</span><b>Most recent</b></div><div><h3>INOX</h3><p>Our most recent project: the complete website, app and software for INOX Decor. Modern product engineering, DevOps and deployment, with more applications in development.</p><a class="btn" href="/work/inox">Explore INOX</a><a class="project-details-link" href="https://inoxdecor.com/" target="_blank" rel="noopener noreferrer">Visit INOX Decor</a></div>
+@@ -62,7 +62,7 @@
+ <div class="wrap"><p class="mono" style="color:var(--mu);margin-top:1rem;text-transform:none;letter-spacing:0;font-family:var(--body)">Previews are stylised illustrations, not screenshots.</p></div></section>
+ 
+ <section id="ai"><div class="wrap">
+-<div class="sl rv"><b>05</b><span class="mono">AI and automation</span><i></i></div>
++<div class="sl rv"><b>06</b><span class="mono">AI and automation</span><i></i></div>
+ <h2 class="rv">AI integration<br>and automation</h2>
+ <div class="aig"><div><p class="sub" style="margin-top:0">We add practical AI to the systems you already run, using existing models and services. Your team stays in control of what goes out.</p>
+ <div class="cap3"><div><b>AI integration</b>Assistants and LLM-based tools inside your product.</div><div><b>Document processing</b>Read, sort and route the paperwork that slows you down.</div><div><b>Workflow automation</b>Connect your tools so routine steps run themselves.</div></div>
+@@ -71,13 +71,13 @@
+ </div></section>
+ 
+ <section class="dark" style="padding-bottom:0"><div class="wrap">
+-<div class="sl rv"><b>06</b><span class="mono">Why us</span><i></i></div>
++<div class="sl rv"><b>07</b><span class="mono">Why us</span><i></i></div>
+ <h2 class="rv">Why work<br>with us</h2>
+ <div class="why rv"><div><h3><b>Custom-built</b></h3><p>Made for your business, not squeezed into a template.</p></div><div><h3><b>Design and code together</b></h3><p>The person who designs it also builds it.</p></div><div><h3><b>Performance-minded</b></h3><p>Fast, responsive, accessible builds.</p></div><div><h3><b>Direct communication</b></h3><p>You talk to Khushal, the founder doing the work.</p></div></div>
+ </div><div style="height:clamp(4rem,9vw,8rem)"></div></section>
+ 
+ <section class="lt2" id="process"><div class="wrap">
+-<div class="sl rv"><b>07</b><span class="mono">Process</span><i></i></div>
++<div class="sl rv"><b>08</b><span class="mono">Process</span><i></i></div>
+ <h2 class="rv">How a<br>project runs</h2>
+ <div class="stp" id="stp">
+ <div class="st" style="--k:0"><div class="n">01</div><h3>Discover</h3><p>We learn your business, audience and goals.</p></div>
+@@ -87,7 +87,7 @@
+ </div></section>
+ 
+ <section class="dark" id="plans"><div class="wrap">
+-<div class="sl rv"><b>08</b><span class="mono">Engagement</span><i></i></div>
++<div class="sl rv"><b>09</b><span class="mono">Engagement</span><i></i></div>
+ <h2 class="rv">Packages<br>and pricing</h2><p class="sub">Every project is scoped individually and quoted after a short call. <a href="/pricing">See how pricing works</a>.</p>
+ <div class="pk">
+ <article><h3>Essential Presence</h3><span class="q mono">Custom quote</span><p>A premium website or landing page for businesses that need a credible online presence.</p><a class="btn o" href="#contact" data-svc="Web development">Discuss this</a></article>
+@@ -97,11 +97,11 @@
+ </div></section>
+ 
+ <section class="lt" id="faq"><div class="wrap">
+-<div class="sl rv"><b>09</b><span class="mono">FAQ</span><i></i></div>
++<div class="sl rv"><b>10</b><span class="mono">FAQ</span><i></i></div>
+ <h2 class="rv">Common<br>questions.</h2><div class="fq" id="fq"></div><div class="cta faq-all"><a class="btn k" href="/faq">See all FAQs <span aria-hidden="true">↗</span></a></div></div></section>
+ 
+ <section class="cs" id="contact" style="padding:0">
+-<div class="cl"><div class="sl rv" style="margin-bottom:1.5rem"><b>10</b><span class="mono">Contact</span><i></i></div><h2>Let’s build something <span>that matters.</span></h2><p class="sub">Tell us what you’re planning in a few lines. We reply within one working day with a short note and a time for a call.</p>
++<div class="cl"><div class="sl rv" style="margin-bottom:1.5rem"><b>11</b><span class="mono">Contact</span><i></i></div><h2>Let’s build something <span>that matters.</span></h2><p class="sub">Tell us what you’re planning in a few lines. We reply within one working day with a short note and a time for a call.</p>
+ <div class="dr"><span>New Delhi, India</span><a href="mailto:thebenzzcreationsofficial@gmail.com">thebenzzcreationsofficial@gmail.com</a><a href="tel:+919899788325">+91 9899788325</a><a href="https://wa.me/919899788325" target="_blank" rel="noopener">Message on WhatsApp</a></div></div>
+ <div class="cr"><form id="f" action="/contact" method="post" novalidate><noscript><p>You can submit this form without JavaScript, or <a href="mailto:thebenzzcreationsofficial@gmail.com">email the studio directly</a>.</p></noscript>
+ <div class="f2"><label>Name<input name="name" autocomplete="name"><span class="err" data-e="name"></span></label><label>Email<input name="email" type="email" autocomplete="email"><span class="err" data-e="email"></span></label></div>
+diff --git a/src/lib/site.ts b/src/lib/site.ts
+index ce386bb..c0df8c2 100644
+--- a/src/lib/site.ts
++++ b/src/lib/site.ts
+@@ -60,9 +60,8 @@ export const site = {
+   email: domainEmail || fallbackEmail,
+   telephone: "+919899788325",
+   location: "New Delhi, India",
+-  sameAs: ["https://www.instagram.com/thebenzzcreations/", "https://clutch.co/profile/thebenzzcreations"],
+-  // TODO: Add real LinkedIn/GitHub URLs here and to sameAs when verified.
+-  socialLinks: [{ label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }, { label: "Clutch", url: "https://clutch.co/profile/thebenzzcreations" }],
++  sameAs: ["https://www.linkedin.com/company/thebenzzcreations", "https://www.instagram.com/thebenzzcreations/", "https://clutch.co/profile/thebenzzcreations", "https://hashnode.com/@thebenzzcreations", "https://dev.to/thebenzzcreations"],
++  socialLinks: [{ label: "LinkedIn", url: "https://www.linkedin.com/company/thebenzzcreations" }, { label: "Instagram", url: "https://www.instagram.com/thebenzzcreations/" }, { label: "Clutch", url: "https://clutch.co/profile/thebenzzcreations" }],
+   // TODO: Supply the actual street address and postal code; never invent an office.
+   address: { "@type": "PostalAddress", streetAddress: "", addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "", addressCountry: "IN" },
+   founder: { name: "Khushal Sehrawat", role: "Founder & Lead Developer", biography: founderBio, url: "/authors/khushal-sehrawat" } as null | { name: string; role: string; biography: string; url?: string; image?: string; linkedin?: string },
