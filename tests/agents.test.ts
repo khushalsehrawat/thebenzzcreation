@@ -39,7 +39,7 @@ test("discovery and schema cover every public page and verified contact details"
   const pricing = await renderInformation("/pricing");
   assert.match(pricing, /Custom quote|From ₹/);
   assert.ok(!/Pricing on request/.test(pricing), "use one pricing phrase");
-  assert.match(pricing, /mailto:thebenzzcreationsofficial@gmail.com/);
+  assert.match(pricing, /mailto:thebenzzcreations@gmail.com/);
   assert.match(pricing, /tel:\+919899788325/);
   assert.ok(!pricing.includes('"@type":"Offer"'));
 });

@@ -6,7 +6,7 @@ Source of truth: `BUSINESS` in lib/seo-content.ts and `BRAND_DESCRIPTION` in lib
 - Founder: Khushal Sehrawat, Founder & Lead Developer (owner-confirmed 2026-11-29). Author of every blog guide; profile at /authors/khushal-sehrawat. LinkedIn URL, photo and founding year still to be supplied.
 - Canonical origin: https://www.thebenzzcreations.com.
 - Independent digital development studio based in New Delhi, India; remote worldwide collaboration.
-- Email: thebenzzcreationsofficial@gmail.com. Phone: +919899788325.
+- Email: thebenzzcreations@gmail.com. Phone: +919899788325.
 - Existing approved profile: https://www.instagram.com/thebenzzcreations/ (repository records prior owner confirmation).
 - Existing logo: /brand-mark.png. No street address or legal registration inferred.
 - Seven published service offerings remain the only service landing pages.

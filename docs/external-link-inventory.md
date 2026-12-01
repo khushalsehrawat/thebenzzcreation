@@ -7,7 +7,7 @@ Extracted from site/index.html on 2026-11-18. Retained destinations, not endorse
 - https://wa.me/919899788325
 - https://www.nsar2026.org/
 - https://www.thebenzzcreations.com/
-- mailto:thebenzzcreationsofficial@gmail.com
+- mailto:thebenzzcreations@gmail.com
 - tel:+919899788325
 
 Provider integration: https://api.web3forms.com; optional GA4 provider scripts load after consent.

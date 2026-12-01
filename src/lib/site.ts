@@ -47,7 +47,7 @@ export const pageModified: Record<string, string> = {
 };
 // TODO: Supply a real domain email; Gmail remains the fallback until then.
 const domainEmail = "";
-const fallbackEmail = "thebenzzcreationsofficial@gmail.com";
+const fallbackEmail = "thebenzzcreations@gmail.com";
 
 /** Single source for public identity and owner-supplied trust information. */
 export const site = {

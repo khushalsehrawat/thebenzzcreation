@@ -1,4 +1,4 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 const source = process.argv[2];
 if (!source) throw new Error("Pass the reference HTML path.");
 let html = fs.readFileSync(source, "utf8");
@@ -45,7 +45,7 @@ html = html.replace(
 );
 html = html.replace(
   '<form id="f" novalidate>',
-  '<form id="f" novalidate><noscript><p>Please enable JavaScript to submit this form, or <a href="mailto:thebenzzcreationsofficial@gmail.com">email the studio directly</a>.</p></noscript>',
+  '<form id="f" novalidate><noscript><p>Please enable JavaScript to submit this form, or <a href="mailto:thebenzzcreations@gmail.com">email the studio directly</a>.</p></noscript>',
 );
 html = html.replace(
   '<p class="status" id="st" role="status">',
