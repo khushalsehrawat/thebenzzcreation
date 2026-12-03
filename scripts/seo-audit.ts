@@ -94,7 +94,7 @@ try {
       const target = new URL(decode(href), SITE_ORIGIN + page.path);
       if (target.origin !== SITE_ORIGIN) continue;
       if (pages.has(target.pathname)) {
-        if (target.hash) assert.ok(ids.get(target.pathname)!.has(decodeURIComponent(target.hash.slice(1))), `${page.path}: broken fragment ${href}`);
+        if (target.hash && !/^#service=[a-z-]+$/.test(target.hash)) assert.ok(ids.get(target.pathname)!.has(decodeURIComponent(target.hash.slice(1))), `${page.path}: broken fragment ${href}`);
       } else if (!["/feed.xml", "/llms.txt", "/llms-full.txt"].includes(target.pathname)) {
         await stat(`public${decodeURIComponent(target.pathname)}`).catch(() => { throw new Error(`${page.path}: broken internal link ${href}`); });
       }

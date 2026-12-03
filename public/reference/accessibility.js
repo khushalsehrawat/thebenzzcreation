@@ -42,7 +42,8 @@
     list[next].focus();
   });
   update();
-  const requestedService = new URL(location.href).searchParams.get("service");
+  const hashService = (location.hash.match(/^#service=([a-z-]+)$/) || [])[1];
+  const requestedService = hashService || new URL(location.href).searchParams.get("service");
   const serviceLabels = {
     websites: "Web development",
     "mobile-apps": "Mobile apps",
@@ -53,7 +54,13 @@
     "seo-support": "Growth and support",
   };
   if (requestedService && serviceLabels[requestedService])
+  {
     document.querySelector("#ssel").value = serviceLabels[requestedService];
+    if (hashService) {
+      const go = () => document.getElementById("contact")?.scrollIntoView();
+      if (document.readyState === "complete") setTimeout(go, 50); else addEventListener("load", () => setTimeout(go, 50), { once: true });
+    }
+  }
   document.querySelectorAll(".pj,.stg").forEach((el) =>
     el.addEventListener("pointerleave", () => {
       el.style.removeProperty("--rx");

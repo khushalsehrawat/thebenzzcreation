@@ -643,6 +643,8 @@ Canonical source: https://www.thebenzzcreations.com/about
 
  TheBenzzCreations is an independent digital studio in New Delhi, India, founded by Khushal Sehrawat. It builds websites, mobile apps, custom business software and AI automation for companies in India, the United States, the United Kingdom, the UAE and Canada. Recent work includes the website, companion app and business software for INOX Decor.
 
+ The studio name is also written as The Benzz Creations or Benzz Creations.
+
  
 
 ## Founder: Khushal Sehrawat
@@ -774,20 +776,14 @@ Canonical source: https://www.thebenzzcreations.com/terms
 
 Canonical source: https://www.thebenzzcreations.com/
 
-Quick answer 
-
- TheBenzzCreations is an independent digital studio in New Delhi, India, founded by Khushal Sehrawat. It builds websites, mobile apps, custom business software and AI automation for companies in India, the United States, the United Kingdom, the UAE and Canada. Recent work includes the website, companion app and business software for INOX Decor.
-
-
- 
-  New Delhi studio / Clients in India, US, UK, UAE & Canada
+New Delhi studio / Clients in India, US, UK, UAE & Canada
 
 
    Websites    that make    clients say     Yes.   
 
 
 
-# Websites, apps and custom software for growing businesses
+# Websites, apps & software for growing businesses
 
 
    Website development, mobile app development, custom software, e-commerce and AI automation — built around how your business works, for customers worldwide.
@@ -830,7 +826,7 @@ Quick answer
 
 ## Development services
 
- Scroll or swipe to explore each service, or select a category to jump ahead.  Explore all development and design services. 
+ Hover or click a category to explore each service.  Explore all development and design services. 
 
 
    
@@ -923,7 +919,30 @@ Quick answer
 
 
   
-  04  Selected work   
+  04  Showcase   
+
+
+
+## Ideas into interfaces.
+
+
+   
+
+ Concept demos, not client projects
+
+
+  
+
+ Interface concept Live preview 
+
+ Built around Your business 
+
+
+
+
+
+  
+  05  Selected work   
 
 
 
@@ -1041,7 +1060,7 @@ Quick answer
 
 
   
-  05  AI and automation   
+  06  AI and automation   
 
 
 
@@ -1068,7 +1087,7 @@ Quick answer
 
 
   
-  06  Why us   
+  07  Why us   
 
 
 
@@ -1106,7 +1125,7 @@ Quick answer
 
 
   
-  07  Process   
+  08  Process   
 
 
 
@@ -1146,7 +1165,7 @@ Quick answer
 
 
   
-  08  Engagement   
+  09  Engagement   
 
 
 
@@ -1190,7 +1209,7 @@ Quick answer
 
 
   
-  09  FAQ   
+  10  FAQ   
 
 
 
@@ -1223,7 +1242,7 @@ Quick answer
 
 
  
-   10  Contact   
+   11  Contact   
 
 ## Let’s build something  that matters. 
 

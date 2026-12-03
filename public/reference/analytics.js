@@ -106,7 +106,7 @@
           "=; Max-Age=0; Path=/; SameSite=Lax" +
           (domain ? "; Domain=" + domain : "");
   }
-  const panel = document.createElement("aside");
+  const panel = document.createElement("div");
   panel.className = "analytics-panel";
   panel.hidden = true;
   panel.setAttribute("role", "dialog");

@@ -9,6 +9,7 @@ import type { EditorialArticle } from "./editorial-types";
 
 // Editorial dates describe this revision, never a build or request timestamp.
 export const RESOURCE_DATE = "2026-11-18";
+export const BRAND_ALTERNATE_NAMES = ["The Benzz Creations", "TheBenzz Creations", "Benzz Creations", "BenzzCreations", "TheBenzzCreation", "The Benzz Creation", "TheBenzz"];
 export const BRAND_DESCRIPTION = "TheBenzzCreations is an independent digital studio in New Delhi, India, founded by Khushal Sehrawat. It builds websites, mobile apps, custom business software and AI automation for companies in India, the United States, the United Kingdom, the UAE and Canada.";
 /** Short, quotable studio summary for the homepage and /about. */
 export const STUDIO_SUMMARY = `${BRAND_DESCRIPTION} Recent work includes the website, companion app and business software for INOX Decor.`;
