@@ -8,7 +8,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { publicPages, SITE_ORIGIN } from "../lib/seo-content";
 import { insights } from "../lib/resources";
 import sitemap from "../app/sitemap";
-import robots from "../app/robots";
+import robots from "../lib/robots";
 import { renderedPages } from "./render-pages";
 import { validateSchema } from "./validate-schema";
 

@@ -11,7 +11,7 @@ import { validatePublishing } from "../lib/seo-guardrails";
 import { authors, caseStudies, site } from "../src/lib/site";
 import { findAuthor } from "../lib/authors";
 import sitemap from "../app/sitemap";
-import robots from "../app/robots";
+import robots from "../lib/robots";
 
 test("blog publication dates start on 4 November with two articles per day", () => {
   const dates = insights.map(article => article.published).sort();

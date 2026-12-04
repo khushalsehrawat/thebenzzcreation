@@ -6,7 +6,7 @@ import vm from "node:vm";
 import { GET as home } from "../app/route";
 import { POST as mcp } from "../app/mcp/route";
 import { GET as card } from "../app/.well-known/mcp/server-card.json/route";
-import robots from "../app/robots";
+import robots from "../lib/robots";
 import { llmsText } from "../lib/agents";
 import { BUSINESS, publicPages, SITE_ORIGIN } from "../lib/seo-content";
 import { renderInformation, schemaFor } from "../lib/seo";
@@ -80,4 +80,11 @@ test("WebMCP registers on load on either browser surface and executes public too
     for (const tool of registered) assert.ok(await tool.execute());
   }
   vm.runInNewContext(source, { document: {}, navigator: {} });
+});
+
+test("robots.txt declares Content-Signal", async () => {
+  const { robotsText } = await import("../lib/robots");
+  const text = robotsText();
+  assert.match(text, /^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m);
+  assert.match(text, /^Sitemap: https:\/\/www\.thebenzzcreations\.com\/sitemap\.xml$/m);
 });
