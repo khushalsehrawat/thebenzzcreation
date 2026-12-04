@@ -1,8 +1,8 @@
+import { renderFooter } from "./footer";
 import { contactForm } from "./contact-form";
 import { stripScheduledLinks } from "./publication";
 import { site, caseStudies, aiDeliveryEvidence } from "../src/lib/site";
 import { findAuthor, publishedAuthors } from "./authors";
-import { lastContentChange } from "./page-dates";
 import { trustMarkup } from "./trust";
 import { agencyGuideSection } from "./agency-guides";
 import { archivesFor, PAGE_SIZE } from "./blog-archives";
@@ -15,7 +15,6 @@ import { BRAND_ALTERNATE_NAMES, BRAND_DESCRIPTION, STUDIO_SUMMARY, faqs, insight
 import { renderEditorialArticle, renderEditorialIndex } from "./editorial-view";
 import {
   BUSINESS,
-  CONTENT_UPDATED,
   PRIMARY_MARKETS,
   SITE_ORIGIN,
   corePages,
@@ -246,13 +245,10 @@ ${homepage ? '<link rel="alternate" type="text/markdown" href="/index.md">' : ""
 <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <link rel="stylesheet" href="/reference/fonts.css"><link rel="stylesheet" href="/reference/design.css"><link rel="stylesheet" href="/reference/alignment.css"><link rel="stylesheet" href="/reference/seo.css">
+<link rel="stylesheet" href="/reference/footer.css">
 ${page.path.startsWith("/blog") ? '<link rel="stylesheet" href="/reference/editorial.css">' : ""}
 ${jsonLdMarkup(schemaFor(page, breadcrumb, service))}
 ${homepage ? '<script defer src="/reference/background-loader.js"></script>' : ""}`;
-}
-
-function seoFooter() {
-  return `<div class="wrap seo-footer-links">${socialLinks()}<nav aria-label="Service information">${allServices.map((item) => `<a href="/services/${item.slug}">${escapeHtml(item.name)}</a>`).join("")}</nav><div><a href="mailto:${BUSINESS.email}">Email the studio</a><a href="tel:${BUSINESS.telephone}">Call the studio</a><a href="https://wa.me/${BUSINESS.telephone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>${BUSINESS.bookingUrl ? `<a href="${escapeHtml(BUSINESS.bookingUrl)}">Book a project discussion</a>` : ""}<a href="/services">All services</a><a href="/work">Project details</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/pricing">Pricing</a><a href="/global-services">Working internationally</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/feed.xml">Blog RSS feed</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button></div></div>`;
 }
 
 const readTemplate = () =>
@@ -312,7 +308,7 @@ export async function renderHome() {
   });
   html = html.replace('</main>', '<section class="wrap seo-content"><h2>Build with a team that works worldwide.</h2><p>From New Delhi, we welcome project enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and beyond. Agree the scope, review schedule and launch responsibilities before development begins.</p><a class="seo-text-link" href="/global-services">How international delivery works</a><a class="seo-text-link" href="/faq">Read project FAQs</a><a class="seo-text-link" href="/blog">Prepare your project</a></section></main>');
   html = html.replace(/<h3>([^<]+)<\/h3>(<span class="q mono">Custom quote<\/span>)/g, (_, name: string, fallback: string) => `<h3>${name}</h3>${packagePrice(name, fallback)}`);
-  html = html.replace("</footer>", `${seoFooter()}</footer>`);
+  html = html.replace(/<footer[\s\S]*?<\/footer>/, renderFooter());
   html = html.replace('</head>', '<link rel="stylesheet" href="/reference/service-scroll.css"></head>');
   html = html.replace('</body>', '<script defer src="/reference/service-scroll.js"></script></body>');
   // The head loads Three.js with defer; dependent scripts retain their existing order.
@@ -321,13 +317,10 @@ export async function renderHome() {
     /<script src="(\/reference\/[^\"]+\.js)"><\/script>/g,
     '<script defer src="$1"></script>',
   );
-  html = html.replace('</main>', `${trustMarkup()}${revisionNote(page.path)}</main>`);
+  html = html.replace('</main>', `${trustMarkup()}</main>`);
   return stripScheduledLinks(html, scheduledArticleSlugs);
 }
 
-function socialLinks() {
-  return site.socialLinks.length ? `<nav aria-label="Social profiles">${site.socialLinks.map(item => `<a href="${escapeHtml(item.url)}" rel="me noopener noreferrer" target="_blank">${escapeHtml(item.label)}</a>`).join(" &middot; ")}</nav>` : "";
-}
 
 function budgetSelect() {
   // These are enquiry bands, not service prices or currency conversions.
@@ -380,10 +373,6 @@ export async function renderAuthor(slug: string) {
     `<article class="wrap seo-intro"><h1>${escapeHtml(author.name)}</h1><p>${escapeHtml(author.role)}</p><p>${escapeHtml(author.bio)}</p>${links.length ? `<nav aria-label="Author profiles">${links.map((url, index) => `<a rel="me" href="${escapeHtml(url)}">${url === author.linkedin ? "LinkedIn" : `Profile ${index + 1}`}</a>`).join(" &middot; ")}</nav>` : ""}</article>${articles.length ? `<section class="wrap seo-content"><h2>Published guides</h2><ul>${articles.map(article => `<li><a href="/blog/${article.slug}">${escapeHtml(article.h1)}</a></li>`).join("")}</ul></section>` : ""}`);
 }
 
-function revisionNote(pathname: string) {
-  const updated = lastContentChange(pathname);
-  return `<p class="wrap seo-revision">By <a href="/about">TheBenzzCreations</a> &middot; Last updated <time datetime="${updated}">${updated}</time></p>`;
-}
 function quickAnswer(answer: string) {
   return `<section class="wrap seo-content quick-answer" aria-label="Quick answer"><p><strong>Quick answer</strong></p><p>${escapeHtml(answer)}</p></section>`;
 }
@@ -402,14 +391,10 @@ export async function pageShell(
     template
       .match(/<header[\s\S]*?<\/header>/)?.[0]
       .replace(/href="#/g, 'href="/#') || "";
-  const footer =
-    template
-      .match(/<footer[\s\S]*?<\/footer>/)?.[0]
-      .replace(/href="#/g, 'href="/#')
-      .replace("</footer>", `${seoFooter()}</footer>`) || "";
+  const footer = renderFooter();
   const guides = service ? insights.filter((item) => item.service === service.slug || (item.tags || []).includes(service.slug)).concat(insights.filter(item => item.service !== service.slug).slice(0, 3)).filter((item, index, all) => all.findIndex(other => other.slug === item.slug) === index) : [];
   const reading = guides.length ? `<section class="wrap seo-content"><h2>Plan before you build</h2><div class="seo-service-grid">${guides.map((item) => `<article class="seo-card"><h3><a href="/blog/${item.slug}">${escapeHtml(item.h1)}</a></h3><p>${escapeHtml(item.description)}</p></article>`).join("")}</div></section>` : "";
-  return stripScheduledLinks(`<!DOCTYPE html><html lang="en-IN" class="no-js"><head>${renderHead(page, crumbs, service)}</head><body id="top" class="seo-page"><a class="skip" href="#main">Skip to content</a>${header}<main id="main" tabindex="-1"><div class="wrap">${breadcrumbs(crumbs)}</div>${service ? quickAnswer(serviceAnswers[service.slug]) : ""}${content}${entityContent(page.path)}${reading}${trustMarkup()}${revisionNote(page.path)}</main>${footer}<script defer src="/reference/navigation.js"></script></body></html>`, scheduledArticleSlugs);
+  return stripScheduledLinks(`<!DOCTYPE html><html lang="en-IN" class="no-js"><head>${renderHead(page, crumbs, service)}</head><body id="top" class="seo-page"><a class="skip" href="#main">Skip to content</a>${header}<main id="main" tabindex="-1"><div class="wrap">${breadcrumbs(crumbs)}</div>${service ? quickAnswer(serviceAnswers[service.slug]) : ""}${content}${entityContent(page.path)}${reading}${trustMarkup()}</main>${footer}<script defer src="/reference/navigation.js"></script></body></html>`, scheduledArticleSlugs);
 }
 
 function serviceCards(items: Service[]) {
@@ -513,7 +498,7 @@ export async function renderPrivacy() {
       ["Home", "/"],
       ["Privacy", "/privacy"],
     ],
-    `<section class="wrap seo-intro"><p class="mono">Your information / Your choices</p><h1>Your privacy. <span>Your choices.</span></h1><p>Updated ${CONTENT_UPDATED}. This policy explains enquiry handling and your analytics choices when you visit the site or contact TheBenzzCreations.</p></section><div class="wrap privacy-layout"><aside class="privacy-sidebar"><nav aria-label="Privacy policy contents"><p class="mono">On this page</p><ol><li><a href="#privacy-enquiries">Your project enquiry</a></li><li><a href="#privacy-storage">Delivery and storage</a></li><li><a href="#privacy-analytics">Optional Google Analytics</a></li><li><a href="#privacy-hosting">Local assets and hosting</a></li><li><a href="#privacy-contact">Your choices and contact</a></li></ol></nav><div class="privacy-contact"><p class="mono">Questions about your data?</p><p>Get in touch with the studio.</p><a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></div></aside><article class="seo-content seo-legal privacy-policy" aria-label="Privacy policy"><section id="privacy-enquiries" aria-labelledby="privacy-heading-enquiries"><p class="mono privacy-number">01</p><h2 id="privacy-heading-enquiries">Your project enquiry</h2><p>We use your name, email, chosen service and project description to respond to your enquiry. Phone, business, budget and timeline are optional. Please avoid sharing sensitive personal information.</p></section><section id="privacy-storage" aria-labelledby="privacy-heading-storage"><p class="mono privacy-number">02</p><h2 id="privacy-heading-storage">Delivery and storage</h2><p>Enquiries are validated by this website and delivered through Web3Forms or a configured email provider. The details you submit are shared with that provider for delivery and may remain in the studio's inbox while handling your enquiry or project. This site does not maintain a separate enquiry database.</p></section><section id="privacy-analytics" aria-labelledby="privacy-heading-analytics"><p class="mono privacy-number">03</p><h2 id="privacy-heading-analytics">Optional Google Analytics</h2><p>If Google Analytics 4 is configured, it is blocked until you choose to allow analytics. Choosing &ldquo;Decline&rdquo; keeps it disabled. Advertising storage, advertising user data and personalised advertising remain denied. Your preference is stored locally so the site can remember it.</p><p>After consent, analytics can measure page views, confirmed enquiry submissions and contact or project CTA clicks. Lead events contain a service category and form identifier; they do not include your name, email, phone or message. Page URLs sent by this implementation omit query strings and fragments. Google may process device, browser and usage information under its own policies.</p><p>You can review or withdraw your choice through <button type="button" class="inline-button" data-analytics-settings>Analytics settings</button>. Withdrawing stops subsequent site analytics events and removes accessible first-party Google Analytics cookies. Existing data already sent to Google is not removed by changing this preference.</p></section><section id="privacy-hosting" aria-labelledby="privacy-heading-hosting"><p class="mono privacy-number">04</p><h2 id="privacy-heading-hosting">Local assets and hosting</h2><p>Fonts, images and animation libraries are served locally. Hosting infrastructure may process ordinary request logs to deliver and protect the site. Third-party project links and direct email or WhatsApp links follow their respective providers' privacy practices.</p></section><section id="privacy-contact" aria-labelledby="privacy-heading-contact"><p class="mono privacy-number">05</p><h2 id="privacy-heading-contact">Your choices and contact</h2><p>You can ask about or request deletion of information you supplied by contacting <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a>. You can also contact the studio directly instead of using the enquiry form.</p></section></article></div>`,
+    `<section class="wrap seo-intro"><p class="mono">Your information / Your choices</p><h1>Your privacy. <span>Your choices.</span></h1><p>This policy explains enquiry handling and your analytics choices when you visit the site or contact TheBenzzCreations.</p></section><div class="wrap privacy-layout"><aside class="privacy-sidebar"><nav aria-label="Privacy policy contents"><p class="mono">On this page</p><ol><li><a href="#privacy-enquiries">Your project enquiry</a></li><li><a href="#privacy-storage">Delivery and storage</a></li><li><a href="#privacy-analytics">Optional Google Analytics</a></li><li><a href="#privacy-hosting">Local assets and hosting</a></li><li><a href="#privacy-contact">Your choices and contact</a></li></ol></nav><div class="privacy-contact"><p class="mono">Questions about your data?</p><p>Get in touch with the studio.</p><a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></div></aside><article class="seo-content seo-legal privacy-policy" aria-label="Privacy policy"><section id="privacy-enquiries" aria-labelledby="privacy-heading-enquiries"><p class="mono privacy-number">01</p><h2 id="privacy-heading-enquiries">Your project enquiry</h2><p>We use your name, email, chosen service and project description to respond to your enquiry. Phone, business, budget and timeline are optional. Please avoid sharing sensitive personal information.</p></section><section id="privacy-storage" aria-labelledby="privacy-heading-storage"><p class="mono privacy-number">02</p><h2 id="privacy-heading-storage">Delivery and storage</h2><p>Enquiries are validated by this website and delivered through Web3Forms or a configured email provider. The details you submit are shared with that provider for delivery and may remain in the studio's inbox while handling your enquiry or project. This site does not maintain a separate enquiry database.</p></section><section id="privacy-analytics" aria-labelledby="privacy-heading-analytics"><p class="mono privacy-number">03</p><h2 id="privacy-heading-analytics">Optional Google Analytics</h2><p>If Google Analytics 4 is configured, it is blocked until you choose to allow analytics. Choosing &ldquo;Decline&rdquo; keeps it disabled. Advertising storage, advertising user data and personalised advertising remain denied. Your preference is stored locally so the site can remember it.</p><p>After consent, analytics can measure page views, confirmed enquiry submissions and contact or project CTA clicks. Lead events contain a service category and form identifier; they do not include your name, email, phone or message. Page URLs sent by this implementation omit query strings and fragments. Google may process device, browser and usage information under its own policies.</p><p>You can review or withdraw your choice through <button type="button" class="inline-button" data-analytics-settings>Analytics settings</button>. Withdrawing stops subsequent site analytics events and removes accessible first-party Google Analytics cookies. Existing data already sent to Google is not removed by changing this preference.</p></section><section id="privacy-hosting" aria-labelledby="privacy-heading-hosting"><p class="mono privacy-number">04</p><h2 id="privacy-heading-hosting">Local assets and hosting</h2><p>Fonts, images and animation libraries are served locally. Hosting infrastructure may process ordinary request logs to deliver and protect the site. Third-party project links and direct email or WhatsApp links follow their respective providers' privacy practices.</p></section><section id="privacy-contact" aria-labelledby="privacy-heading-contact"><p class="mono privacy-number">05</p><h2 id="privacy-heading-contact">Your choices and contact</h2><p>You can ask about or request deletion of information you supplied by contacting <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a>. You can also contact the studio directly instead of using the enquiry form.</p></section></article></div>`,
   );
 }
 
@@ -526,7 +511,7 @@ export async function renderInformation(pathname: string) {
     ? `<h1>About TheBenzzCreations</h1><p>${escapeHtml(STUDIO_SUMMARY)}</p><p>The studio name is also written as The Benzz Creations or Benzz Creations.</p>${founderMarkup()}<h2>Design and engineering in one scope</h2><p>Published capabilities include React and Next.js websites, React Native applications, Node.js and Java / Spring Boot backends, business dashboards, e-commerce and AI integration. The technology follows your users, workflow and maintenance requirements.</p><h2>Published work</h2><p>The most recent project is <a href="/work/inox">INOX Decor</a>: the complete website, companion app and business software. The portfolio also includes <a href="/work/nsar-workshop">NSAR Workshop</a>, <a href="/work/swiftpdf">SwiftPDF</a> and a <a href="/work/therapist-website">therapist website</a>.</p><h2>Working across borders</h2><p>We welcome enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and other markets. Review overlap, channels and milestones are agreed for each engagement. <a href="/global-services">See how to plan international delivery</a>.</p><p>Explore our <a href="/services">services</a>, <a href="/work">published projects</a> and <a href="/#process">process</a>.</p>${contact}`
     : pathname === "/contact"
       ? `<h1>Contact TheBenzzCreations</h1><p>Share your business need, intended users, country or time zone and important dates so we can discuss scope and the next step. Include essential features and any existing systems that need to connect. Budget and timeline details are optional; every estimate follows a scope review. Please avoid sending passwords or sensitive customer data. See our <a href="/privacy">privacy policy</a> for enquiry handling and <a href="/blog/website-project-brief">project brief guide</a> for a useful starting point.</p>${contact.replace('href="/#contact"', 'href="#enquiry-title"')}${contactForm()}`
-      : `<h1>Website terms of use</h1><p>Updated ${CONTENT_UPDATED}.</p><h2>Website information</h2><p>This website describes our services and published portfolio. Illustrative product concepts are identified separately from published projects. External websites are operated by their respective providers.</p><h2>Project enquiries</h2><p>Sending an enquiry starts a discussion. Project deliverables, integrations, third-party costs, timeline and support are defined in an individual proposal agreed with you.</p><h2>Privacy and contact</h2><p>See our <a href="/privacy">privacy policy</a> for enquiry handling and optional analytics choices. For questions about this website, <a href="/contact">contact us</a>.</p>`;
+      : `<h1>Website terms of use</h1><h2>Website information</h2><p>This website describes our services and published portfolio. Illustrative product concepts are identified separately from published projects. External websites are operated by their respective providers.</p><h2>Project enquiries</h2><p>Sending an enquiry starts a discussion. Project deliverables, integrations, third-party costs, timeline and support are defined in an individual proposal agreed with you.</p><h2>Privacy and contact</h2><p>See our <a href="/privacy">privacy policy</a> for enquiry handling and optional analytics choices. For questions about this website, <a href="/contact">contact us</a>.</p>`;
   return pageShell(page, [["Home", "/"], [pathname.slice(1), pathname]], `<article class="wrap seo-intro seo-legal">${content}</article>`);
 }
 

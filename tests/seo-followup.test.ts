@@ -15,7 +15,8 @@ test("pricing figures survive in HTML and Markdown without replacing release adv
     const markdown = articleMarkdown(article, SITE_ORIGIN);
     assert.match(html, /(?:USD|INR)\s?[\d]/, slug);
     assert.match(markdown, /(?:USD|INR)\s?[\d]/, slug);
-    assert.match(html, /27 November 2026/);
+    assert.ok(html.includes(`"dateModified":"${article.updated}"`));
+    assert.doesNotMatch(html, /Last updated|Article updated| Updated <time/);
     assert.match(html, /illustrative/i);
     assert.doesNotMatch(html, /withheld until owner approval/);
   }

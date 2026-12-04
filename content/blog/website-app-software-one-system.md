@@ -2,8 +2,8 @@
 {
   "title": "Website, App and Software: Plan One Connected System",
   "description": "Plan a website, mobile app and business software as one connected system: shared data, one backend, staged releases, ownership and a realistic build order.",
-  "date": "2026-11-29",
-  "publishDate": "2026-11-29",
+  "date": "2026-11-21",
+  "publishDate": "2026-11-21",
   "updated": "2026-11-29",
   "author": "khushal-sehrawat",
   "tags": ["custom-software-development", "planning"],

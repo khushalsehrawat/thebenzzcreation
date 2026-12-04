@@ -13,6 +13,14 @@ import { findAuthor } from "../lib/authors";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 
+test("blog publication dates start on 4 November with two articles per day", () => {
+  const dates = insights.map(article => article.published).sort();
+  assert.equal(dates[0], "2026-11-04");
+  for (const [index, date] of dates.entries()) {
+    assert.equal(date, new Date(Date.UTC(2026, 10, 4 + Math.floor(index / 2))).toISOString().slice(0, 10));
+  }
+});
+
 test("archive policy follows published membership, excludes noindex URLs and retains self-canonicals", async () => {
   const entries = sitemap();
   for (const archive of archivesFor(insights)) {
@@ -68,7 +76,7 @@ test("visible identity, international budget bands, category navigation and opti
   assert.match(home, /class="hero-slogan"/);
   for (const currency of ["INR", "USD", "GBP", "AED", "CAD"]) assert.ok(home.includes(`<optgroup label="${currency}">`));
   assert.match(home, /<meta charset="utf-8">/);
-  assert.match(home, /&middot; Last updated/);
+  assert.doesNotMatch(home, /Last updated|seo-revision/);
   const service = (await renderService("website-development"))!;
   assert.match(service, /<a href="\/blog">Blog<\/a>/);
   const archive = (await renderBlogArchive("/blog/tag/payments"))!;

@@ -19,8 +19,8 @@
     "mobile-app-development-cost-2026"
   ],
   "cta": "Bring your requirements and existing systems to a project discussion.",
-  "date": "2026-11-18",
-  "publishDate": "2026-11-18",
+  "date": "2026-11-04",
+  "publishDate": "2026-11-04",
   "author": "khushal-sehrawat",
   "tags": [
     "custom-software-development",

@@ -2,8 +2,8 @@
 {
   "title": "Fixed Price vs Time and Materials for Software Projects",
   "description": "Compare fixed price, time and materials and milestone contracts for websites, apps and custom software: risk, scope change, budgeting and how to choose.",
-  "date": "2026-11-29",
-  "publishDate": "2026-11-29",
+  "date": "2026-11-20",
+  "publishDate": "2026-11-20",
   "updated": "2026-11-29",
   "author": "khushal-sehrawat",
   "tags": ["custom-software-development", "pricing"],

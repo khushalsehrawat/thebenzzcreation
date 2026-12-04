@@ -49,8 +49,8 @@
   "key": "web-development-companies-international-businesses",
   "published": "2026-11-21",
   "updated": "2026-11-21",
-  "date": "2026-11-21",
-  "publishDate": "2026-11-21",
+  "date": "2026-11-16",
+  "publishDate": "2026-11-16",
   "author": "khushal-sehrawat",
   "tags": [
     "website-development",

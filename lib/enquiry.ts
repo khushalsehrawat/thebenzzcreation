@@ -24,6 +24,7 @@ export type EnquiryPayload = {
   name: string;
   email: string;
   phone: string;
+  countryCode?: string;
   company: string;
   service: string;
   budget: string;
@@ -54,7 +55,7 @@ export function resolveService(value: string = ""): string {
   return packages[value] ?? "";
 }
 
-export function validateEnquiry(input: unknown): ValidationResult {
+export function validateEnquiry(input: unknown, options: { requireContactDetails?: boolean } = {}): ValidationResult {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return {
       valid: false,
@@ -67,6 +68,7 @@ export function validateEnquiry(input: unknown): ValidationResult {
     name: "",
     email: "",
     phone: "",
+    countryCode: "",
     company: "",
     service: "",
     budget: "",
@@ -81,6 +83,7 @@ export function validateEnquiry(input: unknown): ValidationResult {
     name: 100,
     email: 254,
     phone: 40,
+    countryCode: 4,
     company: 160,
     service: 120,
     budget: 120,
@@ -115,6 +118,15 @@ export function validateEnquiry(input: unknown): ValidationResult {
     errors.name = "Please enter your name (at least 2 characters).";
   if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
     errors.email = "Please enter a valid email address.";
+  if (options.requireContactDetails) {
+    if (!errors.company && !data.company)
+      errors.company = "Please enter your business or brand name.";
+    if (!errors.countryCode && !/^\+[1-9][0-9]{0,2}$/.test(data.countryCode || ""))
+      errors.countryCode = "Enter a country calling code, such as +91, +1 or +44.";
+    const digits = data.phone.replace(/\D/g, "");
+    if (!errors.phone && (!/^[0-9 ()-]+$/.test(data.phone) || digits.length < 4 || digits.length + (data.countryCode || "").replace(/\D/g, "").length > 15))
+      errors.phone = "Enter a valid phone number without the country code.";
+  }
   if (!errors.service) {
     const service = resolveService(data.service);
     if (!service) errors.service = "Please choose a service.";
@@ -143,7 +155,7 @@ export function enquiryEmailText(data: EnquiryPayload): string {
     "",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
-    `Phone / WhatsApp: ${data.phone || "Not supplied"}`,
+    `Phone / WhatsApp: ${data.phone ? `${data.countryCode ? `${data.countryCode} ` : ""}${data.phone}` : "Not supplied"}`,
     `Business / brand: ${data.company || "Not supplied"}`,
     `Service: ${label}`,
     `Country: ${data.country || "Not supplied"}`,

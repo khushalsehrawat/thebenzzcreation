@@ -1,6 +1,10 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Home is a full-document HTML route handler. */
+import { renderFooter } from "../lib/footer";
+import "../public/reference/footer.css";
+
 export default function NotFound() {
   return (
+    <>
     <main style={{ padding: "15vh 7vw", maxWidth: 900 }}>
       <p style={{ color: "#ff4864" }}>404 / PAGE NOT FOUND</p>
       <h1 style={{ fontSize: "clamp(40px,8vw,80px)", lineHeight: 1 }}>
@@ -20,5 +24,7 @@ export default function NotFound() {
         Return to TheBenzzCreations →
       </a>
     </main>
+    <div dangerouslySetInnerHTML={{ __html: renderFooter() }} />
+    </>
   );
 }

@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const result = validateEnquiry(input);
+  const result = validateEnquiry(input, { requireContactDetails: request.nextUrl.pathname === "/contact" });
   if (!result.valid)
     return reply(
       { error: "Please check the highlighted fields.", errors: result.errors },

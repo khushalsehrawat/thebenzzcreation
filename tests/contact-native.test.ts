@@ -5,8 +5,23 @@ import { NextRequest } from "next/server";
 import { POST } from "../app/contact/route";
 import { renderHome, renderInformation, renderService } from "../lib/seo";
 import { allServices } from "../lib/seo-content";
-const input = { name: "QA Test", email: "qa@example.com", service: "brand-identity", budget: "GBP 5,000", country: "United Kingdom", timezone: "Europe/London", message: "Test-only project enquiry for the native form.", consent: "yes" };
+const input = { name: "QA Test", email: "qa@example.com", service: "brand-identity", countryCode: "+44", phone: "7700 900123", company: "Example Studio", budget: "GBP 5,000", country: "United Kingdom", timezone: "Europe/London", message: "Test-only project enquiry for the native form.", consent: "yes" };
 const request = (fields: Record<string, string>) => new NextRequest("https://www.thebenzzcreations.com/contact", { method: "POST", headers: { origin: "https://www.thebenzzcreations.com", "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields) });
+
+test("contact page requires business, national phone and country code on the server", async () => {
+  const response = await POST(request({ ...input, company: " ", phone: "", countryCode: "" }));
+  assert.equal(response.status, 400);
+  const html = await response.text();
+  for (const name of ["company", "phone", "countryCode"]) {
+    assert.match(html, new RegExp(`name="${name}"[^>]*required`));
+    assert.ok(html.includes(`id="contact-error-${name}"`));
+  }
+  const invalid = await POST(request({ ...input, phone: "not a number", countryCode: "44" }));
+  assert.equal(invalid.status, 400);
+  const errors = await invalid.text();
+  assert.ok(errors.includes('id="contact-error-phone"'));
+  assert.ok(errors.includes('id="contact-error-countryCode"'));
+});
 
 test("native form validates without JavaScript and preserves international inputs safely", async () => {
   const result = await POST(request({ ...input, message: "short", name: '<script>alert("x")</script>' }));
@@ -29,7 +44,7 @@ test("native SMTP sends all fields once and only reports success after provider 
       const result = await POST(request(input));
       assert.equal(result.status, 200);
       assert.match(await result.text(), /Enquiry accepted/);
-      for (const value of ["GBP 5,000", "United Kingdom", "Europe/London", input.message]) assert.ok(captured.includes(value), value);
+      for (const value of ["GBP 5,000", "United Kingdom", "Europe/London", "+44 7700 900123", "Example Studio", input.message]) assert.ok(captured.includes(value), value);
       assert.equal(transport.mock.callCount(), 1);
     } finally { transport.mock.restore(); }
     delete process.env.SMTP_HOST;

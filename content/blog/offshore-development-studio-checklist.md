@@ -2,8 +2,8 @@
 {
   "title": "Working With an Offshore Development Studio: Checklist",
   "description": "Plan offshore development with decision owners, time-zone overlap, written scope, account access, review milestones, acceptance checks and operational handover.",
-  "date": "2026-11-21",
-  "publishDate": "2026-11-21",
+  "date": "2026-11-14",
+  "publishDate": "2026-11-14",
   "updated": "2026-11-21",
   "author": "khushal-sehrawat",
   "tags": [

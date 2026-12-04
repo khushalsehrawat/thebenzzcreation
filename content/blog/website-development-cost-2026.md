@@ -2,8 +2,8 @@
 {
   "title": "Website Development Cost in India: Scope Guide 2026",
   "description": "Plan website costs in India with a scope checklist covering content, design, integrations, migration, testing, hosting and ongoing maintenance responsibilities.",
-  "date": "2026-11-21",
-  "publishDate": "2026-11-21",
+  "date": "2026-11-16",
+  "publishDate": "2026-11-16",
   "updated": "2026-11-27",
   "author": "khushal-sehrawat",
   "tags": [
