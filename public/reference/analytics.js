@@ -9,6 +9,9 @@
   const id = /^G-[A-Z0-9]{4,20}$/.test(config.measurementId || "")
     ? config.measurementId
     : "";
+  const gtmId = /^GTM-[A-Z0-9]{4,10}$/.test(config.gtmContainerId || "")
+    ? config.gtmContainerId
+    : "";
   const key = "benzz_analytics_consent_v1";
   let choice = "unknown",
     loaded = false,
@@ -78,6 +81,15 @@
       script.dataset.consent = "analytics";
       document.head.prepend(script);
       }
+    }
+    // Tag Manager holds Microsoft Clarity only; it loads after consent, never before.
+    if (gtmId && !document.querySelector("script[data-gtm-container]")) {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      const gtm = document.createElement("script");
+      gtm.async = true;
+      gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(gtmId);
+      gtm.dataset.gtmContainer = gtmId;
+      document.head.append(gtm);
     }
     if (!pageViewSent) {
       pageViewSent = true;

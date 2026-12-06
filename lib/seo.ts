@@ -48,6 +48,8 @@ export function analyticsConfig() {
     site.googleTagId;
   return {
     measurementId: /^G-[A-Z0-9]{4,20}$/.test(candidate) ? candidate : "",
+    // Tag Manager container (Microsoft Clarity only). Loaded after analytics consent.
+    gtmContainerId: /^G-[A-Z0-9]{4,20}$/.test(candidate) ? "GTM-PGV57RK3" : "",
     consentVersion: 1,
   };
 }
