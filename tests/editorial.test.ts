@@ -60,7 +60,7 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     }
     assert.match(html, /loading="eager" decoding="async" fetchpriority="high"/);
     assert.match(html, /aria-label="On this page"/);
-    assert.equal((html.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js/g) || []).length, 1);
+    assert.equal((html.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-/g) || []).length, 1);
   }
 });
 

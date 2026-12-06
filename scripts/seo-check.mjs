@@ -497,7 +497,7 @@ try {
             );
           await qaPage.locator('[name="consent"]').check();
         };
-        assert.ok(googleRequests.length > 0 && googleRequests.every(url => url.includes("/gtm.js?")), "Only the owner-requested loader before analytics consent");
+        assert.ok(googleRequests.length > 0 && googleRequests.every(url => url.includes("/gtag/js?")), "Only the owner-requested loader before analytics consent");
         await fill();
         await qaPage.locator('#f [type="submit"]').click();
         await qaPage.waitForFunction(
@@ -506,7 +506,7 @@ try {
         assert.equal((await leads()).length, 0);
         await qaPage.locator('[data-choice="denied"]').click();
         await qaPage.reload({ waitUntil: "networkidle" });
-        assert.ok(googleRequests.length > 0 && googleRequests.every(url => url.includes("/gtm.js?")), "Only the owner-requested loader before analytics consent");
+        assert.ok(googleRequests.length > 0 && googleRequests.every(url => url.includes("/gtag/js?")), "Only the owner-requested loader before analytics consent");
         assert.equal(
           await qaPage.locator(".analytics-panel").isVisible(),
           false,
@@ -514,7 +514,7 @@ try {
         await qaPage.locator("footer [data-analytics-settings]").click();
         await qaPage.locator('[data-choice="granted"]').click();
         await qaPage.waitForTimeout(200);
-        assert.ok(googleRequests.every(url => url.includes("/gtm.js?id=G-Q9JRF078F9")), "Reuse the single owner loader per document");
+        assert.ok(googleRequests.every(url => url.includes("/gtag/js?id=G-Q9JRF078F9") || url.includes("/gtm.js?id=GTM-PGV57RK3")), "Only GA4 and the consent-controlled GTM container");
         assert.equal(await qaPage.locator("script[data-google-tag]").count(), 1);
         assert.ok(await qaPage.evaluate(() => window.dataLayer.some(args => args[0] === "config" && args[1] === "G-TEST12345")));
         assert.ok(googleRequests.some((url) => url.includes("G-Q9JRF078F9")));

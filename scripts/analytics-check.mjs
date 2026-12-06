@@ -61,12 +61,20 @@ try {
   assert.deepEqual(clarityRequests, [], "Clarity must not load directly before consent");
   assert.ok(await page.locator('[data-choice="granted"]').isVisible());
   assert.equal(await page.locator("script[data-gtm-container]").count(), 0);
+  const googleTag = new URL(await page.locator("script[data-google-tag]").getAttribute("src"));
+  assert.equal(googleTag.pathname, "/gtag/js");
+  assert.match(googleTag.searchParams.get("id"), /^G-[A-Z0-9]{4,20}$/);
+  assert.equal(await page.locator('script[src*="gtm.js?id=G-"]').count(), 0);
   await contactClicks();
   await submit("Web development");
   assert.deepEqual(await events(), [], "No contact or lead events before analytics consent");
 
   await page.locator('[data-choice="granted"]').click();
   assert.equal(await page.locator('script[data-gtm-container="GTM-PGV57RK3"]').count(), 1);
+  const container = new URL(await page.locator("script[data-gtm-container]").getAttribute("src"));
+  assert.equal(container.pathname, "/gtm.js");
+  assert.equal(container.searchParams.get("id"), "GTM-PGV57RK3");
+  assert.equal(await page.locator('script[src*="/gtag/js?"]').count(), 1);
   await contactClicks();
   assert.equal((await events()).filter(item => item[1] === "call_click").length, 1);
   assert.equal((await events()).filter(item => item[1] === "whatsapp_click").length, 1);
@@ -94,6 +102,14 @@ try {
   assert.deepEqual(await events(), before, "Consent withdrawal suppresses contact and lead events");
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("script[data-gtm-container]").count(), 0);
+  // Exercise the client fallback when the server-rendered Google loader is absent.
+  await page.locator("script[data-google-tag]").evaluate(script => script.remove());
+  await page.locator("footer [data-analytics-settings]").click();
+  await page.locator('[data-choice="granted"]').click();
+  const fallback = new URL(await page.locator('script[data-consent="analytics"]').getAttribute("src"));
+  assert.equal(fallback.pathname, "/gtag/js");
+  assert.match(fallback.searchParams.get("id"), /^G-[A-Z0-9]{4,20}$/);
+  assert.equal(await page.locator('script[src*="/gtag/js?"]').count(), 1);
   assert.deepEqual(errors, []);
   console.log("PASS consent, withdrawal, call/WhatsApp clicks, validated enquiries, failed delivery, brand enquiries and lead data privacy; all external traffic mocked.");
 } finally {

@@ -225,7 +225,7 @@ export function renderHead(
     process.env.GOOGLE_SITE_VERIFICATION ??
     "8MsySZqeSGdkv-ve9SoSqPVqLD5NZ5vmL2MfO2t8LVI";
   const tagId = analyticsConfig().measurementId;
-  const googleTag = tagId ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tagId)}" data-google-tag></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());</script>` : "";
+  const googleTag = tagId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}" data-google-tag></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());</script>` : "";
   return `${googleTag}<script type="application/json" id="site-analytics-config">${safeJson(analyticsConfig())}</script><script defer src="/reference/analytics.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${preload}<title>${escapeHtml(page.title)}</title><meta name="description" content="${escapeHtml(page.description)}">

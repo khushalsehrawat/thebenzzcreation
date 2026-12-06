@@ -29,7 +29,7 @@ async function main() {
       assert.equal(response?.status(), 200, path);
       await page.evaluate(() => document.fonts.ready);
       if (await page.locator('.analytics-panel:not([hidden])').count()) {
-        assert.ok(googleRequests.every(url => url.includes("/gtm.js?")));
+        assert.ok(googleRequests.every(url => url.includes("/gtag/js?")));
         await page.locator('[data-choice="denied"]').click();
       }
       assert.equal(await page.locator("h1").count(), 1);
@@ -83,7 +83,7 @@ async function main() {
     await page.waitForFunction(() => document.querySelector("[data-copy-status]")?.textContent === "Link copied.");
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), SITE_ORIGIN + "/blog/website-development-cost-2026");
     report.checks.push("TOC anchor, keyboard FAQ and canonical clipboard link");
-    assert.ok(googleRequests.every(url => url.includes("/gtm.js?")), "Only the Google loader before consent");
+    assert.ok(googleRequests.every(url => url.includes("/gtag/js?")), "Only the Google loader before consent");
     // Test consent with intercepted QA IDs, independent of production configuration.
     await context.route(base + "/blog/website-development-cost-2026", async route => {
       const response = await route.fetch();
@@ -95,7 +95,7 @@ async function main() {
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="granted"]').click();
     await page.waitForFunction(() => document.querySelectorAll('script[src*="googletagmanager.com"]').length === 2);
-    assert.equal(await page.locator('script[src*="gtm.js?id=G-QATEST1234"]').count(), 1);
+    assert.equal(await page.locator('script[src*="gtag/js?id=G-QATEST1234"]').count(), 1);
     await page.locator("footer [data-analytics-settings]").click();
     await page.locator('[data-choice="denied"]').click();
     await page.reload({ waitUntil: "networkidle" });
