@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "test:browser": "node scripts/browser-check.mjs",
+    "test:analytics": "node scripts/analytics-check.mjs",
     "assets:seo": "tsx scripts/generate-seo-assets.tsx",
     "sitemap:sync": "tsx scripts/sync-blog-sitemap.ts",
     "prebuild": "npm run content:check && npm run assets:seo && npm run discovery:generate && npm run schema:check && npm run seo:check && npm run assets:minify",

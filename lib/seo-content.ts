@@ -37,7 +37,7 @@ export const services: Service[] = [
   {
     slug: "website-development",
     name: "Website Development",
-    title: "Website Development for Businesses | TheBenzzCreations",
+    title: "Custom Website Development Services | TheBenzzCreations",
     description:
       "Custom websites for India, the US, UK, UAE and Canada. Plan responsive websites and web apps with accessible design, technical SEO and clear enquiry journeys.",
     eyebrow: "Custom websites / Worldwide collaboration",
@@ -87,7 +87,7 @@ export const services: Service[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
-    title: "Android & iOS App Development | TheBenzzCreations",
+    title: "Android & iOS App Development Services | TheBenzzCreations",
     description:
       "Android, iOS and React Native app development for India, the US, UK, UAE and Canada. Plan mobile experiences, backend integrations and release requirements.",
     eyebrow: "Android & iOS / Product development",
@@ -137,7 +137,7 @@ export const services: Service[] = [
   {
     slug: "custom-software-development",
     name: "Custom Software Development",
-    title: "Custom Software, Dashboards & Portals | TheBenzzCreations",
+    title: "Custom Software Development Services | TheBenzzCreations",
     description:
       "Custom software for teams in India, the US, UK, UAE and Canada. Plan portals, dashboards and backend systems around your business workflows and integrations.",
     eyebrow: "Business software / Connected operations",
@@ -195,7 +195,7 @@ export const services: Service[] = [
   {
     slug: "ai-integration-automation",
     name: "AI Integration and Automation",
-    title: "AI Integration & Workflow Automation | TheBenzzCreations",
+    title: "AI Integration & Automation Services | TheBenzzCreations",
     description:
       "AI integration and workflow automation for India, the US, UK, UAE and Canada. Connect assistants, document processing and business tools with human review.",
     eyebrow: "Existing models / Practical workflows",
@@ -250,7 +250,7 @@ export const services: Service[] = [
   {
     slug: "ecommerce-development",
     name: "E-Commerce Development",
-    title: "E-commerce Stores & Integrations | TheBenzzCreations",
+    title: "E-commerce Website Development | TheBenzzCreations",
     description:
       "E-commerce website and app development for India, the US, UK, UAE and Canada. Plan product catalogues, checkout, payment integration and order workflows.",
     eyebrow: "Storefront to fulfilment / Connected commerce",
@@ -299,7 +299,7 @@ export const services: Service[] = [
   {
     slug: "ui-ux-design",
     name: "UI/UX Design",
-    title: "UI/UX Design for Websites & Products | TheBenzzCreations",
+    title: "Website & App UI/UX Design Services | TheBenzzCreations",
     description:
       "UI/UX design for teams in India, the US, UK, UAE and Canada. Clear website and app journeys, wireframes, prototypes and interfaces ready for development.",
     eyebrow: "User journeys / Interface systems",
@@ -356,7 +356,7 @@ export const services: Service[] = [
   {
     slug: "digital-marketing",
     name: "Digital Marketing",
-    title: "Technical SEO & Digital Marketing | TheBenzzCreations",
+    title: "SEO & Digital Marketing Services | TheBenzzCreations",
     description:
       "Digital marketing for India, the US, UK, UAE and Canada: technical SEO, landing pages, campaign creatives and consent-aware measurement around your goals.",
     eyebrow: "Search, content & measurement / Agreed scope",
@@ -483,7 +483,7 @@ export const projects = [
 for (const service of services) service.faq.push(...(serviceFaqs[service.slug] || []));
 export const brandService: Service = {
   ...services.find(service => service.slug === "ui-ux-design")!,
-  slug: "brand-identity", name: "Brand Identity", title: "Brand Identity & Visual Design | TheBenzzCreations",
+  slug: "brand-identity", name: "Brand Identity", title: "Brand Identity & Logo Design Services | TheBenzzCreations",
   description: "Explore brand identity design for businesses: logo usage, colour, typography and reusable assets, with the studio's own visual identity as a real sample.",
   eyebrow: "Brand identity / Clear visual foundations",
   intro: "Give your business a consistent visual language across its website, documents and digital products. Start with audience, positioning and practical uses before choosing visual directions.",

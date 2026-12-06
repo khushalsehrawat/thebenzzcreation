@@ -178,6 +178,7 @@
     "ai-automation",
     "ecommerce",
     "ui-ux-design",
+    "brand-identity",
     "seo-support",
   ]);
   addEventListener("benzz:lead-confirmed", (event) => {
