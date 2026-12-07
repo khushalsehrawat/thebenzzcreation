@@ -69,7 +69,7 @@ test("build guardrails reject noindex/noncanonical sitemap entries, duplicate me
 
 test("visible identity, international budget bands, category navigation and optional trust fields are consistent", async () => {
   const home = await renderHome();
-  assert.match(home, /<h1 class="h2s fi">Websites, apps &amp; software for growing businesses<\/h1>/);
+  assert.match(home, /<h1 class="h2s fi">Websites, apps and custom software for businesses in India and worldwide<\/h1>/);
   assert.ok(!/Demo data/.test(home), "homepage must not show demo counters");
   assert.match(home, /Concept demos, not client projects/);
   assert.match(home, /Khushal Sehrawat/);

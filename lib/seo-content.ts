@@ -17,6 +17,7 @@ export type Service = {
   slug: string;
   name: string;
   title: string;
+  h1: string;
   description: string;
   eyebrow: string;
   intro: string;
@@ -37,9 +38,9 @@ export const services: Service[] = [
   {
     slug: "website-development",
     name: "Website Development",
-    title: "Custom Website Development Services | TheBenzzCreations",
-    description:
-      "Custom websites for India, the US, UK, UAE and Canada. Plan responsive websites and web apps with accessible design, technical SEO and clear enquiry journeys.",
+    title: "Website Development Company in India | TheBenzzCreations",
+    h1: "Website development for businesses in India, the US, UK and UAE",
+    description: "Website development for businesses in India, the US, UK, UAE, Canada and Europe. Plan a custom site with clear content, responsive design and integrations.",
     eyebrow: "Custom websites / Worldwide collaboration",
     intro:
       "A business website should explain your offer, earn attention and make the next step obvious. We design and develop custom websites for businesses worldwide, with a focus on India, the United States, United Kingdom, United Arab Emirates and Canada.",
@@ -87,9 +88,9 @@ export const services: Service[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
-    title: "Android & iOS App Development Services | TheBenzzCreations",
-    description:
-      "Android, iOS and React Native app development for India, the US, UK, UAE and Canada. Plan mobile experiences, backend integrations and release requirements.",
+    title: "Mobile App Development Company in India | TheBenzzCreations",
+    h1: "Mobile app development for businesses in India and worldwide",
+    description: "Mobile app development for businesses in India, the US, UK, UAE, Canada and Europe. Plan Android and iOS apps, backend connections and release requirements.",
     eyebrow: "Android & iOS / Product development",
     intro:
       "Build a mobile experience around a task your customers actually return for. We scope Android, iOS and cross-platform applications for teams worldwide, with remote collaboration across India, the US, UK, UAE and Canada.",
@@ -137,9 +138,9 @@ export const services: Service[] = [
   {
     slug: "custom-software-development",
     name: "Custom Software Development",
-    title: "Custom Software Development Services | TheBenzzCreations",
-    description:
-      "Custom software for teams in India, the US, UK, UAE and Canada. Plan portals, dashboards and backend systems around your business workflows and integrations.",
+    title: "Custom Software Development Company in India",
+    h1: "Custom software development for your business workflows",
+    description: "Custom software development for businesses in India, the US, UK, UAE, Canada and Europe. Plan dashboards, customer portals and tools around your workflows.",
     eyebrow: "Business software / Connected operations",
     intro:
       "When spreadsheets and disconnected tools create extra work, custom software can bring the process together. We develop business systems for international teams around their roles, information and everyday tasks.",
@@ -195,9 +196,9 @@ export const services: Service[] = [
   {
     slug: "ai-integration-automation",
     name: "AI Integration and Automation",
-    title: "AI Integration & Automation Services | TheBenzzCreations",
-    description:
-      "AI integration and workflow automation for India, the US, UK, UAE and Canada. Connect assistants, document processing and business tools with human review.",
+    title: "AI Automation Services for Small Businesses",
+    h1: "AI automation for small businesses in India and worldwide",
+    description: "AI automation services for small businesses in India, the US, UK, UAE, Canada and Europe. Scope repetitive tasks, data connections and human review.",
     eyebrow: "Existing models / Practical workflows",
     intro:
       "AI is useful when it solves a defined task inside a working process. We integrate existing models and services into business software, websites and workflows, with clear controls and human review where needed.",
@@ -250,9 +251,9 @@ export const services: Service[] = [
   {
     slug: "ecommerce-development",
     name: "E-Commerce Development",
-    title: "E-commerce Website Development | TheBenzzCreations",
-    description:
-      "E-commerce website and app development for India, the US, UK, UAE and Canada. Plan product catalogues, checkout, payment integration and order workflows.",
+    title: "E-Commerce Website Development in India | TheBenzzCreations",
+    h1: "E-commerce website development for businesses selling online",
+    description: "E-commerce website development for businesses in India, the US, UK, UAE, Canada and Europe. Plan product pages, checkout and connections to your store tools.",
     eyebrow: "Storefront to fulfilment / Connected commerce",
     intro:
       "An online store needs to work for the person placing an order and the team fulfilling it. We design and develop e-commerce websites and apps for businesses worldwide, planning around their target market, currency and fulfilment needs.",
@@ -299,9 +300,9 @@ export const services: Service[] = [
   {
     slug: "ui-ux-design",
     name: "UI/UX Design",
-    title: "Website & App UI/UX Design Services | TheBenzzCreations",
-    description:
-      "UI/UX design for teams in India, the US, UK, UAE and Canada. Clear website and app journeys, wireframes, prototypes and interfaces ready for development.",
+    title: "UI/UX Design Studio for Apps and Websites",
+    h1: "UI/UX design for apps and websites your customers can use",
+    description: "UI/UX design for apps and websites serving India, the US, UK, UAE, Canada and Europe. Plan user journeys, wireframes and interfaces around customer needs.",
     eyebrow: "User journeys / Interface systems",
     intro:
       "Good interface design helps people understand what they can do and complete the task in front of them. We design website, mobile and software experiences for international audiences, connecting user needs with practical development.",
@@ -356,9 +357,9 @@ export const services: Service[] = [
   {
     slug: "digital-marketing",
     name: "Digital Marketing",
-    title: "SEO & Digital Marketing Services | TheBenzzCreations",
-    description:
-      "Digital marketing for India, the US, UK, UAE and Canada: technical SEO, landing pages, campaign creatives and consent-aware measurement around your goals.",
+    title: "Technical SEO and Digital Marketing Services",
+    h1: "Technical SEO and digital marketing for your business website",
+    description: "Technical SEO and digital marketing services for India, the US, UK, UAE, Canada and Europe. Review site structure, search content and measurement needs.",
     eyebrow: "Search, content & measurement / Agreed scope",
     intro:
       "A useful marketing plan connects your offer, content and enquiry journey. We support businesses worldwide with search foundations, landing pages, creative assets and practical measurement tailored to the audiences they want to reach.",
@@ -483,8 +484,9 @@ export const projects = [
 for (const service of services) service.faq.push(...(serviceFaqs[service.slug] || []));
 export const brandService: Service = {
   ...services.find(service => service.slug === "ui-ux-design")!,
-  slug: "brand-identity", name: "Brand Identity", title: "Brand Identity & Logo Design Services | TheBenzzCreations",
-  description: "Explore brand identity design for businesses: logo usage, colour, typography and reusable assets, with the studio's own visual identity as a real sample.",
+  slug: "brand-identity", name: "Brand Identity", title: "Brand Identity Design Studio, New Delhi | TheBenzzCreations",
+    h1: "Brand identity design from New Delhi for businesses worldwide",
+    description: "Brand identity design from New Delhi for businesses in India, the US, UK, UAE, Canada and Europe. Plan logos, colours, typography and reusable brand assets.",
   eyebrow: "Brand identity / Clear visual foundations",
   intro: "Give your business a consistent visual language across its website, documents and digital products. Start with audience, positioning and practical uses before choosing visual directions.",
   paragraphs: ["Brand identity work can define logo use, colour, typography and reusable graphic elements. Specify which applications matter first: a website header, business document, social asset or product interface.", "Review directions against real content and sizes. Check readability, contrast and whether the mark remains recognizable in a small navigation bar or a single-colour application.", "Agree source-file formats, font licences, approved variations and usage notes at handover. The sample below is this studio's existing identity; it is not a separate client case study."],
@@ -550,9 +552,10 @@ export const corePages = [
   {
     path: "/",
     key: "home",
-    title: "Custom Software, App & Website Studio | TheBenzzCreations",
+    title: "Website, App and Software Studio in New Delhi",
+    h1: "Websites, apps and custom software for businesses in India and worldwide",
     description:
-      "New Delhi studio building websites, mobile apps, custom software and AI automation for businesses in India, the US, UK, UAE and Canada. Get a scoped quote.",
+      "New Delhi studio building websites, mobile apps and custom software for India, the US, UK, UAE, Canada and Europe. Discuss your project scope and next steps.",
   },
   {
     path: "/services",
