@@ -1,7 +1,7 @@
 ---
 {
-  "title": "What Is Workflow Automation? A Practical Starting Guide",
-  "description": "Learn where workflow automation helps, how to map triggers and approvals, and how to choose a pilot with clear owners, exception handling and acceptance checks.",
+  "title": "Workflow Automation: What It Is and Where to Start",
+  "description": "What is workflow automation and where should a business start? Map triggers and approvals, then pick a pilot with clear owners and exception handling.",
   "date": "2026-11-17",
   "publishDate": "2026-11-17",
   "updated": "2026-11-21",

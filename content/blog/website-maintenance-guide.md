@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Website Maintenance: Checklist, Costs & What Is Included",
-  "description": "A practical website maintenance checklist covering updates, backups, forms, security and SEO, plus how to compare costs and support plans.",
+  "title": "Website Maintenance: What Is Included, Checklist and Cost",
+  "description": "What does website maintenance include? A practical checklist for updates, backups, forms, security and SEO, plus how to compare support plans and costs.",
   "date": "2026-11-17",
   "publishDate": "2026-11-17",
   "updated": "2026-12-05",

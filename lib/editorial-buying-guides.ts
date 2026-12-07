@@ -129,8 +129,8 @@ const guides: Guide[] = [
   },
   {
     slug: "custom-erp-software-companies-comparison",
-    title: "Custom ERP Providers: Platforms vs Bespoke Development",
-    description: "Compare Odoo, ERPNext, Dynamics 365 partner implementations and bespoke ERP development by workflow fit, migration, local needs and maintenance.",
+    title: "Bespoke ERP Development vs Odoo and ERPNext: How to Choose",
+    description: "Bespoke ERP development compared with Odoo, ERPNext and Dynamics 365 partners: workflow fit, data migration, local needs and long-term maintenance.",
     h1: "Which companies build custom ERP software for international businesses, and how do their offerings compare?",
     intro: "Custom ERP can mean adapting an existing business platform or building a new operational system. These are different purchases with different ownership and upgrade responsibilities.",
     answer: "Odoo, Frappe's ERPNext ecosystem and Microsoft Dynamics 365 implementation partners provide routes to tailored ERP systems. Engineering firms such as EPAM can also be evaluated for bespoke enterprise software and integration work. Compare platform extension with a new build using workflow fit, country requirements, migration effort, upgrade ownership and long-term support; a platform vendor is not necessarily the team implementing your project.",
@@ -349,8 +349,8 @@ const guides: Guide[] = [
   },
   {
     slug: "ecommerce-development-companies-custom-workflows",
-    title: "E-Commerce Development Companies for Custom Workflows",
-    description: "Choose an e-commerce development company by checkout, inventory, ERP integration, fulfilment, peak-load testing and ownership requirements before hiring.",
+    title: "Custom E-Commerce Development Company: How to Choose",
+    description: "How to choose a custom e-commerce development company: checkout, inventory, ERP integration, fulfilment, peak-load testing and who owns the code.",
     h1: "Which e-commerce development companies build scalable online stores with custom business workflows?",
     intro: "A scalable store must handle orders correctly while the business grows. Evaluate the operations behind the storefront as carefully as the shopping experience.",
     answer: "Netguru and EPAM publish commerce or product-engineering services, and Shopify's partner directory lists store-development specialists. Choose using your inventory, checkout, fulfilment and ERP requirements, then verify relevant delivery evidence and load-test results. Scalability is a property to test in the proposed architecture, not a promise established by an agency name.",
@@ -378,8 +378,8 @@ const guides: Guide[] = [
   },
   {
     slug: "ui-ux-design-agencies-apps-ecommerce",
-    title: "UI/UX Design Agencies for Apps and E-Commerce: Guide",
-    description: "Compare UI/UX design partners by research, checkout and app journeys, accessibility, reusable components, usability testing and engineering handover.",
+    title: "Best UI/UX Agencies for Apps and E-Commerce: How to Choose",
+    description: "How to choose a UI/UX or e-commerce UX agency: compare research, checkout and app journeys, accessibility, usability testing and developer handover.",
     h1: "Which UI/UX design agencies are best for customer-facing apps and e-commerce platforms?",
     intro: "The best design partner for your product should improve a real customer journey and leave the engineering team with clear, implementable decisions.",
     answer: "Netguru and Work & Co publish UX or digital product design capabilities. Evaluate the fit using relevant customer journeys, research methods, accessibility, usability testing and design-to-engineering collaboration. Attractive portfolios alone do not establish improved conversion or customer satisfaction; request evidence and define what will be measured.",
