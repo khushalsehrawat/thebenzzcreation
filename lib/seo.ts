@@ -9,13 +9,14 @@ import { archivesFor, PAGE_SIZE } from "./blog-archives";
 import { entityContent } from "./entity-content";
 import { serviceAnswers } from "./answer-content";
 import { jsonLdMarkup } from "../src/components/JsonLd";
+import { lastContentChange } from "./page-dates";
+import { hasConfirmedValue, relatedCaseStudy, serviceStartingBudget } from "./pricing";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { BRAND_ALTERNATE_NAMES, BRAND_DESCRIPTION, STUDIO_SUMMARY, faqs, insights, scheduledArticleSlugs } from "./resources";
+import { BRAND_ALTERNATE_NAMES, BRAND_DESCRIPTION, DEFAULT_AUTHOR, STUDIO_SUMMARY, faqs, insights, scheduledArticleSlugs } from "./resources";
 import { renderEditorialArticle, renderEditorialIndex } from "./editorial-view";
 import {
   BUSINESS,
-  PRIMARY_MARKETS,
   SITE_ORIGIN,
   corePages,
   homepageFaqs,
@@ -34,6 +35,7 @@ export const escapeHtml = (value: string) =>
         character
       ]!,
   );
+const AREA_SERVED_CODES = ["IN", "US", "GB", "AE", "CA"] as const;
 export const absoluteUrl = (pathname: string) => `${SITE_ORIGIN}${pathname}`;
 const safeJson = (value: unknown) =>
   JSON.stringify(value).replace(/</g, "\\u003c");
@@ -62,15 +64,17 @@ export function schemaFor(
   const organizationId = `${SITE_ORIGIN}/#organization`,
     websiteId = `${SITE_ORIGIN}/#website`;
   const url = absoluteUrl(page.path);
+  const founderPerson = publishedAuthors().find(author => author.slug === DEFAULT_AUTHOR);
+  const personId = founderPerson ? `${SITE_ORIGIN}/authors/${founderPerson.slug}#person` : undefined;
   const organization = {
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     "@id": organizationId,
     name: BUSINESS.name,
     alternateName: BRAND_ALTERNATE_NAMES,
     description: BRAND_DESCRIPTION,
     url: `${SITE_ORIGIN}/`,
     email: BUSINESS.email,
-    telephone: BUSINESS.telephone,
+    telephone: BUSINESS.telephone.replace(/^\+91(\d{10})$/, "+91-$1"),
     ...(BUSINESS.sameAs.length ? { sameAs: BUSINESS.sameAs } : {}),
     logo: {
       "@type": "ImageObject",
@@ -81,12 +85,9 @@ export function schemaFor(
     address: Object.fromEntries(Object.entries(BUSINESS.address).filter(([, value]) => value)),
     image: `${SITE_ORIGIN}/social/home.jpg`,
     knowsAbout: [...new Set([...BUSINESS.knowsAbout, ...allServices.map(item => item.name)])],
-    ...(BUSINESS.founder ? { founder: { "@type": "Person", name: BUSINESS.founder.name, jobTitle: BUSINESS.founder.role, ...(BUSINESS.founder.url ? { "@id": `${SITE_ORIGIN}${BUSINESS.founder.url}#person`, url: `${SITE_ORIGIN}${BUSINESS.founder.url}` } : {}), ...(BUSINESS.founder.linkedin ? { sameAs: [BUSINESS.founder.linkedin] } : {}) } } : {}),
-    areaServed: [
-      { "@type": "Place", name: "Worldwide" },
-      ...PRIMARY_MARKETS.map((name) => ({ "@type": "Country", name })),
-      ...BUSINESS.servedCities.map(name => ({ "@type": "City", name })),
-    ],
+    ...(personId ? { founder: { "@id": personId } } : {}),
+    // ISO 3166-1 codes for India, United States, United Kingdom, UAE and Canada (PRIMARY_MARKETS).
+    areaServed: [...AREA_SERVED_CODES],
   };
   const serviceNode = (item: Service) => ({
     "@type": "Service",
@@ -102,7 +103,6 @@ export function schemaFor(
     "@context": "https://schema.org",
     "@graph": [
       organization,
-      ...(page.path === "/" ? [{ ...organization, "@type": "ProfessionalService", "@id": `${SITE_ORIGIN}/#professional-service`, parentOrganization: { "@id": organizationId } }] : []),
       {
         "@type": "WebSite",
         "@id": websiteId,
@@ -113,7 +113,7 @@ export function schemaFor(
         inLanguage: "en-IN",
       },
       {
-        "@type": page.path === "/about" ? "AboutPage" : page.path === "/contact" ? "ContactPage" : "WebPage",
+        "@type": page.path === "/about" ? "AboutPage" : page.path === "/contact" ? "ContactPage" : page.path.startsWith("/authors/") ? "ProfilePage" : "WebPage",
         "@id": `${url}#webpage`,
         url,
         name: page.title,
@@ -121,6 +121,7 @@ export function schemaFor(
         inLanguage: "en-IN",
         isPartOf: { "@id": websiteId },
         about: { "@id": service ? `${url}#service` : organizationId },
+        ...(page.path.startsWith("/authors/") ? { mainEntity: { "@id": `${url}#person` } } : {}),
         breadcrumb: { "@id": `${url}#breadcrumb` },
         primaryImageOfPage: {
           "@type": "ImageObject",
@@ -144,7 +145,8 @@ export function schemaFor(
         : ["/", "/services"].includes(page.path)
           ? allServices.map(serviceNode)
           : []),
-      ...publishedAuthors().filter(author => page.path === `/authors/${author.slug}` || insights.some(article => page.path === `/blog/${article.slug}` && article.author === author.slug)).map(author => ({
+      // Every published author is emitted site-wide so founder/author references always resolve.
+      ...publishedAuthors().map(author => ({
         "@type": "Person", "@id": `${SITE_ORIGIN}/authors/${author.slug}#person`,
         name: author.name, jobTitle: author.role, description: author.bio,
         url: `${SITE_ORIGIN}/authors/${author.slug}`,
@@ -152,7 +154,7 @@ export function schemaFor(
         worksFor: { "@id": organizationId },
       })),
       ...insights.filter((item) => page.path === `/blog/${item.slug}`).map((item) => ({
-        "@type": "Article", "@id": `${url}#article`, headline: item.h1,
+        "@type": "BlogPosting", "@id": `${url}#article`, headline: item.h1,
         description: item.description, datePublished: item.published, dateModified: item.updated,
         mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": organizationId },
         author: { "@id": findAuthor(item.author) ? `${SITE_ORIGIN}/authors/${findAuthor(item.author)!.slug}#person` : organizationId },
@@ -251,14 +253,20 @@ const readTemplate = () =>
       .replace('<a class="btn" href="#contact" data-svc="">Book a strategy call</a>', site.bookingUrl ? `<a class="btn" href="${escapeHtml(site.bookingUrl)}" target="_blank" rel="noopener noreferrer">Book a strategy call</a>` : '<a class="btn" href="#contact" data-svc="">Book a strategy call</a>')
       .replace('<form id="f"', `<form id="f" data-contact-email="${escapeHtml(site.email)}"`)
       .replace('<a href="#faq">FAQ</a>', '<a href="/blog">Blog</a><a href="#faq">FAQ</a>')
+      .replace('<a href="#services">Services</a>', servicesMenu())
       .replace(/<select name="budget">[\s\S]*?<\/select>/, budgetSelect()),
   );
+
+/** Main-nav Services entry with every service page, so each /services/* URL is linked site-wide. */
+function servicesMenu() {
+  return `<div class="nav-services"><a href="#services">Services</a><div class="nav-sub"><a href="/services">All services</a>${allServices.map(item => `<a href="/services/${item.slug}">${escapeHtml(item.name)}</a>`).join("")}</div></div>`;
+}
 
 export function serviceRows() {
   return services
     .map(
       (item, index) =>
-        `<div class="sr${index === 0 ? " on" : ""}"><h3 class="service-heading"><button class="sh2" aria-expanded="${index === 0}" aria-controls="b${index}"><span>0${index + 1}</span><span class="service-name">${escapeHtml(item.frontendName)}</span></button></h3><div class="sb" id="b${index}"><div><p>${escapeHtml(item.frontendDescription)}</p><ul>${item.frontendBullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><div class="service-actions"><a class="btn k" href="#contact" data-svc="${escapeHtml(item.frontendName)}">Discuss this</a><a class="service-detail-link" href="/services/${item.slug === "ui-ux-design" ? "brand-identity" : item.slug}">Explore ${escapeHtml(item.slug === "ui-ux-design" ? "Brand Identity" : item.name)} <span aria-hidden="true">↗</span></a></div></div></div></div>`,
+        `<div class="sr${index === 0 ? " on" : ""}"><h3 class="service-heading"><button class="sh2" aria-expanded="${index === 0}" aria-controls="b${index}"><span>0${index + 1}</span><span class="service-name">${escapeHtml(item.frontendName)}</span></button></h3><div class="sb" id="b${index}"><div><p>${escapeHtml(item.frontendDescription)}</p><ul>${item.frontendBullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><div class="service-actions"><a class="btn k" href="#contact" data-svc="${escapeHtml(item.frontendName)}">Discuss this</a><a class="service-detail-link" href="/services/${item.slug}">Explore ${escapeHtml(item.name)} <span aria-hidden="true">↗</span></a>${item.slug === "ui-ux-design" ? `<a class="service-detail-link" href="/services/brand-identity">Explore Brand Identity <span aria-hidden="true">↗</span></a>` : ""}</div></div></div></div>`,
     )
     .join("");
 }
@@ -427,6 +435,17 @@ export async function renderServiceIndex() {
   );
 }
 
+const formatDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Reviewer, last-updated date, optional starting budget and the most relevant case study. */
+function serviceTrust(service: Service, path: string) {
+  const reviewer = publishedAuthors().find(author => author.slug === DEFAULT_AUTHOR);
+  const updated = lastContentChange(path);
+  const budget = serviceStartingBudget[service.slug];
+  const study = projects.find(project => project.slug === relatedCaseStudy[service.slug]);
+  return `<section class="wrap seo-content service-trust" aria-label="Page review and related work"><div class="seo-card">${reviewer ? `<p>Reviewed by <a href="/authors/${reviewer.slug}">${escapeHtml(reviewer.name)}</a>, ${escapeHtml(reviewer.role)} &middot; Last updated <time datetime="${updated}">${formatDate(updated)}</time></p>` : ""}${hasConfirmedValue(budget) ? `<p><strong>Typical starting budget:</strong> ${escapeHtml(budget)}. Final quotes follow a scope review.</p>` : ""}${study ? `<p class="mono">Related case study</p><h2><a href="/work/${study.slug}">${escapeHtml(study.name)}</a></h2><p>${escapeHtml(study.description)}</p><a class="seo-text-link" href="/work/${study.slug}">Read the ${escapeHtml(study.name)} case study <span aria-hidden="true">↗</span></a>` : ""}</div></section>`;
+}
+
 function contactBand(service?: Service) {
   const href = service ? `/#service=${service.enquiry}` : "/#contact";
   return `<section class="wrap seo-contact-band"><p class="mono">A clear starting point</p><h2>Tell us what<br>you want to build.</h2><p>Share the business need, the people using the product and any important dates. We can discuss scope, dependencies and the next step.</p><a class="btn" href="${href}">Discuss your project</a></section>`;
@@ -446,7 +465,7 @@ export async function renderService(slug: string) {
       ["Services", "/services"],
       [service.name, page.path],
     ],
-    `<section class="wrap seo-intro"><p class="mono">${escapeHtml(service.eyebrow)}</p><h1>${escapeHtml(service.h1)}</h1><p>${escapeHtml(service.intro)}</p><a class="btn" href="/#service=${service.enquiry}">Discuss ${escapeHtml(service.name)}</a></section><section class="wrap seo-content seo-detail"><div><h2>What we can build.</h2>${service.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}<p><a href="/global-services">Plan international collaboration</a> or <a href="/faq">browse project FAQs</a>.</p><h2>Is this the right fit?</h2><p>${escapeHtml(service.fit)}</p></div><aside class="seo-card"><h2>What the scope can include</h2><ul>${service.deliverables.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><p>Deliverables, integrations, third-party costs, timeline and support are defined in your proposal.</p><a class="seo-text-link" href="/#process">How our process works ↗</a></aside></section>${service.slug === "brand-identity" ? `<section class="wrap seo-content"><h2>Studio identity sample</h2><figure><img src="/brand-mark.png" width="160" height="160" alt="TheBenzzCreations studio brand mark"><figcaption>The studio's own existing brand mark, used on this website. This is a studio identity sample, not a client testimonial.</figcaption></figure></section>` : ""}<section class="wrap seo-content"><h2 class="seo-section-title">Questions about ${escapeHtml(service.name)}.</h2><div class="fq">${service.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}<span class="pl" aria-hidden="true"></span></summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div></section>${service.slug === "ai-integration-automation" && aiDeliveryEvidence ? `<section class="wrap seo-content"><h2>Explore the studio's work</h2><h3>${escapeHtml(aiDeliveryEvidence.title)}</h3><p>${escapeHtml(aiDeliveryEvidence.scope)}</p><h4>Human review</h4><p>${escapeHtml(aiDeliveryEvidence.humanReview)}</p><h4>Observed result</h4><p>${escapeHtml(aiDeliveryEvidence.result)}</p><a href="${escapeHtml(aiDeliveryEvidence.url)}">Open the pilot or working demo</a></section>` : ""}${actualProjects.length ? `<section class="wrap seo-content"><h2 class="seo-section-title">Related published projects.</h2>${projectCards(actualProjects)}</section>` : `<section class="wrap seo-content seo-note"><h2>Explore the studio's work.</h2><p>Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.</p><a class="seo-text-link" href="/work/nsar-workshop">Explore the NSAR Workshop website example</a><p>This example shows website work, rather than evidence of a delivered mobile or AI product.</p><a class="seo-text-link" href="/work">View the published portfolio ↗</a></section>`}<section class="wrap seo-content"><h2 class="seo-section-title">Services that connect.</h2>${serviceCards(services.filter((item) => service.related.includes(item.slug)))}</section>${contactBand(service)}`,
+    `<section class="wrap seo-intro"><p class="mono">${escapeHtml(service.eyebrow)}</p><h1>${escapeHtml(service.h1)}</h1><p>${escapeHtml(service.intro)}</p><a class="btn" href="/#service=${service.enquiry}">Discuss ${escapeHtml(service.name)}</a></section>${serviceTrust(service, page.path)}<section class="wrap seo-content seo-detail"><div><h2>What we can build.</h2>${service.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}<p><a href="/global-services">Plan international collaboration</a> or <a href="/faq">browse project FAQs</a>.</p><h2>Is this the right fit?</h2><p>${escapeHtml(service.fit)}</p></div><aside class="seo-card"><h2>What the scope can include</h2><ul>${service.deliverables.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul><p>Deliverables, integrations, third-party costs, timeline and support are defined in your proposal.</p><a class="seo-text-link" href="/#process">How our process works ↗</a></aside></section>${service.slug === "brand-identity" ? `<section class="wrap seo-content"><h2>Studio identity sample</h2><figure><img src="/brand-mark.png" width="160" height="160" alt="TheBenzzCreations studio brand mark"><figcaption>The studio's own existing brand mark, used on this website. This is a studio identity sample, not a client testimonial.</figcaption></figure></section>` : ""}<section class="wrap seo-content"><h2 class="seo-section-title">Questions about ${escapeHtml(service.name)}.</h2><div class="fq">${service.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}<span class="pl" aria-hidden="true"></span></summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div></section>${service.slug === "ai-integration-automation" && aiDeliveryEvidence ? `<section class="wrap seo-content"><h2>Explore the studio's work</h2><h3>${escapeHtml(aiDeliveryEvidence.title)}</h3><p>${escapeHtml(aiDeliveryEvidence.scope)}</p><h4>Human review</h4><p>${escapeHtml(aiDeliveryEvidence.humanReview)}</p><h4>Observed result</h4><p>${escapeHtml(aiDeliveryEvidence.result)}</p><a href="${escapeHtml(aiDeliveryEvidence.url)}">Open the pilot or working demo</a></section>` : ""}${actualProjects.length ? `<section class="wrap seo-content"><h2 class="seo-section-title">Related published projects.</h2>${projectCards(actualProjects)}</section>` : `<section class="wrap seo-content seo-note"><h2>Explore the studio's work.</h2><p>Our portfolio includes website, app and software development projects. Product concepts on the homepage illustrate possibilities and are not additional client projects.</p><a class="seo-text-link" href="/work/nsar-workshop">Explore the NSAR Workshop website example</a><p>This example shows website work, rather than evidence of a delivered mobile or AI product.</p><a class="seo-text-link" href="/work">View the published portfolio ↗</a></section>`}<section class="wrap seo-content"><h2 class="seo-section-title">Services that connect.</h2>${serviceCards(services.filter((item) => service.related.includes(item.slug)))}</section>${contactBand(service)}`,
     service,
   );
 }

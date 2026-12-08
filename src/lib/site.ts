@@ -20,7 +20,7 @@ export const authors: Author[] = [{
   bio: founderBio,
   experience: "Writes the studio's planning guides from what comes up in real client projects: scoping, platform choices, budgets, releases and support.",
   linkedin: "",
-  sameAs: ["https://github.com/khushalsehrawat"],
+  sameAs: ["https://khushalsehrawat.github.io/", "https://github.com/khushalsehrawat"],
   updated: "2026-11-29",
 }];
 // TODO: Supply an actual AI pilot/demo and its observed result, with permission to publish.
@@ -33,15 +33,15 @@ export const caseStudies: Record<string, CaseStudy> = {
 // Real content-revision ledger. Update only when the page/shared visible content changes.
 // 27 November: archive policy/labels, visible service H1, navigation and footer corrections.
 export const pageModified: Record<string, string> = {
-  "/": "2026-11-29", "/services": "2026-11-29", "/work": "2026-11-29",
+  "/": "2026-12-08", "/services": "2026-12-08", "/work": "2026-11-29",
   "/privacy": "2026-11-29", "/about": "2026-11-29", "/contact": "2026-11-29",
   "/pricing": "2026-11-29", "/terms": "2026-11-29", "/faq": "2026-11-29",
   "/global-services": "2026-11-29",
-  "/services/website-development": "2026-11-29", "/services/mobile-app-development": "2026-11-29",
-  "/services/custom-software-development": "2026-11-29", "/services/ai-integration-automation": "2026-11-29",
-  "/services/ecommerce-development": "2026-11-29", "/services/ui-ux-design": "2026-11-29",
-  "/services/brand-identity": "2026-11-29",
-  "/services/digital-marketing": "2026-11-29",
+  "/services/website-development": "2026-12-08", "/services/mobile-app-development": "2026-12-08",
+  "/services/custom-software-development": "2026-12-08", "/services/ai-integration-automation": "2026-12-08",
+  "/services/ecommerce-development": "2026-12-08", "/services/ui-ux-design": "2026-12-08",
+  "/services/brand-identity": "2026-12-08",
+  "/services/digital-marketing": "2026-12-08",
   "/work/inox": "2026-11-29", "/work/nsar-workshop": "2026-11-29",
   "/work/swiftpdf": "2026-11-29", "/work/therapist-website": "2026-11-29",
 };

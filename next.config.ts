@@ -55,6 +55,18 @@ const nextConfig: NextConfig = {
       { source: "/work.html", destination: "/work", permanent: true },
       { source: "/solutions", destination: "/#build", permanent: true },
 
+      // Blog consolidation (see docs/blog-consolidation.md). REVIEW BEFORE ENABLING:
+      // merge the content and remove the source post first, then uncomment.
+      // ...[
+      //   ["custom-erp-development-cost", "custom-software-development-cost"],
+      //   ["choose-erp-implementation-partner", "custom-erp-software-companies-comparison"],
+      //   ["app-development-agencies-design-engineering-support", "mobile-app-development-companies-worldwide"],
+      //   ["offshore-development-studio-checklist", "choose-software-development-agency"],
+      // ].flatMap(([from, to]) => [
+      //   { source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true },
+      //   { source: `/blog/${from}/index.md`, destination: `/blog/${to}/index.md`, permanent: true },
+      // ]),
+
       ...Object.entries(legacyServices).map(([from, to]) => ({
         source: `/services/${from}`,
         destination: `/services/${to}`,

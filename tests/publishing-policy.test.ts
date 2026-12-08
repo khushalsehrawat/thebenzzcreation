@@ -86,7 +86,7 @@ test("visible identity, international budget bands, category navigation and opti
   assert.ok(!home.includes('id="team-title"'));
   for (const slug of Object.keys(caseStudies)) assert.equal(caseStudyMarkup(slug), "");
   const article = insights[0];
-  const node = (): { author: unknown } => schemaFor(publicPages.find(page => page.path === `/blog/${article.slug}`)!, [["Home", "/"]])["@graph"].find(node => node["@type"] === "Article") as { author: unknown };
+  const node = (): { author: unknown } => schemaFor(publicPages.find(page => page.path === `/blog/${article.slug}`)!, [["Home", "/"]])["@graph"].find(node => node["@type"] === "BlogPosting") as { author: unknown };
   assert.deepEqual(node().author, { "@id": findAuthor(article.author) ? `${SITE_ORIGIN}/authors/${article.author}#person` : SITE_ORIGIN + "/#organization" });
   const original = article.author;
   authors.push({ slug: "qa-author", name: "QA Author", role: "Test fixture", bio: "Test-only biography", sameAs: [], updated: "2026-11-27" });

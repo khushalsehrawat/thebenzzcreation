@@ -38,7 +38,7 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     assert.ok(!html.includes('href="/insights'));
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
     const graph = JSON.parse(html.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
-    const node = graph.find((item: Record<string, unknown>) => item["@type"] === "Article");
+    const node = graph.find((item: Record<string, unknown>) => item["@type"] === "BlogPosting");
     assert.equal(node.headline, article.h1);
     assert.equal(node.datePublished, article.published);
     assert.equal(node.dateModified, article.updated);
@@ -50,7 +50,7 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     assert.doesNotMatch(html, /Last updated|Article updated| Updated <time/);
     const faq = graph.find((item: Record<string, unknown>) => item["@type"] === "FAQPage");
     assert.equal(faq?.mainEntity.length || 0, article.faqs.length);
-    assert.equal(graph.filter((item: Record<string, unknown>) => item["@type"] === "Organization").length, 1);
+    assert.equal(graph.filter((item: Record<string, unknown>) => item["@type"] === "ProfessionalService").length, 1);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(ids.length, new Set(ids).size);
     for (const match of html.matchAll(/<a\b[^>]*href="(#[^"]+|\/[^"?]*)"/g)) {

@@ -33,7 +33,7 @@ test("discovery and schema cover every public page and verified contact details"
   for (const page of publicPages) assert.ok(llmsText().includes(page.path));
   const organization = schemaFor(publicPages[0], [["Home", "/"]])["@graph"][0];
   assert.ok("telephone" in organization && "address" in organization);
-  assert.equal(organization.telephone, BUSINESS.telephone);
+  assert.equal(organization.telephone, "+91-9899788325");
   assert.deepEqual(organization.address, Object.fromEntries(Object.entries(BUSINESS.address).filter(([, value]) => value)));
   for (const pathname of ["/about", "/contact", "/terms", "/pricing"]) assert.match(await renderInformation(pathname), /<h1>/);
   const pricing = await renderInformation("/pricing");

@@ -77,7 +77,7 @@ test("patch articles and verified profiles resolve through the published entity 
     const html = (await renderResource("/blog/" + slug))!;
     assert.ok(html.includes('rel="canonical" href="' + url + '"'));
     const graph = JSON.parse(html.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
-    const article = graph.find((node: Record<string, unknown>) => node["@type"] === "Article");
+    const article = graph.find((node: Record<string, unknown>) => node["@type"] === "BlogPosting");
     const person = graph.find((node: Record<string, unknown>) => node["@id"] === article.author["@id"]);
     assert.equal(person.name, "Khushal Sehrawat");
     assert.ok(person.sameAs.includes("https://github.com/khushalsehrawat"));
@@ -87,7 +87,7 @@ test("patch articles and verified profiles resolve through the published entity 
   const home = await renderHome();
   assert.ok(home.includes('href="https://clutch.co/profile/thebenzzcreations"'));
   const graph = JSON.parse(home.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
-  const organization = graph.find((node: Record<string, unknown>) => node["@type"] === "Organization");
+  const organization = graph.find((node: Record<string, unknown>) => node["@type"] === "ProfessionalService");
   assert.ok(organization.sameAs.includes("https://clutch.co/profile/thebenzzcreations"));
   assert.equal(organization.founder["@id"], SITE_ORIGIN + "/authors/khushal-sehrawat#person");
   assert.doesNotMatch(home, /Demo data|Concept demos/);

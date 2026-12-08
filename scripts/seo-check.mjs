@@ -130,7 +130,7 @@ try {
       const graph = JSON.parse(
         await page.locator('script[type="application/ld+json"]').textContent(),
       )["@graph"];
-      assert.ok(graph.some((node) => node["@type"] === "Organization"));
+      assert.ok(graph.some((node) => node["@type"] === "ProfessionalService"));
       assert.ok(graph.some((node) => node["@type"] === "WebSite"));
       const crumbs = graph.find((node) => node["@type"] === "BreadcrumbList");
       assert.equal(crumbs.itemListElement.at(-1).item, SITE_ORIGIN + item.path);

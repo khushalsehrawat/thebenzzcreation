@@ -12,7 +12,7 @@ test("resources render descriptive HTML, canonical metadata and valid entity ref
     assert.ok(html.includes(`href="${SITE_ORIGIN}${page.path}"`));
     assert.ok(html.includes('href="/contact"'));
     const graph = JSON.parse(html.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
-    assert.equal(graph.filter((node: { "@type": string }) => node["@type"] === "Organization").length, 1);
+    assert.equal(graph.filter((node: { "@type": string }) => node["@type"] === "ProfessionalService").length, 1);
     assert.ok(html.includes('hreflang="x-default"'));
     assert.ok(schemaFor(page, [["Home", "/"], [page.title, page.path]]));
   }
@@ -45,7 +45,7 @@ test("guides have substantial distinct content and factual organization identity
   for (const guide of insights) {
     const page = resourcePages.find((item) => item.path === `/blog/${guide.slug}`)!;
     const graph = schemaFor(page, [["Home", "/"], [guide.h1, page.path]])["@graph"];
-    assert.ok(graph.some((item) => item["@type"] === "Article"));
+    assert.ok(graph.some((item) => item["@type"] === "BlogPosting"));
     assert.ok(guide.sections.map((item) => item[1]).join(" ").length > 1800);
   }
   assert.ok(BRAND_DESCRIPTION.includes("New Delhi"));

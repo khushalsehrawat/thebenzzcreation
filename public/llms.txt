@@ -15,6 +15,13 @@ Phone: +919899788325
 - [E-Commerce Development](https://www.thebenzzcreations.com/services/ecommerce-development): An online store needs to work for the person placing an order and the team fulfilling it. We design and develop e-commerce websites and apps for businesses worldwide, planning around their target market, currency and fulfilment needs.
 - [UI/UX Design](https://www.thebenzzcreations.com/services/ui-ux-design): Good interface design helps people understand what they can do and complete the task in front of them. We design website, mobile and software experiences for international audiences, connecting user needs with practical development.
 - [Digital Marketing](https://www.thebenzzcreations.com/services/digital-marketing): A useful marketing plan connects your offer, content and enquiry journey. We support businesses worldwide with search foundations, landing pages, creative assets and practical measurement tailored to the audiences they want to reach.
+- [Brand Identity](https://www.thebenzzcreations.com/services/brand-identity): Give your business a consistent visual language across its website, documents and digital products. Start with audience, positioning and practical uses before choosing visual directions.
+
+## Work
+- [INOX](https://www.thebenzzcreations.com/work/inox): Complete website, app and software development for INOX Decor, a kitchen hardware and interior fittings brand, with additional applications in progress.
+- [NSAR Workshop](https://www.thebenzzcreations.com/work/nsar-workshop): Explore the NSAR Workshop website: an institutional event interface organising workshop information, applications and a clear route to essential details.
+- [SwiftPDF](https://www.thebenzzcreations.com/work/swiftpdf): Explore SwiftPDF, a PDF utility web interface focused on helping visitors discover editing, conversion and compression tools through clear navigation.
+- [Therapist Website](https://www.thebenzzcreations.com/work/therapist-website): Explore a therapist service website interface designed around clear service information, a calm visual hierarchy and an accessible first enquiry journey.
 
 ## Key pages
 - [About](https://www.thebenzzcreations.com/about)

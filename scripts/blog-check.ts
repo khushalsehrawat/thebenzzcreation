@@ -38,7 +38,7 @@ async function main() {
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), SITE_ORIGIN + path);
       assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), meta.description);
       const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)["@graph"];
-      assert.ok(graph.some((node: Record<string, unknown>) => node["@type"] === (path === "/blog" ? "Blog" : path.startsWith("/blog/page/") ? "WebPage" : "Article")));
+      assert.ok(graph.some((node: Record<string, unknown>) => node["@type"] === (path === "/blog" ? "Blog" : path.startsWith("/blog/page/") ? "WebPage" : "BlogPosting")));
       for (const width of [390, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} overflow at ${width}px`);

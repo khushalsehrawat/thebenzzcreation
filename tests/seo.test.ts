@@ -114,7 +114,7 @@ test("structured data describes the actual business and avoids fabricated review
   );
   const types = schema["@graph"].map((node) => node["@type"]);
   for (const type of [
-    "Organization",
+    "ProfessionalService",
     "WebSite",
     "WebPage",
     "Service",
