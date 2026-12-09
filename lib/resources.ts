@@ -6,11 +6,43 @@ import { archivesFor, archiveMetadata } from "./blog-archives";
 import { loadArticles } from "./content-loader";
 import { flagshipArticles } from "./editorial";
 import { buyingGuides } from "./editorial-buying-guides";
+import { fastDeliveryGuide } from "./fast-delivery-guide";
 import type { EditorialArticle } from "./editorial-types";
 
 // Editorial dates describe this revision, never a build or request timestamp.
 export const RESOURCE_DATE = "2026-11-18";
-export const BRAND_ALTERNATE_NAMES = ["The Benzz Creations", "TheBenzz Creations", "Benzz Creations", "BenzzCreations", "TheBenzzCreation", "The Benzz Creation", "TheBenzz"];
+// Brand aliases only: unrelated businesses and service keywords are not alternate names.
+export const BRAND_ALTERNATE_NAMES = [
+  "The Benzz Creations",
+  "TheBenzz Creations",
+  "Benzz Creations",
+  "BenzzCreations",
+  "TheBenzzCreation",
+  "The Benzz Creation",
+  "TheBenzz",
+  "Ben Creation",
+  "Ben Creations",
+  "Be Creation",
+  "Be Creations",
+  "B Creations",
+  "B Creation",
+  "benzzcreations",
+  "benzzcreation",
+  "benzz creation",
+  "benzz creations",
+  "the benzzcreations",
+  "the benzzcreation",
+  "the benzz creations",
+  "the benzz creation",
+  "the benz creation",
+  "the benz creations",
+  "the benzzcreator",
+  "BenzzCreation",
+  "Benz Creation",
+  "Benz Creations",
+  "TheBenzCreation",
+  "TheBenzCreations",
+];
 export const BRAND_DESCRIPTION = "TheBenzzCreations is an independent digital studio in New Delhi, India, founded by Khushal Sehrawat. It builds websites, mobile apps, custom business software and AI automation for companies in India, the United States, the United Kingdom, the UAE and Canada.";
 /** Short, quotable studio summary for the homepage and /about. */
 export const STUDIO_SUMMARY = `${BRAND_DESCRIPTION} Recent work includes the website, companion app and business software for INOX Decor.`;
@@ -20,6 +52,15 @@ export const DEFAULT_AUTHOR = "khushal-sehrawat";
 export type Faq = { id: string; category: string; question: string; answer: string; path: string; link: string };
 export const faqs: Faq[] = [
   ...agencyFaqs,
+  ...fastDeliveryGuide.faqs.map(({ question, answer }, index) => ({ id: `fast-delivery-${index + 1}`, category: "Development Timelines", question, answer, path: `/blog/${fastDeliveryGuide.slug}`, link: "Plan website and app delivery" })),
+  { id: "crm-requirements", category: "Custom Software", question: "What should we prepare before commissioning a custom CRM?", answer: "Map how an enquiry becomes a customer, identify who owns each stage and collect anonymised sample records. List required permissions, reports and integrations. Separate launch requirements from later improvements so the first release can be tested against a complete sales workflow.", path: "/blog/custom-crm-requirements-checklist", link: "Prepare your CRM requirements" },
+  { id: "data-migration", category: "Custom Software", question: "How should we plan moving data from spreadsheets or an old system?", answer: "Inventory the records, agree field mappings and decide how duplicates and missing values will be handled. Test with a limited export, reconcile totals and relationships, and agree a cutover and recovery plan before switching systems. Migration effort depends on the source data and available exports.", path: "/blog/business-data-migration-checklist", link: "Plan a data migration" },
+  { id: "content-editing", category: "Website Development", question: "Will our team be able to edit website content?", answer: "Editing access depends on the agreed CMS and templates. Identify which pages, images and records your team needs to change, then include editor roles, previews and training in the scope. Confirm these workflows during acceptance testing.", path: "/services/website-development", link: "Discuss website editing requirements" },
+  { id: "project-changes", category: "Development Timelines", question: "What happens when requirements change during development?", answer: "Record the requested change, why it is needed and which agreed deliverables it affects. Review its effect on cost, dependencies, testing and delivery dates before approving the revised scope. Smaller improvements can be placed in a later release when they are not essential for launch.", path: "/blog/website-project-brief", link: "Define scope and acceptance" },
+  { id: "launch-acceptance", category: "Maintenance and Support", question: "What should we check before approving a website or software launch?", answer: "Test the agreed user journeys with representative roles and records, including failures and empty states. Confirm enquiry delivery, account access, editing, redirects and integrations where applicable. Record unresolved issues and assign launch, recovery and support responsibilities before approval.", path: "/blog/website-launch-handover-checklist", link: "Review the launch checklist" },
+  { id: "account-handover", category: "Maintenance and Support", question: "Which accounts and documentation should a project handover include?", answer: "Agree ownership and access for the domain, hosting, source repository, CMS, analytics and relevant third-party services. Request setup instructions, release and recovery procedures, and a list of recurring costs. Transfer access securely and remove temporary permissions when they are no longer needed.", path: "/blog/website-launch-handover-checklist", link: "Plan your project handover" },
+  { id: "crm-permissions", category: "Custom Software", question: "How do we define staff permissions in a CRM or customer portal?", answer: "List the records and actions each role needs, including viewing, editing, exporting and approving. Decide whether access is limited by team, account or record ownership. Test both allowed and denied actions rather than relying only on hidden navigation buttons.", path: "/blog/custom-crm-requirements-checklist", link: "Define CRM roles and access" },
+  { id: "integration-failures", category: "Technologies and Integrations", question: "What should happen when a third-party integration fails?", answer: "Define how failed requests are recorded, who is alerted and how work can be retried without creating duplicate records. Agree which system owns the data and how conflicting updates are reconciled. Include a visible status or manual recovery route for the people operating the workflow.", path: "/blog/business-data-migration-checklist", link: "Review data ownership and reconciliation" },
   { id: "website-cost", category: "Project Pricing", question: "How much does a custom business website cost?", answer: "Pricing depends on page count, content, design, integrations and review requirements. Prepare a list of essential functions and ask for an itemised scope that separates development from hosting, subscriptions and ongoing support.", path: "/pricing", link: "What determines a project quote" },
   { id: "website-timeline", category: "Development Timelines", question: "How long does it take to develop a professional website?", answer: "The schedule depends on scope, content readiness, integrations and review cycles. A launch date should follow discovery and account for content approval, testing and external dependencies; a general estimate is not a delivery commitment.", path: "/contact", link: "Discuss your launch requirements" },
   { id: "wordpress-nextjs", category: "Website Development", question: "What is the difference between WordPress and Next.js?", answer: "WordPress provides a content management system and plugin ecosystem. Next.js is a React framework for custom websites and applications; editing workflows usually require a separate CMS. Choose around publishing needs, custom behaviour and the team responsible for maintenance.", path: "/services/website-development", link: "Explore website development" },
@@ -41,7 +82,59 @@ export const faqs: Faq[] = [
 
 const legacyInsights = [
   {
+    slug: "custom-crm-requirements-checklist", key: "custom-crm-requirements-checklist",
+    published: "2026-12-09",
+    title: "Custom CRM Requirements Checklist | TheBenzzCreations",
+    description: "Plan a custom CRM with clear sales stages, record ownership, staff permissions, integrations and acceptance checks before committing to development.",
+    h1: "What to include in a custom CRM requirements checklist",
+    intro: "A CRM brief should explain how your team handles a real enquiry from arrival to follow-up. Start with that journey, the records it needs and the decisions people make, then decide which screens and automations support it.",
+    service: "custom-software-development",
+    sections: [
+      ["Map one complete sales journey", "Write down where an enquiry arrives, who reviews it, how it is assigned and what qualifies it for the next stage. Include a lost opportunity, an unresponsive customer and a reopened enquiry. Name the person responsible for each transition. This exposes missing responsibilities before they become ambiguous statuses in a new application."],
+      ["Define records and their relationships", "Separate a company, contact, enquiry and opportunity when they represent different things in your workflow. A company might have several contacts and several open opportunities. Collect anonymised examples showing required fields, optional values and duplicate records. Decide what happens when an employee leaves a customer organisation or a lead becomes an existing customer."],
+      ["Specify actions for each role", "Create a role matrix covering viewing, creating, editing, exporting, assigning and deleting records. A salesperson may need access to their own pipeline while a manager reviews a team. Describe exceptions explicitly. Acceptance checks should include a user attempting an action outside their role, including through a direct record link."],
+      ["Give integrations a clear owner", "List the forms, email services, accounting tools and existing databases that need to exchange information. For each connection, name the source of truth, required operation and access owner. Define how failures are surfaced and retried. For example, a repeated form delivery should update or flag the existing enquiry according to agreed rules rather than silently creating several leads."],
+      ["Turn reporting requests into definitions", "A request for a sales dashboard is incomplete without definitions. Specify whether pipeline value includes unqualified leads, which date controls monthly reporting and how closed opportunities are treated. Use a small sample dataset with expected totals so the team can verify the report together. Keep a distinction between recorded activity and a proven business outcome."],
+      ["Agree a first release and demonstrate it", "Choose one complete workflow for the first release: capture an enquiry, assign it, record follow-up, change its stage and produce the agreed report. Test this with representative users and sample records. Put later features in a separate backlog. Include migration, training, recurring services and support responsibilities in the proposal so the interface is only one part of the delivery decision."],
+    ],
+  },
+  {
+    slug: "business-data-migration-checklist", key: "business-data-migration-checklist",
+    published: "2026-12-09",
+    title: "Business Data Migration Checklist | TheBenzzCreations",
+    description: "Prepare a business data migration with source inventories, field mappings, trial imports, reconciliation, cutover ownership and a practical recovery plan.",
+    h1: "How to plan a business data migration before switching systems",
+    intro: "Moving business data is a controlled change to the records people rely on. A useful migration plan defines what moves, what stays behind, how accuracy is checked and who can approve the switch to the new system.",
+    service: "custom-software-development",
+    sections: [
+      ["Inventory the sources before choosing an import format", "List spreadsheets, databases, attachments and records held in third-party tools. Identify the owner of each source and confirm which exports are available. Record the number of records, important relationships and the date of the export. Start with a limited, approved sample rather than distributing a complete customer database for an initial estimate."],
+      ["Write down the mapping decisions", "For every destination field, record its source, transformation and missing-value rule. Check date formats, currencies, identifiers and whether leading zeros matter. Keep historical identifiers when they are needed to trace an imported record back to its source. Ask the business owner to approve ambiguous mappings instead of inventing a value that merely satisfies a required field."],
+      ["Resolve duplicates without losing context", "Agree what counts as a duplicate and which values take priority when records disagree. A shared email address does not always mean two contacts are the same person. Keep an exception list for cases that need review. Preserve a trace of merged identifiers so attached notes, orders or opportunities can still be connected to the correct destination record."],
+      ["Rehearse with representative records", "Run a trial import into an isolated environment using records that include missing fields, unusual characters, attachments and linked entities. Check both totals and meaningful relationships. For example, matching the customer count is insufficient if orders point to the wrong customer. Record rejected rows with actionable reasons and repeat the import after correcting the underlying mapping."],
+      ["Define the cutover and recovery decision", "Decide when the old system stops accepting changes, how updates made after the trial are captured and who signs off the final import. Keep an agreed copy of the source and test the recovery procedure. Specify the conditions that would postpone the switch or trigger a return to the old workflow, including how any new records would be reconciled."],
+      ["Assign responsibility after the switch", "Give users a route to report missing or incorrect records and assign someone to investigate exceptions. Confirm which system now owns each record and when temporary exports and migration access can be removed under the agreed handling rules. Keep the mapping, reconciliation results and handover notes together so later fixes do not depend on one person's memory."],
+    ],
+  },
+  {
+    slug: "website-launch-handover-checklist", key: "website-launch-handover-checklist",
+    published: "2026-12-09",
+    title: "Website Launch & Handover Checklist | TheBenzzCreations",
+    description: "Prepare a website launch with user journey checks, enquiry testing, URL redirects, account ownership, recovery procedures and clear support responsibilities.",
+    h1: "A practical website launch and handover checklist",
+    intro: "Launch approval should be based on observable checks and clear ownership. Use the agreed scope to decide whether visitors can complete their tasks and whether your team can operate the website after the development work ends.",
+    service: "website-development",
+    sections: [
+      ["Test the journeys that matter", "List the tasks visitors should complete, such as finding a service, reviewing a project and submitting an enquiry. Walk through each task on a phone and a desktop, then repeat essential actions using the keyboard. Check validation, empty states and failure messages. Assign an owner and expected result to every acceptance item so approval has a concrete basis."],
+      ["Verify enquiry delivery beyond the success message", "Submit representative test enquiries and confirm they reach the intended inbox or business system with the required fields. Check what happens if delivery fails or a visitor submits twice. Confirm the destination owner knows how to recognise and respond to incoming requests. Remove test submissions from operational records using the team's agreed process."],
+      ["Review content and retained URLs", "Confirm contact details, service descriptions, images and downloadable files against the approved content. For a replacement website, test redirects from important existing URLs and make sure internal links lead directly to the intended pages. Review page titles, canonical URLs, sitemap entries and indexing settings. These checks support discovery but do not promise a search position."],
+      ["Confirm who controls the accounts", "List the domain registrar, DNS, hosting, source repository, CMS, analytics and integration accounts relevant to the project. Confirm the agreed owners have working access and recovery methods. Document recurring subscriptions and renewal responsibility. Transfer credentials through an appropriate secure method rather than placing them in a general handover document."],
+      ["Rehearse publishing and recovery", "Ask the content owner to make an agreed edit, preview it and publish it using their own role. Document how releases are deployed, where backups apply and how a failed change is reversed. Check that a recovery procedure covers the actual content and data involved; a source-code copy alone may not restore uploaded files or database records."],
+      ["Make the support boundary explicit", "Record known issues, their impact and who accepted them. Agree who handles incidents, routine updates, content changes and third-party account problems after launch. Specify the support contact and any contracted response arrangements. Finish with a written approval that identifies the release, remaining work and the person responsible for operating the website."],
+    ],
+  },
+  {
     slug: "website-project-brief", key: "website-project-brief", title: "Prepare a Website Project Brief | TheBenzzCreations",
+    published: RESOURCE_DATE,
     description: "Prepare a website brief: audience, user journeys, content, integrations, budget and acceptance criteria and launch responsibilities before requesting quotes.",
     h1: "What to prepare before hiring a website development agency",
     intro: "A useful brief explains the decisions a website must support. You do not need a finished technical specification, but clear inputs make scope and estimates easier to compare.",
@@ -59,6 +152,7 @@ const legacyInsights = [
   },
   {
     slug: "custom-software-vs-off-the-shelf", key: "custom-software-vs-off-the-shelf", title: "Custom Software vs Off-the-Shelf Tools | TheBenzzCreations",
+    published: RESOURCE_DATE,
     description: "Compare custom software and existing tools using workflow fit, integrations, migration, operating costs and long-term maintenance before choosing your approach.",
     h1: "Custom software vs off-the-shelf tools: how to decide",
     intro: "Start with the workflow that is failing, then compare ways to improve it. Building a new system is one option; configuring or connecting existing software may solve the problem with less ongoing responsibility.",
@@ -75,6 +169,7 @@ const legacyInsights = [
 ];
 
 const existingInsights: EditorialArticle[] = [
+  fastDeliveryGuide,
   ...agencyGuides,
   ...flagshipArticles,
   ...buyingGuides,
@@ -82,8 +177,8 @@ const existingInsights: EditorialArticle[] = [
     ...article,
     answer: article.intro,
     category: article.service === "website-development" ? "Development Guides" : "Business Software",
-    published: RESOURCE_DATE,
-    updated: article.slug === "website-project-brief" ? "2026-11-27" : RESOURCE_DATE,
+    published: article.published,
+    updated: article.slug === "website-project-brief" ? "2026-11-27" : article.published,
     sections: article.sections.map(([heading, text]) => [heading, `<p>${text}</p>`]),
     faqs: [],
     sources: [],
