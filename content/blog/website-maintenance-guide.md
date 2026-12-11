@@ -1,20 +1,16 @@
 ---
 {
-  "title": "Website Maintenance: What Is Included, Checklist and Cost",
-  "description": "What does website maintenance include? A practical checklist for updates, backups, forms, security and SEO, plus how to compare support plans and costs.",
+  "title": "What Does Website Maintenance Include? Checklist (2026)",
+  "description": "Website maintenance covers updates, security, backups, uptime, speed and content fixes. See the full checklist and how often to do each task.",
   "date": "2026-11-17",
   "publishDate": "2026-11-17",
-  "updated": "2026-12-05",
+  "updated": "2026-12-11",
   "author": "khushal-sehrawat",
   "tags": [
     "website-development",
     "maintenance"
   ],
   "faq": [
-    {
-      "question": "What is included in website maintenance?",
-      "answer": "A maintenance scope may include dependency updates, backups, monitoring and agreed defect fixes. Confirm the systems covered, access required and exclusions in writing. New features and third-party subscriptions are usually separate scope decisions."
-    },
     {
       "question": "Does a backup mean a website is recoverable?",
       "answer": "Not by itself. A useful recovery plan includes the right files, data, configuration and access, plus a tested restoration process. Confirm who can restore the site and what information could be lost."
@@ -38,6 +34,26 @@
     {
       "question": "Can I maintain my website myself?",
       "answer": "Yes, if someone can manage the accounts, test changes, monitor important journeys and restore the site. Consider specialist help for payments, bookings, complex integrations or recovery work that your team cannot safely perform."
+    },
+    {
+      "question": "What does website maintenance include?",
+      "answer": "Website maintenance includes software and dependency updates, security patches and monitoring, regular backups with tested restores, uptime monitoring, speed checks, fixing broken links and forms, renewing the domain and SSL certificate, small content edits and a monthly report. A good plan states how often each task happens and how quickly urgent issues are fixed."
+    },
+    {
+      "question": "What is website maintenance?",
+      "answer": "Website maintenance is the ongoing work that keeps a live website secure, fast, working and up to date after launch. It covers technical upkeep such as updates, backups and security, and content upkeep such as fixing errors and updating pages."
+    },
+    {
+      "question": "Does website maintenance include backups?",
+      "answer": "It should. A proper maintenance plan includes automatic backups, daily or weekly depending on how often the site changes, stored off-site, plus a restore that has actually been tested. Ask your provider how long backups are kept and how quickly they can restore the site."
+    },
+    {
+      "question": "What maintenance does my website need?",
+      "answer": "It depends on the type of site. A brochure site needs updates, backups and monitoring. An e-commerce or booking site also needs payment, inventory and checkout testing. A custom web app also needs dependency updates, database care and error monitoring."
+    },
+    {
+      "question": "How to do website maintenance: weekly, monthly and yearly checklist",
+      "answer": "Use a weekly, monthly and yearly schedule with a named owner for each task. Check uptime, forms and security frequently; review dependencies, speed and search errors monthly; review renewals, accessibility and costs yearly. Handle urgent security issues immediately and adjust backup frequency to how often your data changes."
     }
   ],
   "h1": "Website maintenance: what is included, checklist and costs",
@@ -59,6 +75,35 @@
   "cta": "Inventory your live website and its operational responsibilities."
 }
 ---
+## What does website maintenance include?
+
+Website maintenance includes software and dependency updates, security patches and monitoring, regular backups with tested restores, uptime monitoring, speed checks, fixing broken links and forms, renewing the domain and SSL certificate, small content edits and a monthly report. A good plan states how often each task happens and how quickly urgent issues are fixed.
+
+## What is website maintenance?
+
+Website maintenance is the ongoing work that keeps a live website secure, fast, working and up to date after launch. It covers technical upkeep such as updates, backups and security, and content upkeep such as fixing errors and updating pages.
+
+## Does website maintenance include backups?
+
+It should. A proper maintenance plan includes automatic backups, daily or weekly depending on how often the site changes, stored off-site, plus a restore that has actually been tested. Ask your provider how long backups are kept and how quickly they can restore the site.
+
+## What maintenance does my website need?
+
+It depends on the type of site. A brochure site needs updates, backups and monitoring. An e-commerce or booking site also needs payment, inventory and checkout testing. A custom web app also needs dependency updates, database care and error monitoring.
+
+## How to do website maintenance: weekly, monthly and yearly checklist
+
+Use a weekly, monthly and yearly schedule with a named owner for each task. Check uptime, forms and security frequently; review dependencies, speed and search errors monthly; review renewals, accessibility and costs yearly. Handle urgent security issues immediately and adjust backup frequency to how often your data changes.
+
+
+- Weekly: check uptime and contact forms, apply security updates, run backups.
+- Monthly: update dependencies, run a speed test, fix broken links, review Search Console errors.
+- Yearly: renew the domain and SSL, review design and content, run an accessibility check, review hosting costs.
+
+
+
+Check renewal dates throughout the year; certificates may renew more frequently or automatically. Review [website development](/services/website-development) responsibilities and request a [website maintenance plan](/contact).
+
 ## Inventory what the website depends on
 
 List the domain registrar, DNS, hosting, source repository, CMS, database, email delivery and connected providers. Identify who controls each account and how it can be recovered. A website can remain online while its enquiry destination stops working or its domain renewal fails. Maintenance should cover the business journey, not merely whether the homepage returns a response.
@@ -153,4 +198,3 @@ Write a scope covering the systems, tasks, reporting and exclusions. Agree suppo
 ## Retain a useful maintenance record
 
 Keep dates, changes, test results and outstanding limitations in a shared record. The next person responsible for the website should be able to understand what changed and why without reconstructing the history from private messages.
-

@@ -4,9 +4,12 @@
   "description": "Compare fixed price, time and materials and milestone contracts for websites, apps and custom software: risk, scope change, budgeting and how to choose.",
   "date": "2026-11-20",
   "publishDate": "2026-11-20",
-  "updated": "2026-11-29",
+  "updated": "2026-12-11",
   "author": "khushal-sehrawat",
-  "tags": ["custom-software-development", "pricing"],
+  "tags": [
+    "custom-software-development",
+    "pricing"
+  ],
   "faq": [
     {
       "question": "Is a fixed-price software project less risky for the client?",
@@ -19,6 +22,10 @@
     {
       "question": "Can we combine fixed price and time and materials?",
       "answer": "Yes, and many projects do. A common pattern is a fixed-price discovery phase, a fixed or capped price for a first release, then time and materials or a monthly retainer for improvements and support."
+    },
+    {
+      "question": "Fixed capacity vs fixed price: what's the difference?",
+      "answer": "Fixed price means an agreed scope delivered for an agreed price. Fixed capacity means you pay for a set team for a set period and the scope can change inside that capacity. Fixed price suits well-defined projects. Fixed capacity suits evolving products."
     }
   ],
   "h1": "Fixed price vs time and materials: choosing a software contract model",
@@ -26,11 +33,25 @@
   "answer": "Choose fixed price when the scope is well defined and unlikely to change, such as a marketing website with agreed pages. Choose time and materials when the product is still being discovered, such as a new app or internal software, and control it with phase budgets and regular reviews. Many projects combine both: a fixed discovery phase, a fixed or capped first release, then time and materials for later work.",
   "category": "Business Software",
   "service": "custom-software-development",
-  "related": ["custom-software-development-cost", "offshore-development-studio-checklist", "website-project-brief"],
+  "related": [
+    "custom-software-development-cost",
+    "offshore-development-studio-checklist",
+    "website-project-brief"
+  ],
   "sources": [],
   "cta": "Discuss which pricing model suits your project's scope."
 }
 ---
+## Fixed capacity vs fixed price: what's the difference?
+
+Fixed price means an agreed scope delivered for an agreed price. Fixed capacity means you pay for a set team for a set period and the scope can change inside that capacity. Fixed price suits well-defined projects. Fixed capacity suits evolving products.
+
+| Model | Best for | Budget certainty | Scope flexibility | Risk owner |
+| --- | --- | --- | --- | --- |
+| Fixed price | Well-defined projects | Agreed scope price, subject to changes | Changes need agreement | Supplier carries delivery overrun risk for agreed scope; buyer carries scope-change cost |
+| Time & materials | Work with uncertain requirements | Depends on time used; caps can be agreed | High within agreed controls | Buyer carries hours and scope risk; supplier remains accountable for delivery quality |
+| Fixed capacity | Evolving products | Set team cost for the agreed period | Priorities can change within capacity | Buyer carries output and priority risk; supplier carries agreed staffing commitments |
+
 ## Why the pricing model matters
 
 Two quotes for the same project can carry very different risks even when the totals look similar. One may be a fixed price for a tightly written scope. Another may be an estimate billed by time. The first protects the budget but makes change expensive. The second absorbs change but needs active management to stay within budget.
