@@ -315,13 +315,13 @@ export const services: Service[] = [
     name: "E-Commerce Development",
     title: "Custom E-commerce Development Services | TheBenzzCreations",
     h1: "Custom E-commerce Development",
-    description: "E-commerce website development for businesses in India, the US, UK, UAE, Canada and Europe. Plan product pages, checkout and connections to your store tools.",
+    description: "Custom e-commerce software development for your catalogue, checkout and workflows. Plan a bespoke online store with inventory, payment and order integrations.",
     eyebrow: "Storefront to fulfilment / Connected commerce",
     intro:
       "Our custom (bespoke) e-commerce development connects the customer journey with the work of fulfilling orders. We design and develop e-commerce websites and apps for businesses worldwide, planning around their target market, currency and fulfilment needs.",
     paragraphs: [
       "Product discovery, variants, availability, cart behaviour and checkout all influence the customer journey. We organise the storefront around your catalogue and the information customers need before buying.",
-      "Behind the interface, the scope can include payment gateway integration, customer accounts, inventory views, order management and notifications. Platform selection follows your catalogue, integrations and operating process. Merchant accounts, gateway approval and provider charges remain explicit dependencies.",
+      "Custom e-commerce software development can include payment gateway integration, customer accounts, inventory views, order management and notifications. Platform selection follows your catalogue, integrations and operating process. Merchant accounts, gateway approval and provider charges remain explicit dependencies.",
       "Mobile layouts, descriptive product content, accessible controls and image loading are planned alongside the core transaction flow. We discuss delivery rules, refunds, tax configuration and responsibility for store policies with your team rather than inventing business rules. Testing covers agreed checkout and failure paths before launch.",
     ],
     deliverables: [

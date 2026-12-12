@@ -22,7 +22,7 @@ export function renderEditorialIndex(articles: EditorialArticle[], showFeatured 
 
 export function renderEditorialArticle(article: EditorialArticle, articles: EditorialArticle[], origin: string) {
   const canonical = origin + url(article);
-  const questionFirst = ["website-maintenance-guide", "workflow-automation-where-to-start"].includes(article.slug);
+  const questionFirst = ["website-maintenance-guide", "workflow-automation-where-to-start", "software-development-consumer-products"].includes(article.slug);
   const firstQuestion = questionFirst ? `<section id="section-1"><h2>${e(article.sections[0][0])}</h2>${article.sections[0][1]}</section>` : "";
   const author = findAuthor(article.author);
   const byline = author ? `<a href="/authors/${author.slug}">${e(author.name)}</a>` : `<a href="/about">TheBenzzCreations</a>`;
