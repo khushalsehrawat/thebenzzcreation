@@ -1,3 +1,4 @@
+import { aboutPage } from "./about-page";
 import { serviceSections } from "./service-sections";
 import { renderFooter } from "./footer";
 import { contactForm } from "./contact-form";
@@ -244,6 +245,7 @@ ${homepage ? '<link rel="alternate" type="text/markdown" href="/index.md">' : ""
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <link rel="stylesheet" href="/reference/fonts.css"><link rel="stylesheet" href="/reference/design.css"><link rel="stylesheet" href="/reference/alignment.css"><link rel="stylesheet" href="/reference/seo.css">
 <link rel="stylesheet" href="/reference/footer.css">
+${page.path === "/about" ? '<link rel="stylesheet" href="/reference/about.css">' : ""}
 ${page.path.startsWith("/blog") ? '<link rel="stylesheet" href="/reference/editorial.css">' : ""}
 ${jsonLdMarkup(schemaFor(page, breadcrumb, service))}
 ${homepage ? '<script defer src="/reference/background-loader.js"></script>' : ""}`;
@@ -339,11 +341,6 @@ function budgetSelect() {
   return `<select name="budget"><option value="">Not sure yet</option>${groups.map(([currency, bands]) => `<optgroup label="${currency}">${bands.map(band => `<option>${escapeHtml(band)}</option>`).join("")}</optgroup>`).join("")}</select>`;
 }
 
-function founderMarkup() {
-  const founder = site.founder;
-  if (!founder) return "";
-  return `<section class="founder-card" aria-labelledby="founder-title"><h2 id="founder-title">Founder: ${escapeHtml(founder.name)}</h2><p><strong>${escapeHtml(founder.role)}</strong></p><p>${escapeHtml(founder.biography)}</p><p>When you work with TheBenzzCreations, you talk to Khushal directly, from the first call to launch and support.</p><p>${founder.url ? `<a href="${escapeHtml(founder.url)}">Guides written by ${escapeHtml(founder.name)}</a>` : ""}${founder.linkedin ? ` &middot; <a href="${escapeHtml(founder.linkedin)}" rel="me noopener noreferrer" target="_blank">LinkedIn</a>` : ""}</p></section>`;
-}
 
 /** "From ₹… / $…" once the owner fills site.packagePricing; otherwise the fallback text. */
 export function packagePriceText(name?: string) {
@@ -520,11 +517,10 @@ export async function renderPrivacy() {
 
 export async function renderInformation(pathname: string) {
   const page = publicPages.find((item) => item.path === pathname)!;
+  if (pathname === "/about") return pageShell(page, [["Home", "/"], ["About", "/about"]], aboutPage());
   const contact = `<p>Email: <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p><p>Telephone: <a href="tel:${BUSINESS.telephone}">${BUSINESS.telephone}</a></p><p>Based in ${BUSINESS.location}. We collaborate remotely worldwide.${BUSINESS.address.streetAddress ? ` Address: ${escapeHtml([BUSINESS.address.streetAddress, BUSINESS.address.addressLocality, BUSINESS.address.addressRegion, BUSINESS.address.postalCode, BUSINESS.address.addressCountry].filter(Boolean).join(", "))}.` : ""}</p><a class="btn" href="/#contact">Send a project enquiry</a>${site.bookingUrl ? `<p><a href="${escapeHtml(site.bookingUrl)}" target="_blank" rel="noopener noreferrer">Book a strategy call</a></p>` : ""}`;
   const content = pathname === "/pricing"
     ? `<h1>Project pricing</h1><p>Every project is scoped individually for clients worldwide and quoted after a short call about your scope, requirements and timeline.</p><h2>Essential Presence</h2><p>A website or landing page for a credible online presence. ${packagePriceText("Essential Presence")}.</p><h2>Signature Digital Experience</h2><p>A custom website with a stronger identity and a clear enquiry journey. ${packagePriceText("Signature Digital Experience")}.</p><h2>Custom Product Engineering</h2><p>Mobile apps, software platforms, e-commerce systems and AI integrations. ${packagePriceText("Custom Product Engineering")}.</p><h2>Ongoing Partnership</h2><p>Maintenance, deployment, optimisation and development support. ${packagePriceText("Ongoing Partnership")}.</p><h2>What determines the quote?</h2><p>Page count, content preparation, custom functionality, integrations and review requirements determine the quote. Deliverables, third-party costs, timeline and support are defined in your individual proposal.</p><h2>Request an estimate</h2><p>Share your goals, required features, budget and important dates. You can contact us directly without JavaScript or an account.</p>${contact}`
-    : pathname === "/about"
-    ? `<h1>About TheBenzzCreations</h1><p>${escapeHtml(STUDIO_SUMMARY)}</p><p>The studio name is also written as The Benzz Creations or Benzz Creations.</p>${founderMarkup()}<h2>Design and engineering in one scope</h2><p>Published capabilities include React and Next.js websites, React Native applications, Node.js and Java / Spring Boot backends, business dashboards, e-commerce and AI integration. The technology follows your users, workflow and maintenance requirements.</p><h2>Published work</h2><p>The most recent project is <a href="/work/inox">INOX Decor</a>: the complete website, companion app and business software. The portfolio also includes <a href="/work/nsar-workshop">NSAR Workshop</a>, <a href="/work/swiftpdf">SwiftPDF</a> and a <a href="/work/therapist-website">therapist website</a>.</p><h2>Working across borders</h2><p>We welcome enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and other markets. Review overlap, channels and milestones are agreed for each engagement. <a href="/global-services">See how to plan international delivery</a>.</p><p>Explore our <a href="/services">services</a>, <a href="/work">published projects</a> and <a href="/#process">process</a>.</p>${contact}`
     : pathname === "/contact"
       ? `<h1>Contact TheBenzzCreations</h1><p>Share your business need, intended users, country or time zone and important dates so we can discuss scope and the next step. Include essential features and any existing systems that need to connect. Budget and timeline details are optional; every estimate follows a scope review. Please avoid sending passwords or sensitive customer data. See our <a href="/privacy">privacy policy</a> for enquiry handling and <a href="/blog/website-project-brief">project brief guide</a> for a useful starting point.</p>${contact.replace('href="/#contact"', 'href="#enquiry-title"')}${contactForm()}`
       : `<h1>Website terms of use</h1><h2>Website information</h2><p>This website describes our services and published portfolio. Illustrative product concepts are identified separately from published projects. External websites are operated by their respective providers.</p><h2>Project enquiries</h2><p>Sending an enquiry starts a discussion. Project deliverables, integrations, third-party costs, timeline and support are defined in an individual proposal agreed with you.</p><h2>Privacy and contact</h2><p>See our <a href="/privacy">privacy policy</a> for enquiry handling and optional analytics choices. For questions about this website, <a href="/contact">contact us</a>.</p>`;

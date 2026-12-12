@@ -727,69 +727,90 @@ Canonical source: https://www.thebenzzcreations.com/pricing
 Canonical source: https://www.thebenzzcreations.com/about
 
 -  Home  
--  about    
+-  About    
+
+ 
+   Independent studio · New Delhi, India
+
+# About TheBenzz Creations. 
+
+ Design with purpose. Engineering that connects the pieces.
+
+ We build websites, mobile apps and business software around the people who use them. From the first conversation to launch, design and development move together.
+
+  Let's talk about your project  ↗   Explore our work  ↗  
+
+  tbc &#8599; 
+
+ TheBenzzCreations
+
+ From an idea. To an interface.  To a working system. 
+
+  Design + development  Based in India. Working worldwide. 
 
  
 
-# About TheBenzzCreations
-
- TheBenzzCreations is an independent digital studio in New Delhi, India, founded by Khushal Sehrawat. It builds websites, mobile apps, custom business software and AI automation for companies in India, the United States, the United Kingdom, the UAE and Canada. Recent work includes the website, companion app and business software for INOX Decor.
-
- The studio name is also written as The Benzz Creations or Benzz Creations.
+  01 / The approach
 
  
 
-## Founder: Khushal Sehrawat
+## One conversation.  A connected product. 
 
-  Founder & Lead Developer 
+ A website, an app and the systems behind them should work together. We start with the business need, map the user journey and choose the technology around the work it needs to do.
 
- Khushal Sehrawat founded TheBenzzCreations and leads design and engineering on every project, from the first discovery call to deployment. Khushal works across React, Next.js, React Native, Node.js and Java / Spring Boot, and built the website, app and business software for INOX Decor, the NSAR Workshop 2026 website, SwiftPDF and the therapist website in the studio portfolio.
+   Websites & interfaces  ↗    Mobile applications  ↗    Business software  ↗    AI & workflow automation  ↗  
 
- When you work with TheBenzzCreations, you talk to Khushal directly, from the first call to launch and support.
+   Your direct point of contact  KS . 
 
-  Guides written by Khushal Sehrawat 
+ Founder-led. From discovery to deployment.
 
-## Design and engineering in one scope
+  02 / Meet the founder
 
- Published capabilities include React and Next.js websites, React Native applications, Node.js and Java / Spring Boot backends, business dashboards, e-commerce and AI integration. The technology follows your users, workflow and maintenance requirements.
+## Khushal  Sehrawat. 
 
-## Published work
+ Founder & Lead Developer
 
- The most recent project is  INOX Decor : the complete website, companion app and business software. The portfolio also includes  NSAR Workshop ,  SwiftPDF  and a  therapist website .
+ Khushal founded TheBenzzCreations and leads design and engineering on every project. You speak directly with the person shaping the interface and building the software, from the first discovery call through launch and support.
 
-## Working across borders
+ His work spans React, Next.js, React Native, Node.js and Java / Spring Boot. The choice follows your users, integrations and maintenance needs.
 
- We welcome enquiries from the United States, United Kingdom, Canada, UAE including Dubai, India and other markets. Review overlap, channels and milestones are agreed for each engagement.  See how to plan international delivery .
+ More about Khushal & his guides  ↗  
 
- Explore our  services ,  published projects  and  process .
+    03 / From the portfolio
 
- Email:  thebenzzcreations@gmail.com 
+## See the work  behind the words. 
 
- Telephone:  +919899788325 
+ All published projects  ↗  
 
- Based in New Delhi, India. We collaborate remotely worldwide.
+   
 
- Send a project enquiry   
+  INOX Decor / Product brand
 
-## Facts at a glance
+### A connected digital experience.
 
-  Studio  TheBenzzCreations
+ Website, companion app and business software for a kitchen hardware and interior fittings brand. Additional applications are in development.
 
- Founder  Khushal Sehrawat, Founder & Lead Developer
+ Explore the INOX project  ↗  
 
- Location  New Delhi, India
+   Also in the portfolio  NSAR Workshop  ↗   SwiftPDF  ↗   Therapist website  ↗  
 
- Delivery  Remote collaboration
-
- Markets served  India, United States, United Kingdom, United Arab Emirates and Canada
-
- Published capabilities  React, Next.js, React Native, Node.js and Java / Spring Boot
+  04 / Working together
 
  
 
-## Our mission and working method
+## New Delhi roots.  Worldwide collaboration. 
 
- Build useful digital systems around the people doing the work. Start with a business task, define a focused scope, review designs and implementation, then agree testing and operational handover.
+ We welcome project enquiries from India, the United States, United Kingdom, Canada, UAE and beyond. A clear scope, written decisions and agreed review milestones keep remote work connected.
+
+ Before work begins, we agree on requirements, communication, launch responsibilities and support. You know what is being built and what needs your input.
+
+ How international projects work  ↗  
+
+  Have something in mind?
+
+## Let's build  what comes next. 
+
+  Discuss your project  ↗   thebenzzcreations@gmail.com
 
 ---
 

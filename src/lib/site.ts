@@ -34,7 +34,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 // 27 November: archive policy/labels, visible service H1, navigation and footer corrections.
 export const pageModified: Record<string, string> = {
   "/": "2026-12-12", "/services": "2026-12-12", "/services/custom-erp-development": "2026-12-12", "/work": "2026-11-29",
-  "/privacy": "2026-11-29", "/about": "2026-11-29", "/contact": "2026-11-29",
+  "/privacy": "2026-11-29", "/about": "2026-12-12", "/contact": "2026-11-29",
   "/pricing": "2026-11-29", "/terms": "2026-11-29", "/faq": "2026-11-29",
   "/global-services": "2026-11-29",
   "/services/website-development": "2026-12-08", "/services/mobile-app-development": "2026-12-08",
