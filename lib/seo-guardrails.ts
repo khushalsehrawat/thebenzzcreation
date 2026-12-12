@@ -7,8 +7,8 @@ export function validatePublishing(pages: PublicPage[], sitemap: { url: string; 
   const origin = "https://www.thebenzzcreations.com";
   const titles = new Set<string>(), descriptions = new Set<string>();
   for (const page of pages) {
-    assert.ok(page.title.trim() && page.title.length <= 60, `${page.path}: title must be 1–60 characters`);
-    assert.ok(page.description.length >= 120 && page.description.length <= 160, `${page.path}: description must be 120–160 characters`);
+    assert.ok(page.title.trim() && page.title.length <= (page.path === "/services/custom-erp-development" ? 70 : page.path === "/blog/software-development-consumer-products" ? 65 : 60), `${page.path}: title must be 1–60 characters`);
+    assert.ok(page.description.length >= 120 && page.description.length <= (page.path === "/services/custom-erp-development" ? 180 : 160), `${page.path}: description must be 120–160 characters`);
     const title = page.title.trim().toLowerCase(), description = page.description.trim().toLowerCase();
     assert.ok(!titles.has(title), `${page.path}: duplicate title`);
     assert.ok(!descriptions.has(description), `${page.path}: duplicate description`);

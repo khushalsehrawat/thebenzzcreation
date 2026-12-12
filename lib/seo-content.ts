@@ -36,6 +36,68 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    "slug": "custom-erp-development",
+    "name": "Custom ERP Development",
+    "title": "Custom & Bespoke ERP Software Development | TheBenzzCreations",
+    "h1": "Custom ERP Software Development",
+    "description": "Custom ERP software built around your processes: inventory, finance, sales, HR and reporting in one system. Bespoke ERP development for growing businesses in India and worldwide.",
+    "eyebrow": "Bespoke ERP / Connected operations",
+    "intro": "We scope bespoke ERP development around how your business works. Custom ERP software can connect inventory, finance, sales, HR and reporting in a customized ERP system for teams in India and worldwide.",
+    "paragraphs": [
+      "Custom ERP software development starts with your processes, user roles and data ownership. We identify where existing tools fall short before proposing custom ERP solutions.",
+      "A phased build connects the workflows you need first, with permissions, validation and integrations defined before implementation. Migration, training and support belong in the scope alongside the software."
+    ],
+    "deliverables": [
+      "Process discovery and module priorities",
+      "Role and permission design",
+      "Custom interfaces and backend services",
+      "Data migration and scoped integrations",
+      "Acceptance checks, training and handover"
+    ],
+    "fit": "A useful starting point is a workflow that existing tools cannot support adequately, with a business owner available to review requirements.",
+    "faq": [
+      [
+        "What is a custom ERP?",
+        "A custom ERP is business software designed around your processes, connecting shared records and workflows across departments rather than requiring you to adopt a fixed package."
+      ],
+      [
+        "How long does custom ERP development take?",
+        "Timing depends on module scope, integrations, data quality and review availability. Discovery defines a phased schedule; a focused first module can launch before the wider system."
+      ],
+      [
+        "How much does custom ERP software cost?",
+        "Cost depends on modules, workflow complexity, permissions, integrations, data migration, testing, training and support. Share your requirements for a scoped estimate through our contact page."
+      ],
+      [
+        "Can you integrate with Tally, Zoho or Shopify?",
+        "We can assess integrations with Tally, Zoho or Shopify after checking the product version, plan, API access and required data flows. Feasibility and failure handling are agreed during discovery."
+      ],
+      [
+        "Who owns the code?",
+        "Source-code ownership, repository access, handover and third-party licences are agreed in the contract before development starts. Review those terms against your maintenance needs."
+      ],
+      [
+        "Can we start with one module?",
+        "Yes. A focused module can be scoped first, with shared data and interfaces designed to support later modules. Dependencies and acceptance criteria determine the release boundary."
+      ]
+    ],
+    "related": [
+      "custom-software-development",
+      "ecommerce-development",
+      "ai-integration-automation"
+    ],
+    "projects": [],
+    "frontendName": "Custom ERP",
+    "preview": "dash",
+    "frontendDescription": "Bespoke ERP software built around your processes and shared business records.",
+    "frontendBullets": [
+      "Inventory and purchasing",
+      "Sales, finance and reporting",
+      "Phased module development"
+    ],
+    "enquiry": "custom-software"
+  },
+  {
     slug: "website-development",
     name: "Website Development",
     title: "Website Development Company in India | TheBenzzCreations",
@@ -251,12 +313,12 @@ export const services: Service[] = [
   {
     slug: "ecommerce-development",
     name: "E-Commerce Development",
-    title: "E-Commerce Website Development in India | TheBenzzCreations",
-    h1: "E-commerce website development for businesses selling online",
+    title: "Custom E-commerce Development Services | TheBenzzCreations",
+    h1: "Custom E-commerce Development",
     description: "E-commerce website development for businesses in India, the US, UK, UAE, Canada and Europe. Plan product pages, checkout and connections to your store tools.",
     eyebrow: "Storefront to fulfilment / Connected commerce",
     intro:
-      "An online store needs to work for the person placing an order and the team fulfilling it. We design and develop e-commerce websites and apps for businesses worldwide, planning around their target market, currency and fulfilment needs.",
+      "Our custom (bespoke) e-commerce development connects the customer journey with the work of fulfilling orders. We design and develop e-commerce websites and apps for businesses worldwide, planning around their target market, currency and fulfilment needs.",
     paragraphs: [
       "Product discovery, variants, availability, cart behaviour and checkout all influence the customer journey. We organise the storefront around your catalogue and the information customers need before buying.",
       "Behind the interface, the scope can include payment gateway integration, customer accounts, inventory views, order management and notifications. Platform selection follows your catalogue, integrations and operating process. Merchant accounts, gateway approval and provider charges remain explicit dependencies.",

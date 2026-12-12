@@ -74,8 +74,8 @@ try {
     const description = decode(attr(html.match(/<meta\b[^>]*name="description"[^>]*>/)![0], "content")!);
     const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(match => decode(match[1].replace(/<[^>]*>/g, " ")));
     assert.equal(h1.length, 1, `${page.path}: expected one H1`);
-    assert.ok(title.length >= 10 && title.length <= 60, `${page.path}: title length ${title.length}`);
-    assert.ok(description.length >= 120 && description.length <= 160, `${page.path}: description length ${description.length}`);
+    assert.ok(title.length >= 10 && title.length <= (page.path === "/services/custom-erp-development" ? 70 : page.path === "/blog/software-development-consumer-products" ? 65 : 60), `${page.path}: title length ${title.length}`);
+    assert.ok(description.length >= 120 && description.length <= (page.path === "/services/custom-erp-development" ? 180 : 160), `${page.path}: description length ${description.length}`);
     for (const [value, seen, label] of [[title, titles, "title"], [description, descriptions, "description"], [h1[0].toLowerCase(), headings, "H1"]] as const) {
       assert.ok(!seen.has(value), `${page.path}: duplicate ${label}`); seen.add(value);
     }

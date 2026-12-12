@@ -24,6 +24,10 @@ export const serviceFaqs: Record<string, [string, string][]> = {
     ["Can sensitive records be sent to an AI provider?", "Only after agreeing access permissions, necessary fields, retention and provider processing terms. Minimize inputs and test retrieval permissions separately from answer quality."],
   ],
   "ecommerce-development": [
+    ["What is custom ecommerce development?", "Custom ecommerce development builds store features and business workflows around your requirements, including catalogue, checkout, order handling and integrations beyond a standard configuration."],
+    ["When do you need custom development instead of Shopify?", "Consider custom development when essential pricing, ordering, permissions or integration rules cannot be supported adequately by Shopify configuration and available extensions. Compare implementation and maintenance responsibilities before choosing."],
+    ["Can you build custom checkout?", "We can scope a custom checkout after reviewing the payment provider, merchant account, platform restrictions and required ordering rules. Testing includes payment failures, duplicate events and order reconciliation."],
+    ["How long does custom ecommerce development take?", "The schedule depends on catalogue complexity, checkout rules, integrations, migration and content readiness. Discovery establishes milestones and a realistic first release rather than a fixed timeline without requirements."],
     ["Who confirms that an order has been paid?", "Use a verified server-side payment event as the authority. Handle duplicate and delayed callbacks without creating duplicate orders or relying on a browser success page."],
     ["Can customers pay in a different currency?", "Separate displayed prices, accepted payment currency and settlement. Merchant eligibility and regional methods depend on the selected provider and business account."],
     ["How are refunds and partial fulfilment handled?", "Document the complete order lifecycle, including failed payments, partial shipments, cancellations and refunds. Test stock and accounting updates for each transition."],
