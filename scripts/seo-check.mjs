@@ -587,7 +587,7 @@ try {
     },
   );
 
-  for (const route of ["/", "/services/website-development", "/blog", "/blog/website-development-cost-2026"])
+  for (const route of ["/", "/services/website-development", "/blog", "/blog/website-development-cost"])
     await check("Mobile performance lab " + route, async () => {
       const lab = await browser.newContext({
         viewport: { width: 390, height: 844 },

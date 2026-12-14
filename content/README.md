@@ -1,5 +1,7 @@
 # Editorial content
 
+The four 2027 editorial drafts live in `content/drafts/`, outside the live loader. Each starts with an evidence-needed HTML comment and carries `draft: true` and `noindex: true`. Three are proposed upgrades: merge approved changes into their `upgradeOf` article instead of publishing a new competing URL. They are unavailable publicly (404), excluded from archives, sitemap, RSS and discovery, and will not publish automatically with time. Remove the editorial comment when preparing a live Markdown file. The live publication filter also rejects `draft: true`, even if a draft is accidentally moved into `content/blog/`.
+
 `blog/*.md` uses JSON-compatible YAML frontmatter between `---` lines. Required fields: title, description, date, publishDate, updated, author, tags, faq, h1, intro, answer, category and service. Optional fields include related, sources, cta and steps.
 
 Sections start with `## `. Supported Markdown includes paragraphs, links, bold, lists, H3s and tables. No executable JSX, runtime compiler or new dependency is needed. Imported existing articles use explicitly trusted authored HTML. Do not accept user-supplied HTML in this system.

@@ -16,7 +16,7 @@
   "related": [
     "software-needed-to-start-a-business",
     "ai-automation-for-small-business",
-    "mobile-app-development-cost-2026"
+    "mobile-app-development-cost"
   ],
   "cta": "Bring your requirements and existing systems to a project discussion.",
   "date": "2026-11-04",

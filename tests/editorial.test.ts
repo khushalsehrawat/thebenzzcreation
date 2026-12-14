@@ -47,7 +47,7 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     assert.deepEqual((node.citation || []).map((source: { url: string }) => source.url), article.sources.map((source) => source.url));
     assert.ok(html.includes('<meta property="og:type" content="article">'));
     assert.ok(html.includes(`datetime="${article.published}"`));
-    assert.doesNotMatch(html, /Last updated|Article updated| Updated <time/);
+    assert.match(html, /Last updated:/);
     const faq = graph.find((item: Record<string, unknown>) => item["@type"] === "FAQPage");
     assert.equal(faq?.mainEntity.length || 0, article.faqs.length);
     assert.equal(graph.filter((item: Record<string, unknown>) => item["@type"] === "ProfessionalService").length, 1);

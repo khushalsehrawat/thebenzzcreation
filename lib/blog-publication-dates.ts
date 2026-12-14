@@ -2,7 +2,7 @@
 export const blogPublicationDates: Record<string, string> = {
   "website-project-brief": "2026-11-04",
   "software-needed-to-start-a-business": "2026-11-05",
-  "mobile-app-development-cost-2026": "2026-11-05",
+  "mobile-app-development-cost": "2026-11-05",
   "shopify-vs-woocommerce-vs-custom-ecommerce": "2026-11-06",
   "ai-automation-for-small-business": "2026-11-06",
   "crm-software-providers-growing-businesses": "2026-11-07",

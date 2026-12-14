@@ -1,5 +1,6 @@
 export type EditorialArticle = {
   slug: string;
+  draft?: boolean;
   tags?: string[];
   author?: string;
   steps?: { name: string; text: string }[];

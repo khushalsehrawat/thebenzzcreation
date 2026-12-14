@@ -43,13 +43,13 @@ async function main() {
         await page.setViewportSize({ width, height: 1000 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} overflow at ${width}px`);
       }
-      if (path === "/blog" || path.endsWith("website-development-cost-2026") || path.endsWith("choose-erp-implementation-partner")) {
+      if (path === "/blog" || path.endsWith("website-development-cost") || path.endsWith("choose-erp-implementation-partner")) {
         await page.locator("footer").scrollIntoViewIfNeeded();
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         await page.screenshot({ path: `artifacts/blog/${meta.key}-desktop.png`, fullPage: true });
       }
       await page.setViewportSize({ width: 390, height: 844 });
-      if (path === "/blog" || path.endsWith("website-development-cost-2026") || path.endsWith("choose-erp-implementation-partner")) {
+      if (path === "/blog" || path.endsWith("website-development-cost") || path.endsWith("choose-erp-implementation-partner")) {
         await page.screenshot({ path: `artifacts/blog/${meta.key}-mobile.png`, fullPage: true });
       }
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
@@ -72,7 +72,7 @@ async function main() {
     assert.equal(await page.locator("[data-article]:visible").count(), insights.slice(0, PAGE_SIZE).filter((item) => item.category === "AI & Automation").length);
     report.checks.push("Search, category intersection, empty state and reset");
 
-    await page.goto(base + "/blog/website-development-cost-2026", { waitUntil: "networkidle" });
+    await page.goto(base + "/blog/website-development-cost", { waitUntil: "networkidle" });
     await page.getByRole("navigation", { name: "On this page", exact: true }).getByRole("link", { name: "Frequently asked questions" }).click();
     const summary = page.locator(".editorial-faq summary").first();
     await summary.focus();
@@ -81,11 +81,11 @@ async function main() {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.getByRole("button", { name: "Copy link" }).click();
     await page.waitForFunction(() => document.querySelector("[data-copy-status]")?.textContent === "Link copied.");
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), SITE_ORIGIN + "/blog/website-development-cost-2026");
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), SITE_ORIGIN + "/blog/website-development-cost");
     report.checks.push("TOC anchor, keyboard FAQ and canonical clipboard link");
     assert.ok(googleRequests.every(url => url.includes("/gtag/js?")), "Only the Google loader before consent");
     // Test consent with intercepted QA IDs, independent of production configuration.
-    await context.route(base + "/blog/website-development-cost-2026", async route => {
+    await context.route(base + "/blog/website-development-cost", async route => {
       const response = await route.fetch();
       const body = (await response.text()).replaceAll("G-Q9JRF078F9", "G-QATEST1234").replace(/"measurementId":"[^"]*"/, '"measurementId":"G-QATEST1234"');
       await route.fulfill({ response, body });
@@ -107,7 +107,7 @@ async function main() {
       const plain = await nojs.newPage();
       await plain.goto(base + "/blog");
       assert.equal(await plain.locator("[data-article]").count(), Math.min(PAGE_SIZE, insights.length));
-      await plain.goto(base + "/blog/website-development-cost-2026");
+      await plain.goto(base + "/blog/website-development-cost");
       assert.ok((await plain.locator(".editorial-prose").innerText()).includes("INR 150,000"));
       await plain.locator(".editorial-faq summary").first().click();
       assert.ok(await plain.locator(".editorial-faq details p").first().isVisible());

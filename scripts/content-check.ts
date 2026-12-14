@@ -4,6 +4,8 @@ import { articleText } from "../lib/editorial-types";
 const articles = loadArticles({ includeScheduled: true });
 // These guides retain their original detail plus the December search-question expansion.
 const expandedWordLimits: Record<string, number> = {
+  "ai-automation-for-small-business": 2200,
+  "custom-erp-development-cost": 2500,
   "website-maintenance-guide": 2400,
   "workflow-automation-where-to-start": 2200,
   "fixed-price-vs-time-and-materials": 2100,

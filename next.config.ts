@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   compress: true,
   async redirects() {
     return [
+      ...["website-development-cost", "mobile-app-development-cost"].flatMap(slug => [
+        { source: `/blog/${slug}-2026`, destination: `/blog/${slug}`, statusCode: 301 },
+        { source: `/blog/${slug}-2026/index.md`, destination: `/blog/${slug}/index.md`, statusCode: 301 },
+      ]),
       {
         source: "/:path*",
         has: [{ type: "host", value: "thebenzzcreations.com" }],

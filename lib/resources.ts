@@ -184,8 +184,8 @@ const existingInsights: EditorialArticle[] = [
     faqs: [],
     sources: [],
     related: article.service === "website-development"
-      ? ["website-development-cost-2026", "wordpress-vs-nextjs-vs-shopify", "software-needed-to-start-a-business"]
-      : ["software-needed-to-start-a-business", "ai-automation-for-small-business", "mobile-app-development-cost-2026"],
+      ? ["website-development-cost", "wordpress-vs-nextjs-vs-shopify", "software-needed-to-start-a-business"]
+      : ["software-needed-to-start-a-business", "ai-automation-for-small-business", "mobile-app-development-cost"],
     cta: "Bring your requirements and existing systems to a project discussion.",
   })),
 ];

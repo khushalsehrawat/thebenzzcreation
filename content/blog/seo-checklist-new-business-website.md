@@ -32,7 +32,7 @@
   "service": "digital-marketing",
   "related": [
     "website-maintenance-guide",
-    "website-development-cost-2026",
+    "website-development-cost",
     "website-project-brief"
   ],
   "sources": [

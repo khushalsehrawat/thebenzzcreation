@@ -4,10 +4,10 @@ export function realDate(value: unknown): value is string {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 }
-export function isPublished(article: Pick<EditorialArticle, "published" | "publishDate">, today = new Date().toISOString().slice(0, 10)) {
+export function isPublished(article: Pick<EditorialArticle, "published" | "publishDate" | "draft">, today = new Date().toISOString().slice(0, 10)) {
   const date = article.publishDate || article.published;
   if (!realDate(date)) throw new Error(`Invalid publishDate: ${date}`);
-  return date <= today;
+  return article.draft !== true && date <= today;
 }
 
 export function selectPublishedArticles(existing: EditorialArticle[], authored: EditorialArticle[], today?: string): EditorialArticle[] {

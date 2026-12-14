@@ -36,6 +36,7 @@ Canonical source: ${canonical}
 Author: ${author ? `[${author.name}](${origin}/authors/${author.slug})` : "TheBenzzCreations"}
 Publisher: TheBenzzCreations — independent development studio, New Delhi, India.
 Published: ${article.published}
+Last updated: ${article.updated}
 
 ${article.intro}
 

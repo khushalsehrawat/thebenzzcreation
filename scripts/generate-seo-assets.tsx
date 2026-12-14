@@ -25,10 +25,10 @@ async function main() {
         "website-project-brief": "Prepare a better website brief.",
         "custom-software-vs-off-the-shelf": "Custom software or existing tools?",
         "software-needed-to-start-a-business": "Your business. The right systems.",
-        "website-development-cost-2026": "What should your website cost?",
+        "website-development-cost": "What should your website cost?",
         "ai-automation-for-small-business": "15 workflows. Less repetitive work.",
         "wordpress-vs-nextjs-vs-shopify": "Choose the platform that fits.",
-        "mobile-app-development-cost-2026": "Scope the app. Plan the budget.",
+        "mobile-app-development-cost": "Scope the app. Plan the budget.",
         "shopify-vs-woocommerce-vs-custom-ecommerce": "Build a store you can operate.",
       }[page.key] ??
         page.title);

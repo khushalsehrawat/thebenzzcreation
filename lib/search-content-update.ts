@@ -10,7 +10,8 @@ export function searchContentUpdate(article: EditorialArticle): EditorialArticle
   if (erp || commerce) sections.unshift(["Explore the development service", erp
     ? '<p><strong><a href="/services/custom-erp-development">Looking for a team to build it? See our custom ERP development service</a></strong></p>'
     : '<p><strong><a href="/services/ecommerce-development">Need a custom store built? See our custom e-commerce development service</a></strong></p>']);
-  if (!consumer) return { ...article, updated: "2026-12-12", sections };
+  if (erp && article.slug !== "custom-erp-development-cost") sections.push(["Budget the same ERP scope", '<p>Use the <a href="/blog/custom-erp-development-cost">custom ERP development cost guide for India and 2027 planning</a> to compare modules, migration, integrations and three-year operating responsibilities.</p>']);
+  if (!consumer) return { ...article, updated: article.updated > (erp ? "2026-12-14" : "2026-12-12") ? article.updated : (erp ? "2026-12-14" : "2026-12-12"), sections };
   const answer = "Consumer products software helps brands manage product information, specifications, suppliers, inventory, sales and quality across a product's lifecycle. It connects teams and channels through shared records and workflows. Depending on the business, it can include product lifecycle management, enterprise resource planning, product information management, quality systems and direct commerce tools.";
   sections.unshift(
     ["What is consumer products software?", `<p>${answer}</p>`],

@@ -42,7 +42,7 @@
   ],
   "related": [
     "website-project-brief",
-    "website-development-cost-2026",
+    "website-development-cost",
     "wordpress-vs-nextjs-vs-shopify"
   ],
   "cta": "Give your website a clear scope and measurable launch checks.",
@@ -95,7 +95,7 @@
 
 ## 5. Compare scope and handover
 
-<p>Request separate costs for design, content, implementation, migration, QA and maintenance. Use the <a href="/blog/website-project-brief">website project brief</a> and <a href="/blog/website-development-cost-2026">website budgeting guide</a> to normalize proposals.</p><p>TheBenzzCreations' <a href="/work">published portfolio</a> offers examples for review. Confirm repository and domain ownership, hosting, backups, support coverage and handover documentation in the proposal before choosing a delivery partner.</p>
+<p>Request separate costs for design, content, implementation, migration, QA and maintenance. Use the <a href="/blog/website-project-brief">website project brief</a> and <a href="/blog/website-development-cost">website budgeting guide</a> to normalize proposals.</p><p>TheBenzzCreations' <a href="/work">published portfolio</a> offers examples for review. Confirm repository and domain ownership, hosting, backups, support coverage and handover documentation in the proposal before choosing a delivery partner.</p>
 
 ## Compare a complete journey, not an agency label
 

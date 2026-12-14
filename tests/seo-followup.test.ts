@@ -8,21 +8,22 @@ import { articleMarkdown } from "../lib/editorial-markdown";
 import { SITE_ORIGIN } from "../lib/seo-content";
 import { GET as feed } from "../app/feed.xml/route";
 
-test("pricing figures survive in HTML and Markdown without replacing release advice", async () => {
-  for (const slug of ["mobile-app-development-cost-2026", "custom-erp-development-cost", "custom-software-development-cost", "website-development-cost-2026"]) {
+test("refreshed cost guides use scoped estimates and retain release advice", async () => {
+  for (const slug of ["mobile-app-development-cost", "custom-erp-development-cost", "custom-software-development-cost", "website-development-cost"]) {
     const article = insights.find(item => item.slug === slug)!;
     const html = (await renderResource(`/blog/${slug}`))!;
     const markdown = articleMarkdown(article, SITE_ORIGIN);
-    assert.match(html, /(?:USD|INR)\s?[\d]/, slug);
-    assert.match(markdown, /(?:USD|INR)\s?[\d]/, slug);
+    if (slug !== "custom-software-development-cost") {
+      assert.doesNotMatch(article.answer + article.sections.map(s => s[1]).join(""), /(?:USD|INR)\s?[\d]/, slug);
+      assert.match(markdown, /scope/i, slug);
+    }
     assert.ok(html.includes(`"dateModified":"${article.updated}"`));
-    assert.doesNotMatch(html, /Last updated|Article updated| Updated <time/);
-    assert.match(html, /illustrative/i);
+    assert.match(html, /Last updated:/);
     assert.doesNotMatch(html, /withheld until owner approval/);
   }
-  const app = insights.find(item => item.slug === "mobile-app-development-cost-2026")!;
+  const app = insights.find(item => item.slug === "mobile-app-development-cost")!;
   const security = app.sections.find(([heading]) => heading === "Security, reliability and store release")![1];
-  for (const phrase of ["revoked sessions", "physical devices", "account deletion", "Data safety", "USD 99", "USD 25", "reviewer access", "older app versions"]) assert.ok(security.includes(phrase), phrase);
+  for (const phrase of ["revoked sessions", "physical devices", "account deletion", "Data safety", "reviewer access", "older app versions"]) assert.ok(security.includes(phrase), phrase);
   assert.ok(app.sources.some(source => source.url === "https://mas.owasp.org/MASVS/"));
 });
 

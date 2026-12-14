@@ -43,7 +43,7 @@ test("archive policy follows published membership, excludes noindex URLs and ret
 });
 
 test("future Markdown is excluded without falling back to an older article or dangling related link", () => {
-  const file = "website-development-cost-2026.md";
+  const file = "website-development-cost.md";
   const source = readFileSync(`content/blog/${file}`, "utf8");
   const future = [{ file, source: source.replace(/"publishDate":\s*"[^"]+"/, '\"publishDate\": \"2099-01-01\"') }];
   assert.equal(parseArticleSources(future, { today: "2026-11-27" }).length, 0);
