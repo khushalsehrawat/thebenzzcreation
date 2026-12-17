@@ -1,0 +1,96 @@
+{
+  "recordedOn": "2026-12-17",
+  "source": "User-provided search-query table; not independently fetched",
+  "dateRange": null,
+  "property": null,
+  "device": null,
+  "country": null,
+  "searchType": null,
+  "averagePosition": null,
+  "knownRows": 9,
+  "knownImpressions": 548,
+  "knownClicks": 0,
+  "knownCtrPercent": 0,
+  "queries": [
+    {
+      "query": "ecommerce ux agency",
+      "clicks": 0,
+      "impressions": 120,
+      "ctrPercent": 0,
+      "targetPath": "/blog/ui-ux-design-agencies-apps-ecommerce",
+      "cluster": "E-commerce UX"
+    },
+    {
+      "query": "fixed price software development",
+      "clicks": 0,
+      "impressions": 89,
+      "ctrPercent": 0,
+      "targetPath": "/blog/fixed-price-vs-time-and-materials",
+      "cluster": "Contract models"
+    },
+    {
+      "query": "consumer products software",
+      "clicks": 0,
+      "impressions": 70,
+      "ctrPercent": 0,
+      "targetPath": "/blog/software-development-consumer-products",
+      "cluster": "Consumer software"
+    },
+    {
+      "query": "fixed capacity model vs fixed price",
+      "clicks": 0,
+      "impressions": 63,
+      "ctrPercent": 0,
+      "targetPath": "/blog/fixed-price-vs-time-and-materials",
+      "cluster": "Contract models"
+    },
+    {
+      "query": "fixed cost software development",
+      "clicks": 0,
+      "impressions": 60,
+      "ctrPercent": 0,
+      "targetPath": "/blog/fixed-price-vs-time-and-materials",
+      "cluster": "Contract models"
+    },
+    {
+      "query": "website maintenance checklist",
+      "clicks": 0,
+      "impressions": 40,
+      "ctrPercent": 0,
+      "targetPath": "/blog/website-maintenance-guide",
+      "cluster": "Website maintenance"
+    },
+    {
+      "query": "custom software development cost",
+      "clicks": 0,
+      "impressions": 40,
+      "ctrPercent": 0,
+      "targetPath": "/blog/custom-software-development-cost",
+      "cluster": "Software cost"
+    },
+    {
+      "query": "fixed price contract software development",
+      "clicks": 0,
+      "impressions": 35,
+      "ctrPercent": 0,
+      "targetPath": "/blog/fixed-price-vs-time-and-materials",
+      "cluster": "Contract models"
+    },
+    {
+      "query": "erp implementation partner",
+      "clicks": 0,
+      "impressions": 31,
+      "ctrPercent": 0,
+      "targetPath": "/blog/choose-erp-implementation-partner",
+      "cluster": "ERP selection"
+    },
+    {
+      "query": "website maintenance tasks",
+      "clicks": null,
+      "impressions": null,
+      "ctrPercent": null,
+      "targetPath": "/blog/website-maintenance-guide",
+      "cluster": "Website maintenance"
+    }
+  ]
+}

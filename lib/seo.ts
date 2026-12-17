@@ -58,6 +58,13 @@ export function analyticsConfig() {
   };
 }
 
+// Set only where Fingerprint should run; without a public key no script is emitted.
+function fingerprintScript() {
+  const apiKey = process.env.NEXT_PUBLIC_FINGERPRINT_PUBLIC_API_KEY;
+  const region = process.env.NEXT_PUBLIC_FINGERPRINT_REGION || "us";
+  return apiKey ? `<script defer src="/reference/fingerprint.js" data-api-key="${escapeHtml(apiKey)}" data-region="${escapeHtml(region)}"></script>` : "";
+}
+
 export function schemaFor(
   page: PageInfo,
   breadcrumb: [string, string][],
@@ -239,7 +246,7 @@ ${preload}<title>${escapeHtml(page.title)}</title><meta name="description" conte
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(page.title)}"><meta name="twitter:description" content="${escapeHtml(page.description)}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${escapeHtml(page.title)}"><meta name="theme-color" content="#141518">
 ${verification ? `<meta name="google-site-verification" content="${escapeHtml(verification)}">` : ""}
 ${process.env.BING_SITE_VERIFICATION ? `<meta name="msvalidate.01" content="${escapeHtml(process.env.BING_SITE_VERIFICATION)}">` : ""}
-${homepage ? '<link rel="alternate" type="text/markdown" href="/index.md">' : ""}<link rel="describedby" type="text/plain" href="/llms.txt"><script defer src="/reference/agents.js"></script>
+${homepage ? '<link rel="alternate" type="text/markdown" href="/index.md">' : ""}<link rel="describedby" type="text/plain" href="/llms.txt"><script defer src="/reference/agents.js"></script>${fingerprintScript()}
 <link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/brand-mark.png">
 <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.replace('no-js','js')</script>

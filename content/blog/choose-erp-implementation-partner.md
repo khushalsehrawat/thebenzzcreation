@@ -1,7 +1,7 @@
 ---
 {
-  "title": "How to Choose an ERP Implementation Partner (2027)",
-  "description": "Choose an ERP implementation partner using platform evidence, industry references, named staffing, migration rehearsals, rollout gates and support terms.",
+  "title": "ERP Implementation Partner: How to Choose (2027)",
+  "description": "Choose an ERP implementation partner using workflow evidence, migration tests, integration plans, training and support. Compare proposals with a checklist.",
   "h1": "How can a business choose an ERP implementation partner for planning, migration, and rollout?",
   "intro": "Choose the team that can demonstrate your business process, explain migration risks and stay accountable after go-live. Use the same evidence-based selection process for every candidate.",
   "answer": "Choose an ERP implementation partner by verifying relevant platform and industry experience, checking references, interviewing the named team and comparing a written delivery plan. Require migration rehearsals, measurable acceptance criteria, a cutover decision process and post-launch support. Score these factors before demonstrations and validate critical requirements before making a full rollout commitment.",
@@ -23,7 +23,7 @@
     "website-project-brief"
   ],
   "cta": "Share your brief and we'll send a scoped estimate",
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "publishDate": "2026-11-10",
   "author": "khushal-sehrawat",
   "date": "2026-11-10",

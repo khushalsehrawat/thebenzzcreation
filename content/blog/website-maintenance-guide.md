@@ -1,10 +1,10 @@
 ---
 {
-  "title": "What Does Website Maintenance Include? Checklist (2027)",
-  "description": "Website maintenance covers updates, security, backups, uptime, speed and content fixes. See the full checklist and how often to do each task.",
+  "title": "Website Maintenance Checklist: Tasks and Planning (2027)",
+  "description": "Use a website maintenance checklist for backups, updates, forms, broken links and recovery. Assign tasks, owners and a review schedule for your website.",
   "date": "2026-11-17",
   "publishDate": "2026-11-17",
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "author": "khushal-sehrawat",
   "tags": [
     "website-development",

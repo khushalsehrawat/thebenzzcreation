@@ -15,7 +15,7 @@ for(const {slug,old}of [...changes,{slug:'custom-erp-development-cost',old:'cust
  const a=insights.find(a=>a.slug===slug)!;
  assert.ok(a); assert.ok(a.title.length<60&&a.description.length<160);
  assert.doesNotMatch(a.title+a.h1,/2026/); assert.doesNotMatch(articleText(a),banned);
- assert.equal(a.updated,'2026-12-14'); assert.ok(a.faqs.length>=4&&a.faqs.length<=6);
+ assert.ok(a.updated>='2026-12-14'&&a.updated<=new Date().toISOString().slice(0,10)); assert.ok(a.faqs.length>=4&&a.faqs.length<=6);
  for(const [h,b]of a.sections.filter(([h])=>h.endsWith('?'))){
   const words=(b.match(/^<p>([\s\S]*?)<\/p>/)?.[1]||'').replace(/<[^>]*>/g,'').trim().split(/\s+/).length;
   assert.ok(words>=40&&words<=60,`${slug}: ${h}: ${words} answer words`);

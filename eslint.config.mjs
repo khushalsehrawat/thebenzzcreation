@@ -9,6 +9,8 @@ export default defineConfig([
     "node_modules/**",
     "next-env.d.ts",
     "artifacts/**",
+    ".agents/**",
+    ".claude/**",
     "public/vendor/**",
     "public/reference/runtime.js",
   ]),
