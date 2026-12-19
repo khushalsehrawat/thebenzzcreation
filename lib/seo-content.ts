@@ -100,9 +100,9 @@ export const services: Service[] = [
   {
     slug: "website-development",
     name: "Website Development",
-    title: "Website Development Company in India | TheBenzzCreations",
+    title: "B2B Website Development & Redesign | TheBenzzCreations",
     h1: "Website development for businesses in India, the US, UK and UAE",
-    description: "Website development for businesses in India, the US, UK, UAE, Canada and Europe. Plan a custom site with clear content, responsive design and integrations.",
+    description: "B2B website development and redesign in India for companies worldwide: buyer-focused structure, CRM links, technical SEO and a clear redesign plan.",
     eyebrow: "Custom websites / Worldwide collaboration",
     intro:
       "A business website should explain your offer, earn attention and make the next step obvious. We design and develop custom websites for businesses worldwide, with a focus on India, the United States, United Kingdom, United Arab Emirates and Canada.",

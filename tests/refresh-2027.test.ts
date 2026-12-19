@@ -19,7 +19,7 @@ test('year-free migrations use explicit 301s and preserve original publication d
     }
     const article = insights.find(a=>a.slug===slug)!;
     assert.equal(article.published,before.find((a:{slug:string})=>a.slug===slug+'-2026').published);
-    assert.equal(article.updated,'2026-12-14');
+    assert.equal(article.updated,slug==='mobile-app-development-cost'?'2026-12-19':'2026-12-14');
     assert.doesNotMatch(article.title+article.h1,/2026/);
   }
   assert.doesNotMatch(JSON.stringify(insights), /\/blog\/(?:website|mobile-app)-development-cost-2026/);
@@ -43,8 +43,8 @@ test('drafts suppress fallback articles and are absent from discovery', async ()
 test('ERP upgrade meets length, FAQ and evidence rules without a duplicate URL', () => {
   const a=insights.find(a=>a.slug==='custom-erp-development-cost')!;
   const count=articleText(a).trim().split(/\s+/).length;
-  assert.ok(count>=1800&&count<=2500,count.toString());
-  assert.equal(a.faqs.length,5);
+  assert.ok(count>=1800&&count<=2900,count.toString());
+  assert.equal(a.faqs.length,8);
   assert.ok(!insights.some(a=>a.slug==='custom-erp-development-cost-india'));
   for(const slug of ['custom-erp-software-companies-comparison','choose-erp-implementation-partner']) {
     assert.match(insights.find(a=>a.slug===slug)!.sections.map(s=>s[1]).join(''),/href="\/blog\/custom-erp-development-cost"/);

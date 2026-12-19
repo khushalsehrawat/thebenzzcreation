@@ -4,11 +4,12 @@ import { articleText } from "../lib/editorial-types";
 const articles = loadArticles({ includeScheduled: true });
 // These guides retain their original detail plus the December search-question expansion.
 const expandedWordLimits: Record<string, number> = {
-  "ai-automation-for-small-business": 2200,
-  "custom-erp-development-cost": 2500,
+  "ai-automation-for-small-business": 2900,
+  "custom-erp-development-cost": 2900,
   "website-maintenance-guide": 2400,
   "workflow-automation-where-to-start": 2200,
   "fixed-price-vs-time-and-materials": 2100,
+  "mobile-app-development-cost": 2300,
 };
 for (const article of articles) {
   const words = articleText(article).trim().split(/\s+/).length;

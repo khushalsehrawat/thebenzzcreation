@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Ecommerce UX Agency: How to Choose a Partner (2027)",
-  "description": "Choose an ecommerce UX agency by checkout research, usability testing, accessibility and developer handover. Compare proposals using a practical checklist.",
+  "title": "Hiring an Ecommerce UX Agency? Ask These Questions",
+  "description": "Compare ecommerce UX agencies without guesswork: what evidence to ask for on checkout research, testing, accessibility and developer handover.",
   "h1": "How to choose an e-commerce UX design agency for 2027",
   "intro": "Choose an agency around the customer journey, research and implementation handover. This guide explains what evidence to request and how to compare proposals without assuming that a new interface will improve conversion.",
   "answer": "Choose an e-commerce UX agency by relevant journey evidence, research quality, accessibility and a practical engineering handover. Ask how it tests product selection, checkout failures and recovery. Define what will be measured and who will implement the changes; attractive screens alone do not establish improved conversion or customer satisfaction.",
@@ -23,7 +23,7 @@
     "mobile-app-development-companies-worldwide"
   ],
   "cta": "Share your brief and we'll send a scoped estimate",
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "publishDate": "2026-11-12",
   "author": "khushal-sehrawat",
   "date": "2026-11-12",

@@ -1,10 +1,10 @@
 ---
 {
-  "title": "Fixed Price Software Development vs Fixed Capacity",
-  "description": "Compare fixed price software development, fixed capacity and time and materials. Review scope, change requests, acceptance criteria and budget controls.",
+  "title": "Fixed Price vs Fixed Capacity vs Time & Materials",
+  "description": "Which software pricing model fits your project? Compare fixed price, fixed capacity and time and materials by risk, change control and budget certainty.",
   "date": "2026-11-20",
   "publishDate": "2026-11-20",
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "author": "khushal-sehrawat",
   "tags": [
     "custom-software-development",
@@ -24,8 +24,8 @@
       "answer": "Yes, and many projects do. A common pattern is a fixed-price discovery phase, a fixed or capped price for a first release, then time and materials or a monthly retainer for improvements and support."
     },
     {
-      "question": "Fixed capacity vs fixed price: what's the difference?",
-      "answer": "Fixed price means an agreed scope delivered for an agreed price. Fixed capacity means you pay for a set team for a set period and the scope can change inside that capacity. Fixed price suits well-defined projects. Fixed capacity suits evolving products."
+      "question": "Fixed capacity model vs fixed price: what's the difference?",
+      "answer": "Fixed price software development commits to an agreed deliverable for an agreed price. A fixed capacity model reserves specified people or hours for a period while priorities can change. Choose by how clearly you can define acceptance, who owns prioritisation and how scope changes will be approved; neither model guarantees every future feature."
     },
     {
       "question": "What should a fixed price software development contract include?",
@@ -46,7 +46,7 @@
   "cta": "Share your brief and we'll send a scoped estimate"
 }
 ---
-## Fixed capacity vs fixed price: what's the difference?
+## Fixed capacity model vs fixed price: what's the difference?
 
 Fixed price software development commits to an agreed deliverable for an agreed price. A fixed capacity model reserves specified people or hours for a period while priorities can change. Choose by how clearly you can define acceptance, who owns prioritisation and how scope changes will be approved; neither model guarantees every future feature.
 

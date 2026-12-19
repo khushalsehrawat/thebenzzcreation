@@ -41,6 +41,7 @@ export const BRAND_ALTERNATE_NAMES = [
   "BenzzCreation",
   "Benz Creation",
   "Benz Creations",
+  "The Benz Creations",
   "TheBenzCreation",
   "TheBenzCreations",
 ];

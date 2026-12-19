@@ -37,7 +37,7 @@ export const pageModified: Record<string, string> = {
   "/privacy": "2026-11-29", "/about": "2026-12-12", "/contact": "2026-11-29",
   "/pricing": "2026-11-29", "/terms": "2026-11-29", "/faq": "2026-11-29",
   "/global-services": "2026-11-29",
-  "/services/website-development": "2026-12-08", "/services/mobile-app-development": "2026-12-08",
+  "/services/website-development": "2026-12-19", "/services/mobile-app-development": "2026-12-08",
   "/services/custom-software-development": "2026-12-08", "/services/ai-integration-automation": "2026-12-08",
   "/services/ecommerce-development": "2026-12-12", "/services/ui-ux-design": "2026-12-08",
   "/services/brand-identity": "2026-12-08",
