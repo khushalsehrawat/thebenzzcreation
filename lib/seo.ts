@@ -15,7 +15,7 @@ import { lastContentChange } from "./page-dates";
 import { hasConfirmedValue, relatedCaseStudy, serviceStartingBudget } from "./pricing";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { BRAND_ALTERNATE_NAMES, BRAND_DESCRIPTION, DEFAULT_AUTHOR, STUDIO_SUMMARY, faqs, insights, scheduledArticleSlugs } from "./resources";
+import { BRAND_DESCRIPTION, DEFAULT_AUTHOR, STUDIO_SUMMARY, faqs, insights, scheduledArticleSlugs } from "./resources";
 import { renderEditorialArticle, renderEditorialIndex } from "./editorial-view";
 import {
   BUSINESS,
@@ -65,6 +65,10 @@ function fingerprintScript() {
   return apiKey ? `<script defer src="/reference/fingerprint.js" data-api-key="${escapeHtml(apiKey)}" data-region="${escapeHtml(region)}"></script>` : "";
 }
 
+// Organization and WebSite identity in structured data.
+const SCHEMA_NAME = "TheBenzz Creations";
+const SCHEMA_ALTERNATE_NAMES = ["Benzz Creations", "The Benz Creations", "Benz Creations"];
+
 export function schemaFor(
   page: PageInfo,
   breadcrumb: [string, string][],
@@ -78,8 +82,8 @@ export function schemaFor(
   const organization = {
     "@type": "ProfessionalService",
     "@id": organizationId,
-    name: BUSINESS.name,
-    alternateName: BRAND_ALTERNATE_NAMES,
+    name: SCHEMA_NAME,
+    alternateName: SCHEMA_ALTERNATE_NAMES,
     description: BRAND_DESCRIPTION,
     url: `${SITE_ORIGIN}/`,
     email: BUSINESS.email,
@@ -116,8 +120,8 @@ export function schemaFor(
         "@type": "WebSite",
         "@id": websiteId,
         url: `${SITE_ORIGIN}/`,
-        name: BUSINESS.name,
-        alternateName: BRAND_ALTERNATE_NAMES,
+        name: SCHEMA_NAME,
+        alternateName: SCHEMA_ALTERNATE_NAMES,
         publisher: { "@id": organizationId },
         inLanguage: "en-IN",
       },

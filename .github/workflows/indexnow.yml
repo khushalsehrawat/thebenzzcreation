@@ -1,0 +1,39 @@
+name: IndexNow
+
+# Vercel reports each deployment to GitHub; submit only after production is live.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore the last submitted sitemap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-state&per_page=1" --jq '.artifacts[] | select(.expired | not) | .id')
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > state.zip
+            unzip -o state.zip
+          fi
+      - run: node scripts/indexnow.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-state
+          path: indexnow-state.json
+          if-no-files-found: ignore
+          retention-days: 90

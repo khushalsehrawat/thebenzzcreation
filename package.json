@@ -23,7 +23,7 @@
     "seo:check": "tsx scripts/seo-audit.ts",
     "seo:check:built": "tsx scripts/seo-audit.ts --built",
     "postbuild": "npm run seo:check:built",
-    "indexnow:ping": "tsx scripts/indexnow.ts",
+    "indexnow:ping": "node scripts/indexnow.mjs",
     "lighthouse": "npx --yes --package=@lhci/cli@0.15.1 lhci autorun",
     "test:seo:browser": "node scripts/seo-browser.mjs",
     "assets:minify": "tsx scripts/minify-assets.ts"
