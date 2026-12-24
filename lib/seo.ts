@@ -69,6 +69,9 @@ function fingerprintScript() {
 const SCHEMA_NAME = "TheBenzz Creations";
 const SCHEMA_ALTERNATE_NAMES = ["Benzz Creations", "The Benz Creations", "Benz Creations"];
 
+// Editorial dates are calendar days in New Delhi; Google expects a time and timezone.
+const withTimezone = (date: string) => `${date}T00:00:00+05:30`;
+
 export function schemaFor(
   page: PageInfo,
   breadcrumb: [string, string][],
@@ -169,7 +172,7 @@ export function schemaFor(
       })),
       ...insights.filter((item) => page.path === `/blog/${item.slug}`).map((item) => ({
         "@type": "BlogPosting", "@id": `${url}#article`, headline: item.h1,
-        description: item.description, datePublished: item.published, dateModified: item.updated,
+        description: item.description, datePublished: withTimezone(item.published), dateModified: withTimezone(item.updated),
         mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": organizationId },
         author: { "@id": findAuthor(item.author) ? `${SITE_ORIGIN}/authors/${findAuthor(item.author)!.slug}#person` : organizationId },
         ...(item.sources.length ? { citation: item.sources.map(({ label, url: sourceUrl }) => ({ "@type": "CreativeWork", name: label, url: sourceUrl })) } : {}),

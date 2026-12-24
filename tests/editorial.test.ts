@@ -40,8 +40,8 @@ test("article HTML, schema, FAQ answers and navigation agree", async () => {
     const graph = JSON.parse(html.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
     const node = graph.find((item: Record<string, unknown>) => item["@type"] === "BlogPosting");
     assert.equal(node.headline, article.h1);
-    assert.equal(node.datePublished, article.published);
-    assert.equal(node.dateModified, article.updated);
+    assert.equal(node.datePublished, `${article.published}T00:00:00+05:30`);
+    assert.equal(node.dateModified, `${article.updated}T00:00:00+05:30`);
     assert.equal(node.author["@id"], findAuthor(article.author) ? `${SITE_ORIGIN}/authors/${article.author}#person` : `${SITE_ORIGIN}/#organization`);
     assert.ok(html.includes("About the author"));
     assert.deepEqual((node.citation || []).map((source: { url: string }) => source.url), article.sources.map((source) => source.url));
