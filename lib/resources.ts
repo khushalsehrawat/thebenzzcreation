@@ -1,4 +1,5 @@
 import { searchContentUpdate } from "./search-content-update";
+import { contextualLinks } from "./contextual-links";
 import { selectPublishedArticles } from "./publication";
 import { blogPublicationDates } from "./blog-publication-dates";
 import { approvedPricingContent } from "./editorial-pricing";
@@ -193,7 +194,7 @@ const existingInsights: EditorialArticle[] = [
 
 const authored = loadArticles({ includeScheduled: true }).map(article => ({ ...article, category: existingInsights.find(existing => existing.category.toLowerCase() === article.category.toLowerCase())?.category || article.category }));
 const datedInsights = existingInsights.map(article => ({ ...article, published: blogPublicationDates[article.slug] || article.published }));
-export const insights = selectPublishedArticles(datedInsights, authored).sort((a, b) => b.published.localeCompare(a.published)).map(approvedPricingContent).map(searchContentUpdate).map(article => ({ ...article, author: DEFAULT_AUTHOR }));
+export const insights = selectPublishedArticles(datedInsights, authored).sort((a, b) => b.published.localeCompare(a.published)).map(approvedPricingContent).map(searchContentUpdate).map(contextualLinks).map(article => ({ ...article, author: DEFAULT_AUTHOR }));
 export const scheduledArticleSlugs = [...new Set([...existingInsights, ...authored].map(article => article.slug))].filter(slug => !insights.some(article => article.slug === slug));
 
 export const resourcePages = [
