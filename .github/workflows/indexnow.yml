@@ -1,8 +1,8 @@
 name: IndexNow
 
-# Vercel reports each deployment to GitHub; submit only after production is live.
+# Vercel reports each deployment to GitHub as a commit status named "Vercel"; submit only after main is live.
 on:
-  deployment_status:
+  status:
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   submit:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    if: github.event_name == 'workflow_dispatch' || (github.event.context == 'Vercel' && github.event.state == 'success' && contains(github.event.branches.*.name, 'main'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
