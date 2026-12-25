@@ -1,11 +1,10 @@
 import { validatePublishing } from "../lib/seo-guardrails";
 import assert from "node:assert/strict";
-import { cp, readFile, stat, mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { stat, mkdir, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
-import { request as httpRequest } from "node:http";
 import { createServer } from "node:net";
-import { setTimeout as delay } from "node:timers/promises";
+import { requestLocal, waitForLocalServer } from "./local-server";
+import { prepareStandalone } from "./standalone-output";
 import { publicPages, SITE_ORIGIN } from "../lib/seo-content";
 import { insights } from "../lib/resources";
 import sitemap from "../app/sitemap";
@@ -22,26 +21,18 @@ let base = "";
 try {
   if (process.argv.includes("--built")) {
     const socket = createServer();
-    await new Promise<void>(resolve => socket.listen(0, "127.0.0.1", resolve));
+    await new Promise<void>((resolve, reject) => {
+      socket.once("error", reject);
+      socket.listen(0, "127.0.0.1", resolve);
+    });
     const address = socket.address();
     assert.ok(address && typeof address !== "string");
     const port = address.port;
     await new Promise<void>(resolve => socket.close(() => resolve()));
     base = `http://127.0.0.1:${port}`;
-    // Read the built config: hosting platforms can enable standalone during build.
-    const build = JSON.parse(await readFile(".next/required-server-files.json", "utf8"));
-    const standalone = build.config.output === "standalone";
-    let serverArgs = ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)];
-    if (standalone) {
-      const tracingRoot = build.config.outputFileTracingRoot || build.appDir;
-      const standaloneDir = path.join(".next", "standalone", path.relative(tracingRoot, build.appDir));
-      const server = path.join(standaloneDir, "server.js");
-      await stat(server); // Fail explicitly if the expected standalone bundle is missing.
-      // Next.js does not copy public or static assets into standalone automatically.
-      await cp("public", path.join(standaloneDir, "public"), { recursive: true });
-      await cp(".next/static", path.join(standaloneDir, ".next", "static"), { recursive: true });
-      serverArgs = [server];
-    }
+    const standalone = await prepareStandalone();
+    const serverArgs = standalone ? [standalone.server]
+      : ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)];
     child = spawn(process.execPath, serverArgs, {
       stdio: "pipe", windowsHide: true,
       env: { ...process.env, NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: String(port) },
@@ -49,43 +40,35 @@ try {
     let output = "";
     let startupError: Error | undefined;
     child.on("error", error => { startupError = error; });
-    child.stderr?.on("data", data => { output += data; });
-    child.stdout?.on("data", data => { output += data; });
-    let ready = false;
-    for (let attempt = 0; attempt < 120; attempt++) {
-      if (startupError) throw startupError;
-      if (child.exitCode !== null) throw new Error(`Production server exited: ${output}`);
-      try { ready = (await fetch(base + "/robots.txt")).ok; } catch {}
-      if (ready) break;
-      await delay(250);
+    child.stderr?.on("data", data => { output = (output + data).slice(-8000); });
+    child.stdout?.on("data", data => { output = (output + data).slice(-8000); });
+    try {
+      await waitForLocalServer(base, { getServerFailure: () => startupError
+        || (child!.exitCode !== null || child!.signalCode !== null
+          ? new Error(`Production server exited (code ${child!.exitCode}, signal ${child!.signalCode})`) : undefined) });
+    } catch (error) {
+      throw new Error(`${(error as Error).message}\nServer output:\n${output}`, { cause: error });
     }
-    assert.ok(ready, `Production server did not start: ${output}`);
     for (const route of pages.keys()) {
-      const response = await fetch(base + route, { redirect: "manual" });
+      const response = await requestLocal(base + route);
       assert.equal(response.status, 200, route);
-      pages.set(route, await response.text());
-      assert.equal(response.headers.get("x-content-type-options"), "nosniff", route);
+      pages.set(route, response.body);
+      assert.equal(response.headers["x-content-type-options"], "nosniff", route);
     }
-    const missing = await fetch(base + "/this-page-does-not-exist");
+    const missing = await requestLocal(base + "/this-page-does-not-exist");
     assert.equal(missing.status, 404);
-    assert.match(await missing.text(), /noindex/);
-    const enquiry = await fetch(base + "/?service=websites#contact");
+    assert.match(missing.body, /noindex/);
+    const enquiry = await requestLocal(base + "/?service=websites");
     assert.equal(enquiry.status, 200);
-    assert.ok((await enquiry.text()).includes(`<link rel="canonical" href="${SITE_ORIGIN}/">`), "Enquiry query/fragment must retain the homepage canonical");
-    // Node fetch does not reliably transmit a custom Host; use the raw HTTP client.
+    assert.ok(enquiry.body.includes(`<link rel="canonical" href="${SITE_ORIGIN}/">`), "Enquiry query must retain the homepage canonical");
     for (const host of ["thebenzzcreations.com", "www.thebenzzcreations.com"]) {
-      const redirect = await new Promise<{ status: number; location?: string }>((resolve, reject) => {
-        const request = httpRequest(base + "/about", { headers: { host, "x-forwarded-proto": "http" } }, response => {
-          response.resume(); resolve({ status: response.statusCode!, location: response.headers.location });
-        });
-        request.on("error", reject); request.end();
-      });
+      const redirect = await requestLocal(base + "/about", { headers: { host, "x-forwarded-proto": "http" } });
       assert.equal(redirect.status, 301, host);
-      assert.equal(redirect.location, SITE_ORIGIN + "/about");
+      assert.equal(redirect.headers.location, SITE_ORIGIN + "/about");
     }
-    const xml = await (await fetch(base + "/sitemap.xml")).text();
+    const xml = (await requestLocal(base + "/sitemap.xml")).body;
     for (const page of publicPages.filter(page => page.robots?.index !== false)) assert.ok(xml.includes(`<loc>${SITE_ORIGIN}${page.path}</loc>`), `HTTP sitemap: ${page.path}`);
-    for (const path of ["/feed.xml", "/llms.txt", "/llms-full.txt"]) assert.equal((await fetch(base + path)).status, 200, path);
+    for (const path of ["/feed.xml", "/llms.txt", "/llms-full.txt"]) assert.equal((await requestLocal(base + path)).status, 200, path);
   }
   const titles = new Set<string>(), descriptions = new Set<string>(), headings = new Set<string>();
   const ids = new Map([...pages].map(([route, html]) => [route, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))]));
