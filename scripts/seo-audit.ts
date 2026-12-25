@@ -1,6 +1,7 @@
 import { validatePublishing } from "../lib/seo-guardrails";
 import assert from "node:assert/strict";
-import { stat, mkdir, writeFile } from "node:fs/promises";
+import { cp, readFile, stat, mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { spawn } from "node:child_process";
 import { request as httpRequest } from "node:http";
 import { createServer } from "node:net";
@@ -27,12 +28,32 @@ try {
     const port = address.port;
     await new Promise<void>(resolve => socket.close(() => resolve()));
     base = `http://127.0.0.1:${port}`;
-    child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], { stdio: "pipe", windowsHide: true });
+    // Read the built config: hosting platforms can enable standalone during build.
+    const build = JSON.parse(await readFile(".next/required-server-files.json", "utf8"));
+    const standalone = build.config.output === "standalone";
+    let serverArgs = ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)];
+    if (standalone) {
+      const tracingRoot = build.config.outputFileTracingRoot || build.appDir;
+      const standaloneDir = path.join(".next", "standalone", path.relative(tracingRoot, build.appDir));
+      const server = path.join(standaloneDir, "server.js");
+      await stat(server); // Fail explicitly if the expected standalone bundle is missing.
+      // Next.js does not copy public or static assets into standalone automatically.
+      await cp("public", path.join(standaloneDir, "public"), { recursive: true });
+      await cp(".next/static", path.join(standaloneDir, ".next", "static"), { recursive: true });
+      serverArgs = [server];
+    }
+    child = spawn(process.execPath, serverArgs, {
+      stdio: "pipe", windowsHide: true,
+      env: { ...process.env, NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: String(port) },
+    });
     let output = "";
+    let startupError: Error | undefined;
+    child.on("error", error => { startupError = error; });
     child.stderr?.on("data", data => { output += data; });
     child.stdout?.on("data", data => { output += data; });
     let ready = false;
     for (let attempt = 0; attempt < 120; attempt++) {
+      if (startupError) throw startupError;
       if (child.exitCode !== null) throw new Error(`Production server exited: ${output}`);
       try { ready = (await fetch(base + "/robots.txt")).ok; } catch {}
       if (ready) break;
