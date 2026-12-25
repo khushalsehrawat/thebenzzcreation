@@ -13,7 +13,7 @@ test('year-free migrations use explicit 301s and preserve original publication d
   const before = JSON.parse(readFileSync('docs/editorial-before-2027.json', 'utf8'));
   for (const slug of ['website-development-cost','mobile-app-development-cost']) {
     for (const suffix of ['', '/index.md']) {
-      const rule = redirects.find(r=>r.source===`/blog/${slug}-2026${suffix}`)!;
+      const rule = redirects.find((r: { source: string; destination: string; statusCode?: number })=>r.source===`/blog/${slug}-2026${suffix}`)!;
       assert.equal(rule.destination,`/blog/${slug}${suffix}`);
       assert.equal(rule.statusCode,301);
     }
